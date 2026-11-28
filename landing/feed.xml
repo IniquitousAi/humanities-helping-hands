@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Humanities Helping Hands</title>
+    <link>https://humanitieshelpinghands.com/v5/</link>
+    <atom:link href="https://humanitieshelpinghands.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Every claim labeled in the open with machine-checked proofs and receipts.</description>
+    <language>en-us</language>
+    <lastBuildDate>Sat, 28 Nov 2026 06:20:00 -0600</lastBuildDate>
+    <item>
+      <title>Every claim labeled in the open</title>
+      <link>https://humanitieshelpinghands.com/v5/</link>
+      <guid isPermaLink="true">https://humanitieshelpinghands.com/v5/</guid>
+      <pubDate>Sat, 28 Nov 2026 06:20:00 -0600</pubDate>
+      <description>Paste any claim or AI answer to see Proven, Measured, Reasoned, or Guess with re-runnable receipts.</description>
+    </item>
+    <item>
+      <title>The Atlas: 170 checked facts</title>
+      <link>https://humanitieshelpinghands.com/v5/atlas</link>
+      <guid isPermaLink="true">https://humanitieshelpinghands.com/v5/atlas</guid>
+      <pubDate>Sat, 28 Nov 2026 06:20:00 -0600</pubDate>
+      <description>142 machine-proven math facts plus 28 real-world claims with machine-checked arithmetic.</description>
+    </item>
+    <item>
+      <title>Check any claim yourself</title>
+      <link>https://humanitieshelpinghands.com/v5/check</link>
+      <guid isPermaLink="true">https://humanitieshelpinghands.com/v5/check</guid>
+      <pubDate>Sat, 28 Nov 2026 06:20:00 -0600</pubDate>
+      <description>Check sums, percents, units, primes, and Atlas facts directly in your browser.</description>
+    </item>
+    <item>
+      <title>Kids mode</title>
+      <link>https://humanitieshelpinghands.com/v5/kids</link>
+      <guid isPermaLink="true">https://humanitieshelpinghands.com/v5/kids</guid>
+      <pubDate>Sat, 28 Nov 2026 06:20:00 -0600</pubDate>
+      <description>Interactive math and logic checking built for younger learners.</description>
+    </item>
+    <item>
+      <title>Verify a stamp or receipt</title>
+      <link>https://humanitieshelpinghands.com/verify/</link>
+      <guid isPermaLink="true">https://humanitieshelpinghands.com/verify/</guid>
+      <pubDate>Sat, 28 Nov 2026 06:20:00 -0600</pubDate>
+      <description>Inspect and re-verify cryptographic proof receipts and build signatures.</description>
+    </item>
+  </channel>
+</rss>

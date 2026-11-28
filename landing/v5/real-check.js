@@ -1,6 +1,6 @@
-import { checkPublic } from '/public_check.js';
+import { checkPublic, norm } from '/public_check.js';
 import { findClaims, whole, spelled, sentences as split } from '/finder.js';
-import { run as settle } from '/checker.js';
+import { run as settle, twoWays } from '/checker.js';
 import { receipt } from '/receipt.js';
 import { shown as four, factShown, notProven, chipHTML, said as saidOf } from '/labels.js';
 import { getJSON } from './site.js';
@@ -16,13 +16,14 @@ export const sentences = text => every(text).slice(0, 40);
 export function everyday(s) {
   const a = /^(?:a|an|one)\s+([a-z°]+)\s+(?:is|=|equals)\b/i.exec(s);
   if (a && !/^(?:m|meters?|metres?|km|kilomet(?:er|re)s?|cm|centimet(?:er|re)s?|mm|millimeters?|mi|miles?|yd|yards?|ft|foot|feet|in|inch(?:es)?|kg|kilograms?|g|grams?|lbs?|pounds?|oz|ounces?|mg|milligrams?|tonnes?|l|lit(?:er|re)s?|ml|millilit(?:er|re)s?|gal|gallons?|qt|quarts?|pt|pints?|cups?|tbsp|tablespoons?|tsp|teaspoons?|mph|kph|s|sec|seconds?|min|minutes?|h|hr|hours?|days?|wk|weeks?|ms|milliseconds?|fortnights?|months?|yrs?|years?|decades?|century|centuries|millenni(?:um|a|ums)|acres?|ha|hectares?|cc|stones?|°?[fc]|fahrenheit|celsius|dozen)$/i.test(a[1])) return s;
+  if (/(?:%|percent)\s+off\s+[$€£]?\s?\d[\d,]*(?:\.\d+)?\s+dozen\b/i.test(s)) return s;
   return s.replace(/^(?:a|an|one)\s+(?=[a-z°]+\s+(?:is|=|equals)\b)/i, '1 ')
     .replace(/(?<!\d)(\d+(?:\.\d+)?)\s*(?:%|percent)\s+off\s+[$€£]?\s?(\d[\d,]*(?:\.\d+)?)/gi, '$2 - $1/100 * $2')
     .replace(/\b(?:a|one)\s+(third|quarter|fifth|tenth)\s+of\s+[$€£]?\s?(\d[\d,]*(?:\.\d+)?)/gi, (m, f, n) => `${n} / ${{ third: 3, quarter: 4, fifth: 5, tenth: 10 }[f.toLowerCase()]}`)
     .replace(/\b(double|twice|triple)\s+[$€£]?\s?(\d[\d,]*(?:\.\d+)?)/gi, (m, w, n) => `${/triple/i.test(w) ? 3 : 2} * ${n}`)
     .replace(/(?<!\d)(\d[\d,]*(?:\.\d+)?)\s+(squared|cubed)\b/gi, (m, n, w) => `${n}^${/cubed/i.test(w) ? 3 : 2}`)
     .replace(/(?<!\d)(\d+)\s+dozen\b/gi, '$1 * 12')
-    .replace(/(?<!\d)(\d+(?:\.\d+)?)\s*(?:%|percent)\s+(discount|reduction|decrease|cut|drop|markup|mark-up|raise|increase|rise|hike)\s+on\s+[$€£]?\s?(\d[\d,]*(?:\.\d+)?)(?=\s+(?:is|=|equals|comes\s+to)\s+[$€£]?\s?(\d[\d,]*(?:\.\d+)?))/gi,
+    .replace(/(?<!\d)(\d+(?:\.\d+)?)\s*(?:%|percent)\s+(discount|reduction|decrease|cut|drop|markup|mark-up|raise|increase|rise|hike)\s+on\s+[$€£]?\s?(\d[\d,]*(?:\.\d+)?)(?=\s+(?:is|=|equals|comes\s+to|leaves|leaving)\s+[$€£]?\s?(\d[\d,]*(?:\.\d+)?))/gi,
       (m, p, w, x, y) => { const n = +x.replace(/,/g, ''), down = /^(?:dis|red|dec|cut|dro)/i.test(w), total = n + (down ? -1 : 1) * n * p / 100;
         return Math.abs(total - +y.replace(/,/g, '')) < 1e-9 * Math.max(1, n) ? `${x} ${down ? '-' : '+'} ${p}/100 * ${x}` : `${p}/100 * ${x}`; })
     .replace(/(?<!\d)(\d+(?:\.\d+)?)\s*(?:%|percent)(?:\s+[a-z]+){0,2}?\s+(?:of|on)\s+[$€£]?\s?(\d[\d,]*(?:\.\d+)?)(?![\d,.]|\s+(?:for|over|per|a|an|each|every|daily|weekly|monthly|quarterly|yearly|annually|compounded)\b)/gi, '$1/100 * $2')
@@ -84,7 +85,7 @@ export function nearest(s, all) {
 }
 
 async function one(said, read, all, runId) {
-  const lib = await checkPublic(said, all, runId);
+  const lib = twoWays(said) ? {} : await checkPublic(said, all, runId);
   if (lib.kind === 'library') {
     const f = (all || []).find(x => x.id === lib.id) || lib, show = factShown(f), np = notProven(f);
     return { s: said, ...lib, show, why: (show.label === 'PROVEN' ? `Fact ${lib.id} in the Atlas: a machine (${lib.checked_by}) checked its exact statement.` : `Fact ${lib.id} in the Atlas. ${show.note}`) + (np ? ` Not proven: ${np}` : '') };
@@ -99,16 +100,16 @@ async function one(said, read, all, runId) {
       const sg = c.maybe || unread || signed ? [] : suggest(c.said, `${said} ${spelled(said).text}`, said), near = sg.length || unread || signed ? null : nearest(c.said, all);
       out.push({ s: said1, label: 'NOT CHECKED', kind: 'none', suggest: sg, near,
         why: c.maybe ? `"${c.maybe.word}" may be a typo for a number word, so it was not checked.`
-          : unread ? 'Not checked: this is math the checker does not read yet. It reads + - * / ^ and one comparison between two sides, so work this one out by hand.'
+          : unread ? `Not checked: the checker does not read this math as written, so no verdict is given${why ? ': ' + String(why).replace(/^past exact arithmetic: /, '').replace(/\.?\s*$/, '.') : '.'}`
           : signed ? 'Not checked: it has math in it, but the words around the math are not read yet, so no verdict is given. The math written alone, with one comparison between two sides, is checked.'
           : sg.length === 1 ? 'Not checked: the math is written in words, which are not read yet, so no verdict is given. Click the math below to check it.'
           : sg.length ? 'Not checked: it has numbers but no math sign, and the machine never guesses whether they add or multiply. Pick the one you meant.'
-          : near ? 'Not checked: it is not word for word a fact in the Atlas, and it has no math to work out. A close fact is below.'
+          : near ? 'Not checked: it is not word for word a fact in the Atlas, and no math the checker reads was found in it. A close fact is below.'
           : 'Not checked: ' + (sourced(why, c.said) ? UNREAD_NUMBERS : reason(why).replace(/^./, x => x.toLowerCase())) });
       continue;
     }
     let [label, check, why] = whole(c, settle(c.form, c.said));
-    if (label === 'GUESS' && c.rest && /^only the part/.test(why)) { out.push({ s: said1, label: 'NOT CHECKED', kind: 'part', form: c.form, why: `Only the math, ${shown(c.form)}, was checked, and it holds. The other words ("${c.rest.slice(0, 60)}") are not something math can check.` }); continue; }
+    if (label === 'GUESS' && c.rest && /^only the part/.test(why)) { out.push({ s: said1, label: 'NOT CHECKED', kind: 'part', show: { ...four('PROVEN'), holds: 'the math' }, form: c.form, why: `Only the math, ${shown(c.form)}, was checked, and it holds. The other words ("${c.rest.slice(0, 60)}") are not something math can check.` }); continue; }
     if (label === 'GUESS' || label === 'OPEN') { out.push({ s: said1, label: 'NOT CHECKED', kind: label === 'OPEN' ? 'open' : 'none', form: c.form, why: sourced(why, c.said) ? 'Not checked: ' + UNREAD_NUMBERS : reason(why) }); continue; }
     const rec = await receipt(c.form, label, 'engine:' + check, runId, why);
     out.push({ s: said1, label, kind: 'engine', form: c.form, why: plain(label, check, why, c.form) + (read !== said && out.length === 0 ? ` Read as "${shown(read.replace(/[.!?]+$/, ''))}".` : ''), receipt: rec });
@@ -118,15 +119,17 @@ async function one(said, read, all, runId) {
 
 export async function check(text) {
   const all = await loadFacts(), runId = 'v3-' + Date.now().toString(36), rs = [];
+  const typed = String(text).replace(DEBRIS, '').trim(), n = norm(typed);
+  if (n && (all || []).some(f => f && typeof f.claim === 'string' && norm(f.claim) === n)) return [await one(typed, everyday(typed), all, runId)].flat();
   for (const s of sentences(text)) { const r = await one(s, everyday(s), all, runId); rs.push(...[r].flat()); }
   const kept = rs.slice(0, 40);
   if (rs.length > 40 || every(text).length > 40) kept.more = true;
   return kept;
 }
 
-export const ORDER = ['Proven, true', 'Proven, false', 'Measured', 'Reasoned', 'Guess'];
-const word = r => { const v = view(r); return v.label === 'PROVEN' ? `Proven, ${v.holds === 'false' ? 'false' : 'true'}` : v.word; };
-const CLS = { 'Proven, true': 'proven', 'Proven, false': 'proven', Measured: 'measured', Reasoned: 'reasoned', Guess: 'guess' };
+export const ORDER = ['Proven, true', 'Proven, the math', 'Proven, false', 'Measured', 'Reasoned', 'Guess'];
+const word = r => { const v = view(r); return v.label === 'PROVEN' ? `Proven, ${v.holds === 'false' ? 'false' : v.holds === 'the math' ? 'the math' : 'true'}` : v.word; };
+const CLS = { 'Proven, true': 'proven', 'Proven, the math': 'proven', 'Proven, false': 'proven', Measured: 'measured', Reasoned: 'reasoned', Guess: 'guess' };
 export function sorted(rs) { return ORDER.flatMap(w => rs.filter(r => word(r) === w)); }
 
 export function filter(out) {
@@ -157,9 +160,9 @@ function drawSorter(rs, out) {
 }
 
 export function render(rs, out) {
-  const n = w => rs.filter(r => word(r) === w).length, yes = n('Proven, true'), no = n('Proven, false'), src = n('Reasoned'), mes = n('Measured'), not = n('Guess');
+  const n = w => rs.filter(r => word(r) === w).length, yes = n('Proven, true'), math = n('Proven, the math'), no = n('Proven, false'), src = n('Reasoned'), mes = n('Measured'), not = n('Guess');
   out.summary.innerHTML = rs.length
-    ? `<b>${rs.length}</b> claim${rs.length > 1 ? 's' : ''}: <b>${yes}</b> proven true, <b>${no}</b> proven false, ${mes ? `<b>${mes}</b> measured, ` : ''}${src ? `<b>${src}</b> reasoned, ` : ''}<b>${not}</b> guess, not checked yet.${not ? ' A guess never means false: nothing here could check it yet.' : ''}${rs.more ? ` Only the first ${rs.length} claims were checked. Paste the rest to check them too.` : ''}`
+    ? `<b>${rs.length}</b> claim${rs.length > 1 ? 's' : ''}: <b>${yes}</b> proven true, ${math ? `<b>${math}</b> claim${math > 1 ? 's' : ''} whose math alone is proven, ` : ''}<b>${no}</b> proven false, ${mes ? `<b>${mes}</b> measured, ` : ''}${src ? `<b>${src}</b> reasoned, ` : ''}<b>${not}</b> guess, not checked yet.${not ? ' A guess never means false: nothing here could check it yet.' : ''}${rs.more ? ` Only the first ${rs.length} claims were checked. Paste the rest to check them too.` : ''}`
     : 'Type or paste something to check.';
   drawSorter(rs, out);
   const atlas = r => r.kind === 'library' ? ` &middot; <a href="atlas#${esc(r.id)}">open it in the Atlas</a>` : '';
@@ -171,7 +174,7 @@ export function render(rs, out) {
     + g.map(r => `<li data-k="${w}">${chip(r)}<div><p dir="auto">${esc(r.s)}</p><small>${esc(r.why)}${rec(r)}${atlas(r)}</small>${sug(r)}${near(r)}</div></li>`).join('')).join('');
   out.inline.innerHTML = rs.map(r => `<span data-k="${word(r)}"><mark class="${view(r).cls}" dir="auto">${esc(r.s)}</mark><sup>${chip(r)}</sup></span>`).join(' ');
   out.left.innerHTML = rs.map(r => `<p dir="auto" data-k="${word(r)}">${esc(r.s)}</p>`).join('');
-  out.right.innerHTML = rs.map(r => `<div data-k="${word(r)}"><p>${chip(r)}${r.form ? `<code>${esc(r.form)}</code> ` : ''}${esc(r.why)}${rec(r)}</p>${sug(r)}${near(r)}</div>`).join('');
+  out.right.innerHTML = rs.map(r => `<div data-k="${word(r)}"><p>${chip(r)} ${r.form ? `<code>${esc(r.form)}</code> ` : ''}${esc(r.why)}${rec(r)}</p>${sug(r)}${near(r)}</div>`).join('');
   filter(out);
 }
 

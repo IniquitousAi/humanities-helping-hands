@@ -1,4 +1,4 @@
-import { SHOW, LABELS } from '../score_words.js';
+import { SHOW, LABELS, sinceWords } from '../score_words.js';
 import { getJSON, failed } from '../getjson.js';
 const $ = id => document.getElementById(id);
 export const STALE_HOURS = 6;
@@ -17,7 +17,7 @@ async function start() {
       n.textContent = b.now[k] == null ? 'not measured' : b.now[k].toLocaleString('en-US');
       if (b.now[k] == null) n.className = 'none';
       w.textContent = words;
-      if (prev && b.now[k] != null && prev[k] != null) { const ch = b.now[k] - prev[k]; d.textContent = `${ch >= 0 ? '+' : ''}${ch} since ${prev.day}`; }
+      d.textContent = sinceWords(b.now, prev, k);
       cell.append(n, ' ', w, d); grid.append(cell);
     }
   }

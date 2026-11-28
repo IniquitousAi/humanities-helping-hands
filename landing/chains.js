@@ -14,7 +14,8 @@ export function chainOf(f) {
     if (!f.theorem) throw new Error(`${f.id}: says Lean checked it but names no theorem`);
     const mathlib = f.checked_by === 'Lean (Mathlib)';
     const upgraded = f.theorem.startsWith('Checked.');
-    if (upgraded && f.claim_label !== 'GUESS') steps.push({ label: 'OPEN', what: 'The real-world fact', detail: f.not_proven || 'Only the numbers in it are proven.' });
+    if (upgraded && f.claim_label === 'OPEN') steps.push({ label: 'OPEN', what: 'The real-world fact', detail: f.not_proven || 'Only the numbers in it are proven.' });
+    else if (f.claim_label === 'PROVEN') steps.push({ label: 'PROVEN', what: 'The plain English line', detail: 'Its words are the statement checked below.' });
     else steps.push({ label: 'GUESS', what: 'The plain English line',
       detail: f.not_proven || 'A person wrote these words to match the answer below; Lean checks the answer, not the words.' });
     steps.push({ label: 'PROVEN', what: upgraded ? 'The numbers in it' : mathlib ? 'The exact statement Lean checked' : 'The answer Lean proved',

@@ -1,6 +1,11 @@
+import { shown, factShown, FOUR, ORDER } from '../../labels.js';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const tag = l => `<span class="tag ${l === 'PROVEN' ? 'proven' : l === 'FALSIFIED' ? 'falsified' : 'guess'}">${esc(l)}</span>`;
+const draw = s => { const cls = FOUR[s.label].cls; return `<span class="tag ${cls}">${s.label}</span>${s.holds ? ` <span class="holds">${esc(s.holds[0].toUpperCase() + s.holds.slice(1))}.</span>` : ''}`; };
+const tag = engine => draw(shown(typeof engine === 'string' && /^[A-Z][A-Z -]*$/.test(engine) ? engine : 'NOT CHECKED'));
+const fine = s => !!s && typeof s === 'object' && ORDER.includes(s.label) && typeof s.holds === 'string' && /^(?:[a-z][a-z ]{0,39})?$/.test(s.holds);
+const shownOf = a => fine(a.shown) ? a.shown
+  : a.kind === 'library' && (a.label === 'PROVEN' || a.label === 'ARITHMETIC-CHECKED') ? factShown({ label: a.label, claim_label: a.words_label }) : null;
 export async function ask(claim, website, fetchFn = fetch, ms = 8000) {
   for (let i = 0; i < 2; i++) {
     const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
@@ -18,8 +23,9 @@ export async function ask(claim, website, fetchFn = fetch, ms = 8000) {
 export function render(a) {
   if (!a || typeof a !== 'object' || (!a.error && (typeof a.label !== 'string' || typeof a.plain !== 'string')))
     a = { error: 'The checker sent back an answer this page cannot read. Nothing was checked. Try again in a minute.' };
-  if (a.error) return `<p>${tag('NOT CHECKED')} ${esc(a.error)}</p>`;
-  let h = `<p>${tag(a.label)} ${esc(a.plain)}</p>`;
+  if (a.error) return `<p>${tag('GUESS')} ${esc(a.error)}</p>`;
+  const s = shownOf(a);
+  let h = `<p>${s ? draw(s) : tag(a.label)} ${esc(a.plain)}</p>`;
   const l = String(a.link || ''), own = !/[\\\s\u0000-\u001f\u007f]/.test(l) && ((l[0] === '/' && l[1] !== '/') || l.startsWith('https://humanitieshelpinghands.com/'));
   if (a.kind === 'library') h += `<p>Words: ${tag(a.words_label)}${own ? ` <a href="${esc(a.link)}">See the fact</a>` : ''}</p>`;
   if (a.receipt) h += `<details class="layer"><summary>Receipt</summary><pre>${esc(JSON.stringify(a.receipt, null, 1))}</pre></details>`;

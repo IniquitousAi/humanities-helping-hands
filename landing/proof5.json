@@ -1,22 +1,22 @@
 {
- "built": "2026-11-27T12:59:21-06:00",
+ "built": "2026-11-28T16:30:28-06:00",
  "how": "python tools/proof5.py, run by every site update",
- "unattended_at": "2026-11-27T12:26:35-06:00",
+ "unattended_at": "2026-11-28T16:00:44-06:00",
  "checks": [
   {
    "n": 1,
    "name": "Free",
    "says": "Every public page and the AI tool door load signed out: no login, no paywall.",
-   "pass": true,
-   "receipt": "30 of 30 sitemap pages and /mcp answered 200 signed out, no login or paywall (fetched 2026-11-27T12:40:49-06:00)",
+   "pass": false,
+   "receipt": "the last signed-out live fetch is 27 h old",
    "blocks": false
   },
   {
    "n": 2,
    "name": "Open",
    "says": "The site code and the whole library (facts.json) download freely, with the license.",
-   "pass": true,
-   "receipt": "facts.json (170 facts), the site's code and LICENSE.txt (Apache 2.0) downloaded signed out (fetched 2026-11-27T12:40:49-06:00)",
+   "pass": false,
+   "receipt": "the last signed-out live fetch is 27 h old",
    "blocks": false
   },
   {
@@ -32,7 +32,7 @@
    "name": "Shows its own mistakes",
    "says": "Every upload our own checks stopped, rebuilt from the log on every update.",
    "pass": true,
-   "receipt": "310 failed runs listed from the upload log, newest first",
+   "receipt": "317 failed runs listed from the upload log, newest first",
    "blocks": false
   },
   {
@@ -40,9 +40,9 @@
    "name": "Works when Daniel isn't there",
    "says": "A scheduled job rebuilds, checks and uploads the site with nobody at the PC.",
    "pass": true,
-   "receipt": "\"HHH Update\" ran by itself at 2026-11-27T12:26:35-06:00, exit 0 in Windows Task Scheduler (every 2 h)",
+   "receipt": "\"HHH Update\" ran by itself at 2026-11-28T16:00:44-06:00, exit 0 in Windows Task Scheduler (every 2 h)",
    "blocks": false
   }
  ],
- "passed": 5
+ "passed": 3
 }

@@ -2,7 +2,7 @@
 
 HHH was started by Daniel Steadham, with a big hand from its [founders](https://humanitieshelpinghands.com/founders/). It is free for everyone and built for all of humanity. Want to help? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Every claim, checked in the open. Paste a sentence, a machine works out the math in it, and the sentence comes back **Proven**, **False** or **Not checked**, with the working shown. The live site is [humanitieshelpinghands.com](https://humanitieshelpinghands.com).
+Every claim, checked in the open. Paste a sentence, a machine works out the math in it, and the sentence comes back **Proven, true**, **Proven, false** or **Guess, not checked yet**, with the working shown. The live site is [humanitieshelpinghands.com](https://humanitieshelpinghands.com).
 
 This library belongs to everyone. Read it, run it, build on it.
 
@@ -49,15 +49,17 @@ It prints `PROVEN` for the first sentence and `FALSIFIED` for the second, each w
 
 ## What the labels mean
 
-- **PROVEN**: a machine worked the math out exactly, or a proof checker accepted the proof.
-- **FALSIFIED** (shown as False): the math, as written, does not hold. The exact value is shown.
-- **GUESS** (shown as Not checked): the checker could not settle it. Not checked never means false.
+The checker's own names are shown to a reader as a label with a plain word beside it:
+
+- **PROVEN** (shown as Proven, true): a machine worked the math out exactly, or a proof checker accepted the proof.
+- **FALSIFIED** (shown as Proven, false): the math, as written, does not hold. The exact value is shown. False is a result of the check, not a label of its own.
+- **GUESS** (shown as Guess, not checked yet): the checker could not settle it. Not checked yet never means false.
 
 ## What it does not do
 
-- It reads math in sentences: sums, percents, shares, units, rates, primes. History, health and news come back Not checked.
-- When a sentence could mean two things, it does not pick one and call the other false. "Double 2 + 3 is 10." comes back Not checked, with a note to add brackets.
-- A wrong answer that was read from loose words is held back as Not checked, because the sentence may count something the checker does not read.
+- It reads math in sentences: sums, percents, shares, units, rates, primes. History, health and news come back Guess, not checked yet.
+- When a sentence could mean two things, it does not pick one and call the other false. "Double 2 + 3 is 10." comes back Guess, not checked yet, with a note to add brackets.
+- A wrong answer that was read from loose words is held back as Guess, not checked yet, because the sentence may count something the checker does not read.
 - This folder is a copy made for reading and reuse. Every file in `landing/` is what the live site already serves. Not in it yet: the site's server parts (the door AI tools use, the counter, the forms), the tools that build and upload the live site, and most of its tests. Also left out: two run logs the live site shows (`mistakes.json`, `updated.json`), five old pages the live site now forwards to their newer versions, and its hosting settings file.
 - The notes inside the code were taken out of this copy. This page and the tests are the explanation for now.
 

@@ -1,7 +1,8 @@
+import { FOUR, chipHTML } from '/labels.js';
 const root = document.getElementById('cases-body');
 const tabs = document.getElementById('cases-tabs');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const CHIP = { PROVEN: 'proven', MEASURED: 'measured', REASONED: 'reasoned', GUESS: 'guess' };
+const chipOf = e => { const f = FOUR[e.label] || FOUR.GUESS; return chipHTML({ word: f.word, cls: f.cls, holds: e.holds || '' }); };
 
 function draw(c, anon) {
   const status = c.status === 'open' ? '<span class="case-status" title="Still being argued. A label can change when new facts come in.">Open case</span>' : '';
@@ -10,8 +11,8 @@ function draw(c, anon) {
     <div class="case-cols" aria-hidden="true"><span>What was said</span><span>How sure we can be, and why</span></div>
     <ol class="case-list">${c.entries.map(e => `<li class="panel case-row">
       <div class="case-said"><span class="case-who">${esc(anon ? e.who : (e.handle || e.who))} said</span><p>${esc(e.said)}</p></div>
-      <div class="case-verdict"><span class="chip ${CHIP[e.label] || 'guess'}">${esc(e.label[0] + e.label.slice(1).toLowerCase())}</span>
-        <p>${esc(e.why)}${e.source ? ` <span class="case-src">Source: ${e.sourceLink ? `<a href="${esc(e.sourceLink)}" rel="noopener noreferrer" target="_blank">${esc(e.source)}</a>` : esc(e.source)}.</span>` : ''}${e.link ? ` <a href="${esc(e.link)}">See the proof</a>` : ''}</p></div></li>`).join('')}</ol>
+      <div class="case-verdict">${chipOf(e)}
+        <p>${esc(e.why)}${e.source ? ` <span class="case-src">Source: ${e.sourceLink ? `<a href="${esc(e.sourceLink)}" rel="noopener noreferrer" target="_blank">${esc(e.source)}</a>` : esc(e.source)}.</span>` : ''}${e.link ? ` <a href="${esc(e.link)}">See the proof</a>` : ''}${e.rerun ? ` <a href="${esc(e.rerun)}">Run it yourself</a>` : ''}</p></div></li>`).join('')}</ol>
     ${c.takeaway ? `<p class="case-take"><b>The lesson:</b> ${esc(c.takeaway)}</p>` : ''}`;
 }
 

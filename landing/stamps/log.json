@@ -124,6 +124,18 @@
    "date": "2026-11-27",
    "manifest": "/stamps/cdae1f78fb4fbcc27f8122f196d205d8a64476f67c9d18d0ebcc3437d8e81752.txt",
    "signed": false
+  },
+  {
+   "hash": "7fffa3ec1dc607e4845850b1633af384d05a97276aa336f91828ea8fa2498aa7",
+   "date": "2026-11-28",
+   "manifest": "/stamps/7fffa3ec1dc607e4845850b1633af384d05a97276aa336f91828ea8fa2498aa7.txt",
+   "signed": false
+  },
+  {
+   "hash": "eddaecd0b991bc3f22adb445537e26eb42e41ae9b8b09bdc325ab7c1f83a3e64",
+   "date": "2026-11-28",
+   "manifest": "/stamps/eddaecd0b991bc3f22adb445537e26eb42e41ae9b8b09bdc325ab7c1f83a3e64.txt",
+   "signed": false
   }
  ]
 }

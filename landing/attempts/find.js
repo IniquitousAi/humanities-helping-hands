@@ -59,7 +59,7 @@ function run() {
   $('idea-wall').replaceChildren(...(walls.length ? [el('span', 'tag reasoned', 'REASONED'), ' Watch out: ' + walls.join(' ')] : []));
   const count = $('idea-count'); count.hidden = !q;
   if (!q) return count.replaceChildren();
-  if (!hits.length) return count.replaceChildren(el('span', 'tag open', 'NO MATCH LOGGED'),
+  if (!hits.length) return count.replaceChildren(el('span', 'tag plain', 'NO MATCH LOGGED'),
     ' None of the logged attempts uses these words. Your idea may be new, or worded differently: try another word for the same step.');
   const n = hits.length, shown = hits.slice(0, 8).map(h => line(h.i));
   count.replaceChildren(`${n} past attempt${n === 1 ? '' : 's'} share${n === 1 ? 's' : ''} your words. Read where ${n === 1 ? 'it' : 'they'} broke before you start:`, ...shown);

@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://humanitieshelpinghands.com/og.png">
 <meta name="description" content="A tutorial for humans: eight machine-proved facts, from one a child can check to the edge of what is known.">
 <link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script>(function(){var h=document.documentElement,k=['kids','everyone','technical'],l=new URLSearchParams(location.search).get('level');h.dataset.js='';if(k.indexOf(l)==-1){l=null;try{l=localStorage.getItem('hhh-level')}catch(e){}}if(k.indexOf(l)!=-1)h.dataset.level=l;var t=null;try{t=localStorage.getItem('hhh-theme')}catch(e){}h.dataset.theme=t=='light'?'light':'dark'})()</script><link rel="stylesheet" href="/v3/modes.css"><link rel="stylesheet" href="/v3/v3.css"><link rel="stylesheet" href="/v3-frame.css"><script type="module" src="/level.js"></script>
+<script>(function(){var h=document.documentElement,k=['kids','everyone','technical'],l=new URLSearchParams(location.search).get('level');h.dataset.js='';if(k.indexOf(l)==-1){l=null;try{l=localStorage.getItem('hhh-level')}catch(e){}}if(k.indexOf(l)!=-1)h.dataset.level=l;var t=null;try{t=localStorage.getItem('hhh-theme')}catch(e){}h.dataset.theme=t=='light'?'light':'dark'})()</script><link rel="stylesheet" href="/v5/modes.css"><link rel="stylesheet" href="/v5/v3.css"><link rel="stylesheet" href="/v3-frame.css"><link rel="stylesheet" href="/start/start.css"><script type="module" src="/level.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -25,12 +25,11 @@
 
 <header class="bar"><div class="wrap bar-in">
   <a class="brand" href="/v5/"><b>HHH</b><span>Humanities Helping Hands</span></a>
-  <nav class="links" aria-label="Pages"><a href="/v5/check">Check</a><a href="/v5/atlas">Atlas</a><a href="/v5/open">Open problems</a><a href="/v5/plans">Plans</a><a href="/v5/book">The Book</a><a href="/v5/founders">Founders</a><a href="/scoreboard/">Scoreboard</a></nav>
+  <nav class="links" aria-label="Pages"><a href="/v5/check">Check</a><a href="/v5/atlas">Atlas</a><a href="/v5/open">Open problems</a><a href="/v5/plans">Plans</a><a href="/v5/book">The Book</a><a href="/v5/founders">Founders</a></nav>
+  <nav class="site-nav modes" aria-label="Reading level"><div class="level-switch" role="group" aria-label="Reading level"><p class="level-keys"><button type="button" data-pick="kids" aria-pressed="false">Kids</button><button type="button" data-pick="everyone" aria-pressed="true">Everyone</button><button type="button" data-pick="technical" aria-pressed="false">Technical</button></p></div></nav>
   <a class="btn btn-main" href="/v5/check">Check a claim</a>
 </div></header>
-<main class="page v3f" id="main">
-  <nav class="site-nav v3f-levels" aria-label="Reading level"><div class="level-switch" role="group" aria-label="Reading level"><p class="level-keys"><button type="button" data-pick="kids" aria-pressed="false">Kids</button><button type="button" data-pick="everyone" aria-pressed="true">Everyone</button><button type="button" data-pick="technical" aria-pressed="false">Technical</button></p></div></nav>
-  <header class="mast">
+<main class="page v3f" id="main">  <header class="mast">
     <div class="kicker">Humanities Helping Hands</div>
     <h1>Start Here</h1>
     <p class="sub"><span data-level="kids">Eight steps from a simple fact to the edge of what is known. A computer checked each one.</span><span data-level="everyone">The Atlas is a tutorial for humans. It starts at facts a three-year-old can check and climbs, one machine-proved step at a time, to where proven knowledge ends. A proof covers the formal statement, not our English summary of it.</span><span data-level="technical">Pedagogical progression from elementary arithmetic primitives to undecidability. Each step references a verified theorem in facts.json. Formal verification establishes the Lean kernel AST, distinct from prose annotations.</span></p>
@@ -54,18 +53,18 @@
   <section class="founders counters" id="counters">
     <h2><span class="num">II.</span>Each weakness, and its counter</h2>
     <div class="lv"><p data-level="kids">People and computers are good at different things. Together, each helps the other.</p><p data-level="everyone">Humans and machines fail in complementary ways. Paired together, each cognitive system compensates for the specific limitations of the other.</p><p data-level="technical">Complementary failure modes: human cognitive heuristics exhibit bounded working memory; automated verification provides deterministic soundness.</p></div>
-    <table>
-      <thead><tr><th>The weakness</th><th>The counter</th><th>Label</th></tr></thead>
-      <tbody>
-        <tr><td><b>Human memory is small.</b> We hold about seven items at once, and what we learn fades fast without review.</td><td>A machine stores checked facts and never forgets them; search finds one in a moment.</td>
-          <td><span class="tag reasoned">REASONED</span><small data-kids-omit>Miller 1956, doi 10.1037/h0043158; Murre and Dros 2015, doi 10.1371/journal.pone.0120644. The counter is a guess.</small></td></tr>
-        <tr><td><b>Re-reading is a weak way to learn.</b> A review of ten study methods rated it low use: its benefits were small or narrow.</td><td>A machine-checked fact never needs re-checking by hand; anyone can re-run its check instead.</td>
-          <td><span class="tag reasoned">REASONED</span><small data-kids-omit>Dunlosky and others 2013, doi 10.1177/1529100612453266. The counter is a guess.</small></td></tr>
-        <tr><td><b>Human judgment has blind spots.</b> Under uncertainty we use rules of thumb that lead to steady, predictable errors.</td><td>A proof checker judges the step, not who said it.</td>
-          <td><span class="tag reasoned">REASONED</span><small data-kids-omit>Tversky and Kahneman 1974, doi 10.1126/science.185.4157.1124. The counter is a guess.</small></td></tr>
-        <tr><td><b>A machine has no taste.</b> It cannot tell which fact is beautiful or worth caring about.</td><td>A person knows what is worth knowing.</td><td><span class="tag reasoned">REASONED</span></td></tr>
-        <tr><td><b>A machine has no new ideas.</b> It works from what already exists.</td><td>A person asks the new question nobody asked.</td><td><span class="tag reasoned">REASONED</span></td></tr>
-        <tr><td><b>A machine cannot judge what matters to people.</b></td><td>A person knows what the work is for, and picks the goal.</td><td><span class="tag reasoned">REASONED</span></td></tr>
+        <table role="table" aria-label="Each weakness, and its counter">
+      <thead role="rowgroup"><tr role="row"><th role="columnheader">The weakness</th><th role="columnheader">The counter</th><th role="columnheader">Label</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><td role="cell"><b>Human memory is small.</b> We hold about seven items at once, and what we learn fades fast without review.</td><td role="cell">A machine stores checked facts and never forgets them; search finds one in a moment.</td>
+          <td role="cell"><span class="tag reasoned">REASONED</span><small data-kids-omit>Miller 1956, doi 10.1037/h0043158; Murre and Dros 2015, doi 10.1371/journal.pone.0120644. The counter is a guess.</small></td></tr>
+        <tr role="row"><td role="cell"><b>Re-reading is a weak way to learn.</b> A review of ten study methods rated it low use: its benefits were small or narrow.</td><td role="cell">A machine-checked fact never needs re-checking by hand; anyone can re-run its check instead.</td>
+          <td role="cell"><span class="tag reasoned">REASONED</span><small data-kids-omit>Dunlosky and others 2013, doi 10.1177/1529100612453266. The counter is a guess.</small></td></tr>
+        <tr role="row"><td role="cell"><b>Human judgment has blind spots.</b> Under uncertainty we use rules of thumb that lead to steady, predictable errors.</td><td role="cell">A proof checker judges the step, not who said it.</td>
+          <td role="cell"><span class="tag reasoned">REASONED</span><small data-kids-omit>Tversky and Kahneman 1974, doi 10.1126/science.185.4157.1124. The counter is a guess.</small></td></tr>
+        <tr role="row"><td role="cell"><b>A machine has no taste.</b> It cannot tell which fact is beautiful or worth caring about.</td><td role="cell">A person knows what is worth knowing.</td><td role="cell"><span class="tag reasoned">REASONED</span></td></tr>
+        <tr role="row"><td role="cell"><b>A machine has no new ideas.</b> It works from what already exists.</td><td role="cell">A person asks the new question nobody asked.</td><td role="cell"><span class="tag reasoned">REASONED</span></td></tr>
+        <tr role="row"><td role="cell"><b>A machine cannot judge what matters to people.</b></td><td role="cell">A person knows what the work is for, and picks the goal.</td><td role="cell"><span class="tag reasoned">REASONED</span></td></tr>
       </tbody>
     </table>
     <p class="cite">Nothing in this table is PROVEN: no machine has checked it. The studies back only the human weaknesses.</p>
@@ -75,21 +74,23 @@
     <h2><span class="num">III.</span>For kids and parents</h2>
     <div class="lv">
       <div data-level="kids">
-        <p><b><a href="/kids/">Kids mode is open.</a></b> Games for ages 3 to 6 to learn letters, counting and shapes, with picture and sound. No ads, no tracking. Works offline.</p>
-        <p>Math facts there are PROVEN because a computer checks them. Other facts say REASONED: books and studies back them.</p>
+        <p><b><a href="/kids/">Kids mode is open.</a></b> Type a sum, like 7 + 5 = 12. A robot checks it and says yes, no, or that it can't check it yet. You do not need an account.</p>
+        <p>When the robot works a sum out, the answer is PROVEN. When only the numbers were checked, it says REASONED: books and experts back it.</p>
       </div>
       <div data-level="everyone">
-        <p><b><a href="/kids/">Kids mode is open.</a></b> Letters, counting and shapes for ages 3 to 6, by picture and sound, with no account, no ads and no rewards to chase; it works offline. The aim: a child who grows up smart, helpful to others, and free to choose what to become.</p>
-        <p>Math facts there can be PROVEN, because a machine checks them. Anything about how children learn or grow will say REASONED, backed by studies, with the study and how strong it is, and never PROVEN. Nobody has proved a way to raise a smart child, and we will not claim one.</p>
+        <p><b><a href="/kids/">Kids mode is open.</a></b> A child types a sum, like 7 + 5 = 12, and a robot checks it. It answers Yes, true; No, not true, with what the sum really makes; or Can't check yet, which never means wrong. No account and no rewards to chase. The aim: a child who grows up smart, helpful to others, and free to choose what to become.</p>
+        <p>A sum the robot works out is PROVEN, because a machine checks it. Anything about how children learn or grow will say REASONED, backed by studies, with the study and how strong it is, and never PROVEN. Nobody has proved a way to raise a smart child, and we will not claim one.</p>
       </div>
       <div data-level="technical">
-        <p><b><a href="/kids/">Kids mode:</a></b> Early childhood cognitive foundation suite (ages 3 to 6): literacy primitives, arithmetic counting, spatial topology. Fully offline PWA with local audio caching and zero network telemetry.</p>
-        <p>Epistemic boundary: formal mathematical operations are labeled PROVEN via deterministic verification. Developmental psychology claims are bounded by peer-reviewed empirical literature (REASONED) with full DOI citations.</p>
+        <p><b><a href="/kids/">Kids mode:</a></b> an arithmetic checker for children, such as 7 + 5 = 12. A sum it works out reads Yes or No (PROVEN; a No gives the true value), a claim whose numbers alone were checked reads Experts say so (REASONED), and anything it cannot check reads Can't check yet (GUESS). No account, no reward tokens.</p>
+        <p>Scope: Kids mode checks arithmetic only. It shows no studies and makes no claim about how children learn or grow. Any such claim added later will read REASONED with its source, never PROVEN.</p>
       </div>
     </div>
   </section>
   <section class="closing" aria-label="Next step"><p>Have a claim to check?</p><a class="go" href="/v5/check">Check a claim</a></section>
-  <footer class="foot"><a href="/charter/">The Charter</a> &middot; <a href="/open/">Open problems, piece by piece</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/support/">Support</a> &middot; Humanities Helping Hands &middot; <a href="/verify/">Check a stamp</a><br>Open to read and use. Pay only for a stamp or a check. &middot; Daniel Steadham, Humanities Helping Hands &middot; <a href="/stamp/">Version 7bcbf19f3d</a></footer>
+  <footer class="foot"><div class="wrap foot-in"><b>HHH</b><span>Open to read and use. Pay only for a stamp or a check.</span>
+  <nav class="foot-links" aria-label="Site"><a href="/charter/">The Charter</a><a href="/open/">Open problems, piece by piece</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a><a href="/verify/">Check a stamp</a></nav>
+  <span class="credit">Daniel Steadham, Humanities Helping Hands</span><a class="credit" href="/stamp/">Version 3a64b38d9e</a></div></footer>
 </main>
 
 </body></html>

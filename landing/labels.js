@@ -24,15 +24,24 @@ export function shown(engine) {
 }
 export function factShown(f) {
   const s = shown(f?.label === 'PROVEN' ? 'PROVEN' : 'ARITHMETIC-CHECKED');
-  return { ...s, holds: '', note: s.label === 'PROVEN' ? '' : 'Its arithmetic is machine-checked; the real-world part rests on its source.' };
+  const math = s.label === 'PROVEN' && !!f?.claim_label && f.claim_label !== 'PROVEN';
+  return { ...s, holds: math ? 'the math' : '', note: s.label === 'PROVEN' ? '' : 'Its arithmetic is machine-checked; the real-world part rests on its source.' };
 }
+export const kidsWord = s => s.label === 'PROVEN' && s.holds === 'the math' ? 'The math is checked' : s.label === 'REASONED' && s.note ? 'Numbers checked' : KIDS[s.label];
+export const checkedKind = f => /[=<>≤≥∀∃→↔⊆∈]|prime/.test(f?.checked_as || '') ? 'statement' : 'answer';
 export function notProven(f) {
-  if (f?.not_proven) return String(f.not_proven);
+  const words = f?.label === 'PROVEN' && f?.claim_label && f.claim_label !== 'PROVEN' && shown(f.claim_label).label === 'GUESS'
+    ? `Its words are a ${FOUR.GUESS.word}, not checked. ` : '';
+  if (f?.not_proven) return words + String(f.not_proven);
   if (f?.label === 'PROVEN' && f?.claim_label && f.claim_label !== 'PROVEN')
-    return `A machine checked only the exact statement ${f.checked_as ? `“${f.checked_as}”` : 'shown'}. That these words say the same thing about the real world is not proven.`;
+    return `${words}A machine checked only the exact ${checkedKind(f)} ${f.checked_as ? `“${f.checked_as}”` : 'shown'}. That these words say the same thing about the real world is not proven.`;
   return '';
 }
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+export function sourceHTML(f) {
+  const c = (Array.isArray(f?.cite) ? f.cite : []).filter(u => typeof u === 'string' && u.startsWith('https' + '://') && !/[\s"<>]/.test(u));
+  return c.length ? `Source: ${c.map(u => `<a href="${esc(u)}" rel="noopener noreferrer">${esc(new URL(u).hostname.replace(/^www\./, ''))}</a>`).join(', ')}` : '';
+}
 export function chipHTML(s) {
   const c = `<span class="chip ${s.cls}">${s.word}</span>`;
   return s.holds ? `<span class="lab-pair">${c}<span class="holds">${esc(s.holds)}</span></span>` : c;

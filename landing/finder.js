@@ -106,7 +106,8 @@ function ovenStep(a, b, f, text, sentence, change) {
 function tempChange(a, b, f, text, lead, change) {
   if (!change || a.kind !== 'temp' || a.t === b.t || !/\b(?:by|of)\s+$/i.test(lead)) return '';
   const d = a.n * (a.t === 'F' ? 5 / 9 : 9 / 5);
-  if (Math.abs(d - b.n) <= 0.5 * 10 ** -b.d * (1 + 1e-9) || settleForm(f, text)[0] !== 'PROVEN') return '';
+  const v = settleForm(f, text);
+  if (Math.abs(d - b.n) <= 0.5 * 10 ** -b.d * (1 + 1e-9) || !(v[0] === 'PROVEN' || (v[0] === 'GUESS' && v[1] === 'reading' && /is right only as a rounding/.test(v[2])))) return '';
   return `a change in temperature converts without the 32 (a change of ${a.n} °${a.t} is a change of ${+d.toFixed(1)} °${b.t}), and these two amounts match only as two temperatures, so no verdict is given`;
 }
 function conversion(a, b, change) {
@@ -205,12 +206,29 @@ const totalWith = (all, x, p, cost, y) => {
   if (!(X > 0) || Math.abs(Y - X * P / 100) <= half || Math.abs(Y - X / (1 + P / 100)) <= half) return all;
   return `(${x} + ${p}/100 * ${x})${cost ? ' =' : ''}`;
 };
-const scaled = s => s.replace(new RegExp(String.raw`(?<=\b(?:of|off|on|the|an?|my|your|our|his|her|their|double|twice|triple)\s+[$€£]?)${N_}\s+(thousand|million|billion|trillion|dozen)\b(?!\s*(?:[.!?;]|$))`, 'gi'), (all, n, k) => {
+const tipTotal = (all, a, p, cur, b, c) => {
+  const cut = s => s.replace(/,$/, ''), v = s => Number(s.replace(/,/g, '')), A = v(a), P = v(p), B = v(b), C = v(c);
+  const rounded = (x, y, s) => Math.abs(x - y) > 1e-9 && Math.abs(x - y) <= 0.5 * 10 ** -((cut(s).split('.')[1] || '').length);
+  if (!(A > 0) || rounded(B, A * P / 100, b) || rounded(C, A + B, c)) return all;
+  return `(${p}/100 * ${cut(a)}) is ${cur}${cut(b)}, so (${cut(a)} + ${cut(b)}) is `;
+};
+const TIP_OF = new RegExp(String.raw`^(\s*)(?:the|a|an|1|my|our|your)\s+(?:sales\s+tax|tax|tip|gratuity)\s+(?:is|was|would\s+be|comes\s+to)\s+(\(\d[\d.]*\/100 \* \d[\d.]*\)),?\s+(?:which|that)\s+(?:is|comes\s+to|makes|would\s+be)\s+[$€£]?(\d[\d,]*(?:\.\d+)?)(?=\s*[.!]?\s*$)`, 'i');
+const tipOf = s => s.replace(TIP_OF, (all, lead, f, n) => `${lead}${f} is ${n}`);
+const spell = (n, k) => {
   const [i, f = ''] = n.replace(/,/g, '').split('.');
   const [d, places] = /^dozen$/i.test(k) ? [String(BigInt(i + f) * 12n), f.length] : [`${i}${f}${'0'.repeat(Math.max(0, SCALES[k.toLowerCase()] - f.length))}`, Math.max(0, f.length - SCALES[k.toLowerCase()])];
   const w = d.padStart(places + 1, '0'), out = places ? `${w.slice(0, -places)}.${w.slice(-places)}`.replace(/\.?0+$/, '') : w;
   return out.replace(/^0+(?=\d)/, '');
-});
+};
+const SCALE_HEDGE = /≈|~|%|\b(?:about|approx(?:imately)?|roughly|around|nearly|almost|some|close\s+to|over|under|more\s+than|less\s+than|at\s+(?:least|most)|up\s+to|or\s+so|give\s+or\s+take|per\s*cent|round(?:ed|ing|s)?|nearest|between)\b|\bfrom\b[^.!?;]*\bto\b/i;
+const SCALE_LEFT = /\d\s+(?:thousand|million|billion|trillion)\b/i;
+const BARE_SCALE = new RegExp(String.raw`(?<![\w.,])([$€£]?)${N_}\s+(thousand|million|billion|trillion)\b(?=\s*(?:[.!?;,]|$|[=+*×÷])|\s+-\s|\s+(?:is|was|equals|plus|minus|times|divided|multiplied)\b)`, 'gi');
+const scaled = (s, page) => {
+  const out = s.replace(new RegExp(String.raw`(?<=\b(?:of|off|on|the|an?|my|your|our|his|her|their|double|twice|triple)\s+[$€£]?)${N_}\s+(thousand|million|billion|trillion|dozen)\b(?!\s*(?:[.!?;]|$))`, 'gi'), (all, n, k) => spell(n, k));
+  if (page || SCALE_HEDGE.test(out)) return out;
+  const t = out.replace(BARE_SCALE, (all, c, n, k) => `(${c}${n.replace(/,/g, '')} * 1${'0'.repeat(SCALES[k.toLowerCase()])})`);
+  return SCALE_LEFT.test(t) ? out : t;
+};
 const OTHER_MONEY = /\b(?:cents?|pennies|penny|pence|yen|euros?|pounds?|pesos?|rupees?|yuan|francs?|quarters?(?!\s+of\b)|dimes?|nickels?|cad|aud|gbp|eur|jpy|usd|canadian|australian)\b|[€£¥₹¢]/i;
 const dollars = s => OTHER_MONEY.test(s) ? s : s.replace(new RegExp(String.raw`(?<=\d)\s+(?:dollars?|bucks)\b`, 'gi'), '');
 const MIXPCT = new RegExp(String.raw`(?<![\w.,/])(\d+)\s+(\d+)\/(\d+)\s*(?:%|percent\b)\s+(?:of\s+(?:(?:the|an?|my|your|our|his|her|their)\s+)?|(?:contingency\s+fee|contingency|(?:attorney'?s?|legal)\s+fee|fee|commission|share|cut)\s+(?:on|of)\s+(?:(?:the|an?)\s+)?)[$€£]?${N_}(?:\s+(?!(?:is|was|are|for|over|per|a|an|each|and|or|daily|weekly|monthly|yearly)\b)[a-z]+)?(?=\s*(?:=|\b(?:is|was|are|comes\s+to|would\s+be|will\s+be|equals)\b))`, 'gi');
@@ -315,6 +333,7 @@ const GROUPS = s => mixpct(s)
   .replace(new RegExp(String.raw`\bdamages\s+of\s+[$€£]?${N_}\s+(doubled|trebled|tripled)(?=\s*(?:=|\b(?:is|are|was|were|come\s+to|comes\s+to|would\s+be|will\s+be)\b))`, 'gi'), (all, n, k) => `(${/^d/i.test(k) ? 2 : 3} * ${n})`)
   .replace(new RegExp(String.raw`(?<![\w.,])(?:${N_}\s*(?:%|percent\b)|(?:a|one|1)[\s-](third|quarter|fifth|tenth))\s+(?:contingency\s+fee|contingency|(?:attorney'?s?|legal|management|processing|finder'?s|late)\s+fee|fee|sales\s+tax|tax|commission|retainer|interest|tip|gratuity|royalty|deposit|down\s+payment|surcharge|penalty|service\s+charge)\s+on\s+(?:an?\s+|the\s+)?[$€£]?${N_}(?:\s+(?!(?:daily|weekly|monthly|quarterly|per|a|each|for|over|and|or|is|was|shares?|copies|copy|units?|items?|pages?|books?|tickets?|people|persons?|members?|acres?|hours?|days?)\b)[a-z]+)?(?=\s*(?:=|\b(?:is|was|comes\s+to|would\s+be|will\s+be|equals)\b))`, 'gi'),
     (all, p, k, n, off, str) => FEE_TAKEN.test(str.slice(0, off)) || YEAR_AMOUNT(all, n) ? all : p ? `(${p}/100 * ${n})` : `(${n} / ${SHARE[k.toLowerCase()]})`)
+  .replace(new RegExp(String.raw`(?<=^\s*|[.;:!?]\s+)(?:the|a|an|my|our|your)\s+(?:sales\s+tax|tax|tip|gratuity)\s+on\s+(?:an?|the|my|our|your)\s+[$€£]?${N_}(?:\s+(?:bill|meal|order|check|tab|dinner|lunch|purchase))?\s+at\s+${N_}\s*(?:%|percent\b)\s+(?:is|was|comes\s+to)\s+([$€£]?)${N_},?\s+(?:so|and|which\s+makes)\s+(?:the|a|my|our|your)\s+total\s+(?:is|was|comes\s+to)\s+(?=[$€£]?${N_}\s*[.!]?\s*$)`, 'gi'), tipTotal)
   .replace(new RegExp(String.raw`(?<![\w.,])${N_}\s*(?:%|percent\b)\s+(?:daily|weekly|monthly|quarterly|yearly|annual)\s+(?:late\s+)?(?:fee|charge|penalty|finance\s+charge|service\s+charge)\s+on\s+(?:an?\s+|the\s+)?[$€£]?${N_}(?:\s+(?:balance|bill|debt|invoice|account))?(?=\s*(?:=|\b(?:is|was|comes\s+to)\b)\s*[$€£]?\d[\d,]*(?:\.\d+)?\s*[.!]?\s*$)`, 'gi'),
     (all, p, n, off, str) => FEE_TAKEN.test(str.slice(0, off)) || BILL_BEFORE.test(str.slice(0, off)) || PW_HEDGED.test(str.slice(0, off)) ? all : `(${p}/100 * ${n.replace(/,$/, '')})`)
   .replace(new RegExp(String.raw`(?<![\w.,])${N_}\s*(?:%|percent\b)\s+off\s+(?:of\s+)?(?:an?\s+|the\s+)?[$€£]?${N_}(?:\s+(?!(?:${NOT_NOUN})\b)[a-z]+)?(?=\s*(?:=|\b(?:is|was|comes\s+to|would\s+be|will\s+be|equals)\b)\s*[$€£]?\s?(\d[\d,]*(?:\.\d+)?))`, 'gi'),
@@ -463,8 +482,21 @@ function oneOff(a, b) {
   return edits + (a.length - i) + (b.length - j) === 1;
 }
 const MATHY_THAN = /\b(?:(?<!\d[,.]?)\d[\d,.]*|one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:more|less|fewer)\s+than\s+\d|\d\s+(?:is|are)\s+(?:more|greater|bigger|larger|less|smaller|fewer)\s+than\s+\d/i;
-export function spelled(s) {
-  if (!MATHY.test(s) && !MATHY_THAN.test(s)) return { text: s, typos: [] };
+const S_AMT = String.raw`([$€£]?)(\d[\d,]*(?:\.\d+)?)(?:\s+(thousand|million|billion|trillion)\b)?`;
+const SCALE_SAME = new RegExp(String.raw`^\s*${S_AMT}\s+(?:is|equals)\s+${S_AMT}\s*[.!]?\s*$`, 'i');
+const LONG_SCALE = { thousand: 3, million: 6, billion: 12, trillion: 18 };
+function scaleSame(s) {
+  const m = SCALE_SAME.exec(s);
+  if (!m) return false;
+  const [, c1, n1, k1, c2, n2, k2] = m;
+  const big = (n, k) => !!k || (n.replace(/,/g, '').split('.')[0].length >= 4 && !/^[12]\d{3}$/.test(n));
+  if ((!k1 && !k2) || (c1 && c2 && c1 !== c2) || !big(n1, k1) || !big(n2, k2)) return false;
+  const v = (n, k, sc) => Number(n.replace(/,/g, '')) * 10 ** (k ? sc[k.toLowerCase()] : 0);
+  const same = sc => Math.abs(v(n1, k1, sc) - v(n2, k2, sc)) <= 1e-9 * Math.max(v(n1, k1, sc), v(n2, k2, sc));
+  return same(SCALES) || !same(LONG_SCALE);
+}
+export function spelled(s, page = false) {
+  if (!MATHY.test(s) && !MATHY_THAN.test(s) && (page || !scaleSame(s))) return { text: s, typos: [] };
   const typos = [];
   let t = s.replace(new RegExp(String.raw`\b(${Object.keys(TENS).join('|')})[- ]([a-z]+)\b`, 'gi'), (all, a, b) => {
     const x = TENS[a.toLowerCase()], y = NUMWORD.get(b.toLowerCase());
@@ -480,7 +512,7 @@ export function spelled(s) {
   });
   const hundreds = x => x.replace(/\b(?:(a|one|\d{1,2}))\s+hundred\b(?:\s+(?:and\s+)?(\d{1,2})\b(?![.,]\d|\s+(?:hundred|thousand|million|billion)\b))?/gi,
     (all, a, b) => String((/^\d+$/.test(a) ? +a : 1) * 100 + (b ? +b : 0)));
-  const signs = x => { x = GROUPS(scaled(hundreds(dollars(x)))); for (const [re, sign] of OPWORDS) x = x.replace(re, ` ${sign} `); return x.replace(/ {2,}/g, ' '); };
+  const signs = x => { x = tipOf(GROUPS(scaled(hundreds(dollars(x)), page))); for (const [re, sign] of OPWORDS) x = x.replace(re, ` ${sign} `); return x.replace(/ {2,}/g, ' '); };
   const plain = signs(words(false)), fixed = signs(words(true));
   const key = x => formsIn(x).map(f => f.form).join('|');
   return typos.length && key(fixed) && key(fixed) !== key(plain) ? { text: fixed, typos } : { text: plain, typos: [] };
@@ -732,8 +764,62 @@ const DENIES = new RegExp(String.raw`\b(?:not|no|never|nobody|none|false|wrong|i
 const RANGE = /\p{L}{2,}\.?\s+\d+\s?[-‐-―−]\s?\d+(?![\d-])/u;
 const PART_OF = /\b(?:half|halves|thirds?|quarters?|fourths?|fifths?|tenths?|twice|double[ds]?|triple[ds]?|thrice|treble[ds]?|quadruple[ds]?)\b/i;
 const PART_SAID = /\b(?:half|(?:a|one|two|three)\s+(?:thirds?|quarters?|fourths?|fifths?|tenths?)|twice|double[ds]?|triple[ds]?|thrice|treble[ds]?|quadruple[ds]?)\s+(?:of|the|his|her|their|our|my|your|its|this|that)\b/i;
+const SYS_NOUN = String.raw`(?:arithmetic|math|maths|system|notation|numbers?|numerals?|digits?|counting|form|representation)\b`;
+const OTHER_SYSTEM = new RegExp([
+  String.raw`(?<!non-)\bbinary\b`, String.raw`\bbase[\s-]*(?:[2-9]|1[1-9]|[23]\d)\b(?!\s*[a-z])`, String.raw`\bbase[\s-]*(?:[2-9]|1[1-9]|[23]\d)\s+${SYS_NOUN}`,
+  String.raw`\b(?:octal|hexadecimal|ternary|duodecimal)\b`,
+  String.raw`\bin\s+hex\b`, String.raw`\bmod(?:ulo)?\s*\(?\s*\d+\b(?!\s*[a-z])`, String.raw`\bmod(?:ulo)?\s*\d+\s+${SYS_NOUN}`, String.raw`\bmodular\s+arithmetic\b`,
+  String.raw`\bon\s+an?\s+(?:(?:12|24)[-\s]?hour\s+|analog(?:ue)?\s+)?clock\b`, String.raw`\bclock\s+(?:arithmetic|math)\b`,
+  String.raw`\b(?:12|24)[-\s]?hour\s+(?:time|clock)\b`, String.raw`\bboolean\b`, String.raw`\b(?:integer|floor)\s+division\b`,
+  String.raw`\bin\s+python\s*2\b`, String.raw`\bin\s+c\+\+`, String.raw`\bin\s+(?:c|java)(?:\s*,|\s+(?:code|programs?|programming)\b)`,
+].join('|'), 'i');
+const SELF_WORD = String.raw`(?<!\b(?:i|we)(?:['’](?:ve|d))?\s+(?:(?:do|did|really|still|just|always|once|already|have|had|never|also|even|then|now|first|clearly|simply|often)\s+){0,2})(?<!(?:^|[,;:.!?("“]\s*|\band\s+|\bso\s+)(?:this|that|it|which|what|here)\s+(?:(?:just|really|clearly|simply|also|then|now)\s+)?)`;
+const REPORTED = new RegExp([
+  String.raw`${SELF_WORD}(?<!\bto\s+)\b(?:says?|insists?|argues?|swears?|reckons?|tells?)\b`,
+  String.raw`${SELF_WORD}\bclaims?\s+that\b`,
+  String.raw`${SELF_WORD}\b(?:said|saying|claimed|claiming|insisted|argued|swore|sworn|reckoned|told|wrote|writes|written|writing)\b`,
+  String.raw`\baccording\s+to\b`,
+  String.raw`\bin\s+(?:the|a|an|that|this|his|her|their|[\p{L}]+['’]s)\s+(?:book|story|novel|film|movie|song|poem|play|tale|show|comic|cartoon|dream|joke|myth|legend)\b`,
+].join('|'), 'giu');
+const OWN_PHRASE = new RegExp([
+  String.raw`(?:^|[.!?;:,(]\s*)(?:(?:all|with)\s+)?(?:that|this)\s+(?:being\s+)?said\b`, String.raw`\b(?:all|with)\s+(?:that|this)\s+(?:being\s+)?said\b`,
+  String.raw`\bhaving\s+said\b`, String.raw`\b(?:all|truth\s+be)\s+told\b`, String.raw`\bgoes\s+without\s+saying\b`,
+  String.raw`\b(?:needless|safe|suffice\s+it|so|sad|fair|strange|true)\s+to\s+say\b`,
+  String.raw`\bwritten\s+(?:out|as|down|up|in\s+(?:full|words|digits|numbers|figures|numerals|short)|simply|plainly|differently|another\s+way)\b`,
+  String.raw`\b(?:said|put)\s+(?:simply|plainly|differently|another\s+way|briefly)\b`, String.raw`\b(?:simply|plainly|briefly)\s+(?:said|written)\b`,
+  String.raw`\bwriting\s+(?:it|this|that|them)\s+(?:out|down)\b`,
+  String.raw`\baccording\s+to\s+(?:me|us|math|maths|arithmetic|(?:my|our|the)\s+(?:own\s+)?(?:math|maths|numbers|figures|arithmetic|calculations?|calcs?|formula|sums?|count|notes|records|working|spreadsheet|tally|estimates?|reckoning))\b(?![\s-]+(?:teachers?|tutors?|professors?|instructors?|coach(?:es)?|friends?|class(?:es|mates?)?|book|textbook|app|homework|department|guy|buddy|whiz|nerd|kids?|students?|people)\b)`,
+  String.raw`\b(?:my|our)\s+(?:own\s+)?(?:math|maths|arithmetic|numbers|figures|calculations?|calcs?|count|sums?|notes|working|spreadsheet|records|tally|estimates?)\s+(?:says?|said|shows?|tells?)\b`,
+  String.raw`(?:^|[.!?;:]\s*|\b(?:please|just|now|so|then|and)\s+)tell\s+(?:me|us)\b`, String.raw`\blet\s+(?:me|us)\s+tell\b`,
+].join('|'), 'giu');
+const ENDORSED = /\b(?:(?:he|she|they|it|that|this|which|you)\s+(?:is|was|are|were|'s|’s)|(?:and|which|that)\s+(?:is|was|'s|’s))\s+(?:(?:quite|totally|completely|absolutely|perfectly|so|dead|exactly|also|really|of\s+course)\s+)?(?:right|correct|true|accurate|spot\s+on)\b|\b(?:i|we)\s+(?:(?:fully|totally|completely|do)\s+)?agree\b|\b(?:and|which)\s+(?:it|that)\s+(?:does|really\s+does)\b|\bwhich\s+holds\b|\band\s+so\s+it\s+is\b/i;
+const RESTATED = /\b(?:but|however|actually|in\s+fact|when\s+really|whereas)\s*,?\s+(?:it|that|the\s+(?:answer|total|sum|result|price|amount))\s*(?:is|'s|’s|was|makes|comes\s+to|equals)\s+(?:(?:really|actually|in\s+fact|only|just|truly)\s+)?([$€£]?)(\d[\d,]*(?:\.\d+)?)\s*[.!]?\s*$/i;
+const OWN_AGAIN = /\b(?:but|however|actually|in\s+fact|in\s+reality|whereas|instead)\b/gi;
+const reportsIn = (text, forms) => {
+  const t = norm(text), blank = t.replace(OWN_PHRASE, m => ' '.repeat(m.length));
+  if (/\?["”')\s]*$/.test(t)) return forms.map(() => '');
+  const reps = [...blank.matchAll(REPORTED)], again = [...t.matchAll(OWN_AGAIN)].map(m => m.index);
+  if (!reps.length) return forms.map(() => '');
+  let from = 0;
+  const at = forms.map(f => { let i = f.said ? t.indexOf(f.said, from) : -1; if (i < 0) i = from; else from = i + f.said.length; return [i, i + (f.said || '').length]; });
+  return forms.map((f, k) => {
+    const [i, end] = at[k], tail = t.slice(end, k + 1 < at.length ? at[k + 1][0] : t.length);
+    const before = reps.filter(r => r.index < i).at(-1), after = reps.find(r => r.index >= end);
+    const word = before ? (again.some(a => a > before.index && a < i) ? '' : before[0]) : after && !again.some(a => a >= i && a < after.index) ? after[0] : '';
+    if (!word || ENDORSED.test(tail)) return '';
+    const own = RESTATED.exec(tail);
+    if (!own || !f.form) return word;
+    const mine = f.form.replace(/(=\s*)[$€£]?[^=]*$/, `$1${own[2].replace(/,/g, '')}`);
+    return mine !== f.form && settleForm(mine, f.said)[0] === 'PROVEN' ? word : '';
+  });
+};
 export function whole(c, out) {
   if (c.unsure) return ['GUESS', 'reading', c.unsure];
+  const sys = c.system && (out[0] === 'FALSIFIED' || HOLDS.has(out[0])) ? c.system : '';
+  if (sys) return ['GUESS', out[1], `the math "${c.form}" ${out[0] === 'FALSIFIED' ? 'does not hold' : 'holds'} in everyday arithmetic, but the sentence does it in another number system ("${sys}"), which this check does not do, so this part is not called ${out[0] === 'FALSIFIED' ? 'false' : 'proven'}`];
+  if (out[0] === 'FALSIFIED' && c.report && /^\s*(?:(?:please|just|now|so|then|and|don['’]?t|do\s+not|never)\s+)?(?:tell|say)\b|\blet['’]?s\s+say\b|\blet\s+us\s+say\b/i.test(c.said || ''))
+    return ['GUESS', out[1], `the math "${c.form}" does not hold, but the sentence is about saying it ("${c.report}"), not a claim that it holds, so the sentence is not called false`];
+  if (out[0] === 'FALSIFIED' && c.report) return ['GUESS', out[1], `the math "${c.form}" does not hold, but the sentence reports someone's words ("${c.report}"), and a report of a wrong sum can be a true sentence, so the sentence is not called false`];
   if (out[0] === 'FALSIFIED' && c.rest && RANGE.test(c.said)) return ['GUESS', 'none', 'two readings, so not checked: a dash between two numbers after a word could be a range (pages 5 to 10) or a minus'];
   if (out[0] === 'FALSIFIED' && c.rest && DENIES.test(c.rest))
     return ['GUESS', out[1], `the math "${c.form}" does not hold, but the sentence around it ("${c.rest.slice(0, 80)}") may deny it or only suppose it, so the sentence is not called false`];
@@ -748,7 +834,7 @@ export function whole(c, out) {
   return out;
 }
 
-export function readClaims(text) {
+export function readClaims(text, page = false) {
   const out = [], all = splitSentences(text);
   let left = false;
   for (const [i, s] of all.entries()) {
@@ -758,7 +844,7 @@ export function readClaims(text) {
       if (out.length >= MAX_CLAIMS) { left = i + 1 < all.length; break; }
       continue;
     }
-    const sp = spelled(s), forms = formsIn(sp.text);
+    const sp = spelled(s, page), forms = formsIn(sp.text);
     if (sp.typos.length) {
       out.push({ said: s, form: null, maybe: { ...sp.typos[0], form: forms[0].form } });
       if (out.length >= MAX_CLAIMS) { left = i + 1 < all.length; break; }
@@ -768,9 +854,27 @@ export function readClaims(text) {
     const bare = !forms.length && /^[\s\d+\-*/^().,%<>=!≤≥≠−×÷·⁰¹²³⁴-⁹₀-₉͏]+$/.test(s) && twoWays(s) ? s.replace(/͏/g, '') : null;
     const why = f => f && f.unsure ? { unsure: f.unsure } : {};
     const first = { said: s, form: forms[0] ? forms[0].form : bare, ...why(forms[0]), ...(rest ? { rest } : {}) };
+    const bareS = s.replace(/^\s*(?:[>•]\s*)+/, '');
+    if (forms.length && !first.unsure && /^[\s\d+\-*/^().,%<>=!≤≥≠−×÷·͏]+$/.test(bareS) && (bareS.match(/<=|>=|!=|[=<>≤≥≠]/g) || []).length >= 2) {
+      const parts = bareS.replace(/͏/g, '').replace(/[×·]/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/[.\s]+$/, '').split(/(<=|>=|!=|[=<>≤≥≠])/).map(x => x.trim());
+      const steps = [];
+      for (let k = 0; k + 2 < parts.length; k += 2) if (parts[k] && parts[k + 2]) steps.push(`${parts[k]} ${parts[k + 1]} ${parts[k + 2]}`);
+      const bad = steps.length === (parts.length - 1) / 2 ? steps.find(f => settleForm(f, s)[0] === 'FALSIFIED') : undefined;
+      if (bad === undefined) first.unsure = 'it is a chain of comparisons (like 2 + 2 = 4 = 3 + 1), and this checker reads one comparison at a time: check each step on its own line';
+      else if (bad !== steps[0] && settleForm(first.form, s)[0] !== 'FALSIFIED') first.form = bad;
+    }
     if (forms.length > 1) Object.defineProperty(first, 'sib', { value: forms.slice(1) });
+    const sys = forms.length ? (OTHER_SYSTEM.exec(norm(sp.text)) || [''])[0] : '';
+    if (sys) Object.defineProperty(first, 'system', { value: sys });
+    const reps = forms.length ? reportsIn(sp.text, forms) : [];
+    if (reps[0]) Object.defineProperty(first, 'report', { value: reps[0] });
     out.push(first);
-    for (const f of forms.slice(1)) out.push({ said: f.said, form: f.form, ...why(f) });
+    for (const [k, f] of forms.slice(1).entries()) {
+      const c = { said: f.said, form: f.form, ...why(f) };
+      if (sys) Object.defineProperty(c, 'system', { value: sys });
+      if (reps[k + 1]) Object.defineProperty(c, 'report', { value: reps[k + 1] });
+      out.push(c);
+    }
     if (out.length >= MAX_CLAIMS) { left = i + 1 < all.length; break; }
   }
   const kept = out.slice(0, MAX_CLAIMS);
@@ -858,7 +962,7 @@ function agreed(page, careful) {
 }
 export function findClaims(text) {
   const said = noted(text), mine = said === null ? text : ownWords(said);
-  const out = mine === text ? readClaims(text) : agreed(readClaims(text), readClaims(mine));
+  const out = mine === text ? readClaims(text) : agreed(readClaims(text, true), readClaims(mine));
   let head = '', left = 0;
   for (const c of out) {
     let first = false;

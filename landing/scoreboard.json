@@ -1,8 +1,8 @@
 {
- "made": "2026-11-27T17:55:35.164Z",
+ "made": "2026-11-28T22:01:05.087Z",
  "source": "landing-tests/scoreboard.mjs",
  "rules": {
-  "proven_facts": "facts in facts.json: the PROVEN ones, plus the ARITHMETIC-CHECKED ones whose numbers alone a machine checked (their real-world part is still open)",
+  "proven_facts": "facts in facts.json, the Atlas: the Proven ones, plus the Reasoned ones whose numbers alone a machine checked (their real-world part rests on its sources)",
   "proven_by_lean": "facts whose checked_by is Lean or Lean (Mathlib): a formal proof Lean accepted",
   "proven_by_browser": "facts whose checked_by is the browser checker: exact arithmetic, units or the prime test, re-run on every build",
   "proven_from_mathlib": "facts whose checked_by is Lean (Mathlib): a known theorem found in Mathlib, the shared library, and replayed by Lean here",
@@ -10,18 +10,16 @@
   "root_chains_numbers_only": "facts whose chain reaches a ROOT but whose real-world part is still OPEN (only the numbers are proven)",
   "open_problem_pieces_proven": "rows tagged PROVEN on the Open problems page: known results machine-checked here; P vs NP itself stays OPEN",
   "open_problem_pieces_measured": "rows tagged MEASURED on the Open problems page: results measured here, not proven",
-  "open_problem_pieces_blocked": "rows tagged BLOCKED on the Open problems page: roads to P vs NP proven not to work",
+  "open_problem_pieces_blocked": "rows on the Open problems page whose heading starts with the word Blocked and a colon: roads to P vs NP a published theorem shows cannot work, each labeled REASONED",
   "open_problem_pieces_open": "rows tagged OPEN on the Open problems page, P vs NP itself among them",
-  "open_problem_rows": "every tagged row on the Open problems page; the four tag counts add up to it",
+  "open_problem_rows": "every row on the Open problems page; the four counts add up to it",
   "median_minutes_to_proven_answer": "median time from a real question to a proven answer; no visitor question has been timed",
   "agent_test_calls": "calls to /mcp made by our own test agents (Haiku, Sonnet, Opus) in sim/agent_calls.jsonl; simulated traffic, never outside use",
   "agent_test_wrong_latest": "calls in each test agent's latest round whose label was not the expected one",
   "label_proven": "label pills reading PROVEN on the site's built pages, counted by their word",
   "label_measured": "label pills reading MEASURED on the site's built pages, counted by their word",
   "label_reasoned": "label pills reading REASONED on the site's built pages, counted by their word",
-  "label_guess": "label pills reading GUESS on the site's built pages, counted by their word",
-  "label_blocked": "label pills reading BLOCKED on the site's built pages, counted by their word",
-  "label_open": "label pills reading OPEN on the site's built pages, counted by their word"
+  "label_guess": "label pills reading GUESS on the site's built pages, counted by their word"
  },
  "now": {
   "proven_facts": 170,
@@ -40,10 +38,8 @@
   "agent_test_wrong_latest": 0,
   "label_proven": 17,
   "label_measured": 10,
-  "label_reasoned": 48,
-  "label_guess": 106,
-  "label_blocked": 5,
-  "label_open": 10
+  "label_reasoned": 52,
+  "label_guess": 106
  },
  "history": [
   {
@@ -666,7 +662,28 @@
    "label_reasoned": 48,
    "label_guess": 106,
    "label_blocked": 5,
-   "label_open": 10
+   "label_open": 8
+  },
+  {
+   "day": "2026-11-28",
+   "proven_facts": 170,
+   "proven_by_lean": 170,
+   "proven_by_browser": 0,
+   "proven_from_mathlib": 67,
+   "root_chains_proven": 142,
+   "root_chains_numbers_only": 28,
+   "open_problem_pieces_proven": 1,
+   "open_problem_pieces_measured": 1,
+   "open_problem_pieces_blocked": 4,
+   "open_problem_pieces_open": 5,
+   "open_problem_rows": 11,
+   "median_minutes_to_proven_answer": null,
+   "agent_test_calls": 72,
+   "agent_test_wrong_latest": 0,
+   "label_proven": 17,
+   "label_measured": 10,
+   "label_reasoned": 52,
+   "label_guess": 106
   }
  ]
 }

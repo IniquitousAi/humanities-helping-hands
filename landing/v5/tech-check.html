@@ -45,7 +45,7 @@
       <div role="tabpanel" id="p-list" aria-labelledby="t-list" hidden><ol class="results" id="list"></ol></div>
       <div role="tabpanel" id="p-inline" aria-labelledby="t-inline" hidden><div class="inline-text" id="inline"></div></div>
       <div class="tries"><button type="button" id="json">Copy as JSON</button><button type="button" id="copy">Copy as text</button><button type="button" id="link">Copy a link to this check</button></div>
-      <p class="note">This runs the site's checker engine in your browser, the same code the home page's box and the MCP tool <code>check_claim</code> run. Three files do the work: <code>finder.js</code> finds the math in each sentence, <code>checker.js</code> settles it with exact fractions, unit tables, rounding bounds and primality, and <code>public_check.js</code> matches the <span data-fact-n></span> Atlas facts word for word. Anything else returns engine label <code>NOT CHECKED</code>, shown as Guess, not checked yet, with the reason, never false. Nothing you paste leaves the page.</p>
+      <p class="note">This runs the site's checker engine in your browser. Three files do the work here: <code>finder.js</code> finds the math in each sentence, <code>checker.js</code> settles it with exact fractions, unit tables, rounding bounds and primality, and <code>public_check.js</code> matches the <span data-fact-n></span> Atlas facts word for word. The MCP tool <code>check_claim</code> runs the same <code>finder.js</code> and <code>checker.js</code> and answers an Atlas fact's own words from the same library. A sentence whose math holds among words no math can check keeps engine label <code>NOT CHECKED</code> and is shown as Proven, the math. Anything else returns engine label <code>NOT CHECKED</code>, shown as Guess, not checked yet, with the reason, never false. Nothing you paste leaves the page.</p>
     </div>
   </div></section>
 
@@ -54,15 +54,15 @@
     <div class="panel table-scroll" role="region" aria-label="Label rules table"><table class="rules">
       <thead><tr><th>Label</th><th>Rule</th><th>Evidence kept</th><th>Rerun</th></tr></thead>
       <tbody>
-        <tr><td><span class="chip proven">Proven</span></td><td>Only for a claim a machine checked: a proof the Lean 4 kernel accepts (no <code>sorry</code>, no new axioms) or exact computer arithmetic. True or false is shown beside it (engine <code>PROVEN</code> or <code>FALSIFIED</code>).</td><td>Source, toolchain version, proof hash</td><td><code>lake build</code></td></tr>
-        <tr><td><span class="chip measured">Measured</span></td><td>Tested or measured: the inputs come from a named measurement within its stated uncertainty, and the page names the test.</td><td>Source, value, uncertainty, unit trace</td><td>Recompute script</td></tr>
-        <tr><td><span class="chip reasoned">Reasoned</span></td><td>Backed by sources or studies, with how strong the evidence is. An Atlas fact with engine label <code>ARITHMETIC-CHECKED</code> shows here: its arithmetic is machine-checked, its real-world part rests on its source.</td><td>The sources, link by link</td><td>Read the chain</td></tr>
+        <tr><td><span class="chip proven">Proven</span></td><td>Only for a claim a machine checked: a proof the Lean 4 kernel accepts (no <code>sorry</code>, no new axioms) or exact computer arithmetic. True or false is shown beside it (engine <code>PROVEN</code> or <code>FALSIFIED</code>), or "the math" when only the math in it, or an Atlas fact's exact statement, was checked.</td><td>The exact statement, the Lean theorem name for an Atlas fact, and a SHA-256 receipt</td><td>Paste it again, or <a href="tech#rerun">run <code>check.sh</code></a></td></tr>
+        <tr><td><span class="chip measured">Measured</span></td><td>Tested or measured: a test or measurement the page names, with its uncertainty and units. A person sets it from that test; no checker here assigns it.</td><td>Source, value, uncertainty, unit trace</td><td>The test the page names</td></tr>
+        <tr><td><span class="chip reasoned">Reasoned</span></td><td>Backed by sources or studies, with how strong the evidence is. A match to a trusted source is marked source match; no checker here reads sources. An Atlas fact with engine label <code>ARITHMETIC-CHECKED</code> shows here: its arithmetic is machine-checked, its real-world part rests on its source.</td><td>The sources, link by link</td><td>Read the sources</td></tr>
         <tr><td><span class="chip guess">Guess</span></td><td>Not checked yet (engine <code>NOT CHECKED</code>); the page names the checker that is missing.</td><td>What is missing</td><td>None</td></tr>
       </tbody>
     </table></div>
   </div></section>
 </main>
 <footer class="foot"><div class="wrap foot-in"><b>HHH</b><span>Open to read and use. Pay only for a stamp or a check.</span>
-  <nav class="foot-links" aria-label="Site"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a><a href="/verify/">Check a stamp</a></nav>
-  <span class="credit">Daniel Steadham, Humanities Helping Hands</span><a class="credit" href="/stamp/">Version 7bcbf19f3d</a></div></footer>
+  <nav class="foot-links" aria-label="Site"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a><a href="/help/">Help build it</a><a href="/corrections/">Corrections</a><a href="/verify/">Check a stamp</a></nav>
+  <span class="credit">Daniel Steadham, Humanities Helping Hands</span><a class="credit" href="/stamp/">Version 3a64b38d9e</a></div></footer>
 </body></html>

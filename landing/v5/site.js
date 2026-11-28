@@ -9,6 +9,13 @@ if (!document.querySelector('header.bar') || shownMode !== MODE) {
   B.insertAdjacentHTML('afterbegin', bar(PAGE, shownMode));
   B.insertAdjacentHTML('beforeend', foot(shownMode));
 }
+{
+  const want = { kids: 'Kids', everyone: 'Everyone', technical: 'Technical' }[LEVEL];
+  const twin = want && PAGE !== 'book' && LEVEL !== MODE
+    && [...document.querySelectorAll('header.bar .modes a')].find(a => a.textContent.trim() === want && !a.hasAttribute('aria-current'));
+  const slug = twin ? new URL(twin.href).pathname.split('/').pop() : null;
+  if (slug !== null && /^[\w-]*(\.html)?$/.test(slug)) location.replace('/v5/' + slug + location.hash);
+}
 const header = document.querySelector('header.bar');
 if (header) {
   const clear = () => document.documentElement.style.setProperty('--bar-h', `${Math.ceil(header.getBoundingClientRect().height)}px`);

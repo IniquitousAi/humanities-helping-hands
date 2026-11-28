@@ -1,9 +1,9 @@
 {
  "v": 2,
- "built": "2026-11-27T16:46:14.509Z",
- "id": "f8d3e9085914a355aca77549dc4f189c4ed112c40abecd1dd645c3a92a969864",
+ "built": "2026-11-28T10:07:51.086Z",
+ "id": "b6fe318c1b45d15e3f6a75ecddd930289bb76a073cf06d7f19300cb65dd72179",
  "rule": "points by label (proven 8, measured 4, reasoned 2, guess 1), half of each piece passed down what it built on; money, signup, predictions and taste never move rank",
- "limit": "Credit is automatic and permanent: every point traces to a stamped piece and its label, and money or sign-up date never changes a rank.",
+ "limit": "Every point traces to a stamped piece and its label, and money or sign-up date never changes a rank.",
  "boards": {
   "all": {
    "title": "All stamped work",
@@ -29,7 +29,8 @@
       "points": 8,
       "kept": 8,
       "passed": 0,
-      "source": "https://github.com/humanityhelpinghands/lean-proofs/blob/master/LeanProofs/Root.lean",
+      "source": "https://github.com/IniquitousAi/lean-proofs/blob/master/LeanProofs/Root.lean",
+      "work": "/labor/work/daniel-root-theorem.lean.txt",
       "date": "2026-11-21",
       "pruned": false
      },
@@ -40,7 +41,8 @@
        "points": 8,
        "kept": 8,
        "passed": 0,
-       "source": "https://github.com/humanityhelpinghands/lean-proofs/blob/master/LeanProofs/Root.lean",
+       "source": "https://github.com/IniquitousAi/lean-proofs/blob/master/LeanProofs/Root.lean",
+       "work": "/labor/work/daniel-root-theorem.lean.txt",
        "date": "2026-11-21",
        "pruned": false
       },
@@ -50,7 +52,8 @@
        "points": 8,
        "kept": 8,
        "passed": 0,
-       "source": "https://github.com/humanityhelpinghands/lean-proofs/blob/master/LeanProofs/Founder.lean",
+       "source": "https://github.com/IniquitousAi/lean-proofs/blob/master/LeanProofs/Founder.lean",
+       "work": "/labor/work/daniel-founders-claim.lean.txt",
        "date": "2026-11-21",
        "pruned": false
       }
@@ -79,6 +82,7 @@
       "kept": 2,
       "passed": 0,
       "source": "",
+      "work": "/labor/work/faviee-hhh-discord.txt",
       "date": "2026-11-21",
       "pruned": false
      },
@@ -90,6 +94,7 @@
        "kept": 2,
        "passed": 0,
        "source": "",
+       "work": "/labor/work/faviee-hhh-discord.txt",
        "date": "2026-11-21",
        "pruned": false
       }

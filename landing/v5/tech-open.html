@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>HHH technical, open problems</title>
-<meta name="description" content="Every published P vs NP attempt, traced to the step that fails, with the source of each break."><meta name="referrer" content="no-referrer"><link rel="canonical" href="https://humanitieshelpinghands.com/v5/tech-open"><meta property="og:url" content="https://humanitieshelpinghands.com/v5/tech-open">
-<meta property="og:title" content="HHH technical, open problems"><meta property="og:description" content="Every published P vs NP attempt, traced to the step that fails, with the source of each break."><meta property="og:image" content="https://humanitieshelpinghands.com/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Published P vs NP attempts: the ones a named source shows wrong, with that source, and the rest open for anyone to trace."><meta name="referrer" content="no-referrer"><link rel="canonical" href="https://humanitieshelpinghands.com/v5/tech-open"><meta property="og:url" content="https://humanitieshelpinghands.com/v5/tech-open">
+<meta property="og:title" content="HHH technical, open problems"><meta property="og:description" content="Published P vs NP attempts: the ones a named source shows wrong, with that source, and the rest open for anyone to trace."><meta property="og:image" content="https://humanitieshelpinghands.com/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/favicon.png"><link rel="stylesheet" href="modes.css"><link rel="stylesheet" href="v3.css">
 <script type="module" src="site.js"></script><script type="module" src="open.js"></script>
 </head>
@@ -17,8 +17,8 @@
 <main id="main">
   <section class="page-hero grid-bg"><div class="wrap">
     <p class="eyebrow">Open problems &middot; P vs NP</p>
-    <h1 class="h1 h1-sm">Every published attempt, <span class="hl-blue">traced to the step that fails.</span></h1>
-    <p class="lede">From Gerhard Woeginger's P-versus-NP list and published arXiv critiques. Each traced row says where the attempt broke and links the paper that shows it; the rest are open for anyone to trace.</p>
+    <h1 class="h1 h1-sm">Published attempts, <span class="hl-blue">and the ones shown wrong.</span></h1>
+    <p class="lede">From Gerhard Woeginger's P-versus-NP list and published arXiv critiques. Each sourced row links the source that shows it wrong, and names the failing step when that source does; the rest are open for anyone to trace. Rows A-009, A-010 and A-011 are claims on nearby questions (PH vs PSPACE, PSPACE vs EXP, linear space), counted in the totals.</p>
     <div class="kpis u-mw820">
       <div class="kpi"><b data-n="">126</b><span>Attempts</span></div>
       <div class="kpi"><b data-n="SOURCED">28</b><span>Break sourced</span></div>
@@ -28,13 +28,13 @@
   </div></section>
 
   <section class="u-pb48"><div class="wrap">
-    <div class="sec-head"><p class="eyebrow">Settled</p><h2 class="h2">One piece checked by machine, four roads closed by theorem.</h2></div>
+    <div class="sec-head"><p class="eyebrow">Settled</p><h2 class="h2">What a machine checked, and four roads closed by theorem.</h2></div>
     <div class="rows settled">
-      <div class="row"><span class="yr">Lean</span><div><p><b>Checking a SAT answer is fast and right.</b> For any CNF formula and any assignment, the checker accepts exactly when every clause is satisfied, in at most one step per literal occurrence and per clause, plus one: the verification half of NP.</p><span class="card-note">Theorem PvsNP.sat_check_is_fast_and_right, checked by Lean with no sorry, standard axioms only. A planted false bound (one step too few) was refused.</span></div><span class="chip proven">Proven</span></div>
-      <div class="row"><span class="yr">1975</span><div><p><b>Relativization.</b> Baker, Gill and Solovay: there are oracles A and B with P^A = NP^A and P^B &ne; NP^B, so no relativizing argument (pure diagonalization or simulation) settles P vs NP.</p><span class="card-note">doi 10.1137/0204037 (SIAM Journal on Computing, 1975).</span></div><span class="chip plain">Closed road</span></div>
-      <div class="row"><span class="yr">1993</span><div><p><b>Natural proofs.</b> Razborov and Rudich: a natural, constructive and large, circuit lower bound argument against P/poly would break pseudorandom functions, so if strong one-way functions exist, natural proofs cannot separate P from NP.</p><span class="card-note">doi 10.1006/jcss.1997.1494 (journal version, Journal of Computer and System Sciences, 1997).</span></div><span class="chip plain">Closed road</span></div>
-      <div class="row"><span class="yr">2008</span><div><p><b>Algebrization.</b> Aaronson and Wigderson: the arithmetization techniques behind IP = PSPACE algebrize, and algebrizing techniques cannot resolve P vs NP.</p><span class="card-note">doi 10.1145/1490270.1490272 (journal version, ACM Transactions on Computation Theory, 2009).</span></div><span class="chip plain">Closed road</span></div>
-      <div class="row"><span class="yr">2016</span><div><p><b>Occurrence obstructions in GCT.</b> Burgisser, Ikenmeyer and Panova: occurrence obstructions cannot separate the permanent from the determinant, so the simplest obstructions Geometric Complexity Theory hoped for do not exist; multiplicity obstructions remain open. A block on one program, not a general barrier.</p><span class="card-note">doi 10.1090/jams/908 (journal version, Journal of the American Mathematical Society, volume 32, 2019; online 2018).</span></div><span class="chip plain">Closed road</span></div>
+      <div class="row"><span class="yr">Lean</span><div><p><b>Checking a SAT answer is fast and right.</b> For any CNF formula and any assignment, the checker accepts exactly when every clause is satisfied, in at most one step per literal occurrence and per clause, plus one: the verification half of NP.</p><span class="card-note">Theorem PvsNP.sat_check_is_fast_and_right, checked by Lean with no sorry, standard axioms only: LeanProofs/PvsNP.lean in github.com/IniquitousAi/lean-proofs, Atlas fact <a href="tech-atlas#pvsnp-check">pvsnp-check</a>. A planted false bound (one step too few) was refused when it was built (lean-proofs commit 88e5666); the planted file was not kept, so that step cannot be rerun.</span></div><span class="lab-pair"><span class="chip proven">Proven</span><span class="holds">the math</span></span></div>
+      <div class="row"><span class="yr">1975</span><div><p><b>Closed road: relativization.</b> Baker, Gill and Solovay: there are oracles A and B with P^A = NP^A and P^B &ne; NP^B, so no relativizing argument (pure diagonalization or simulation) settles P vs NP.</p><span class="card-note">doi 10.1137/0204037 (SIAM Journal on Computing, 1975).</span></div><span class="chip reasoned">Reasoned</span></div>
+      <div class="row"><span class="yr">1994</span><div><p><b>Closed road: natural proofs.</b> Razborov and Rudich: a natural, constructive and large, circuit lower bound argument against P/poly would break pseudorandom functions, so if strong one-way functions exist, natural proofs cannot separate P from NP.</p><span class="card-note">doi 10.1006/jcss.1997.1494 (journal version, Journal of Computer and System Sciences, 1997).</span></div><span class="chip reasoned">Reasoned</span></div>
+      <div class="row"><span class="yr">2008</span><div><p><b>Closed road: algebrization.</b> Aaronson and Wigderson: the arithmetization techniques behind IP = PSPACE algebrize, and algebrizing techniques cannot resolve P vs NP.</p><span class="card-note">doi 10.1145/1490270.1490272 (journal version, ACM Transactions on Computation Theory, 2009). Their Theorem 5.3, an oracle A with degree-2 extensions over every GF(x) and NP^A not in P^&Atilde;, is machine-checked in the Atlas: <a href="tech-atlas#aw-algebrization">aw-algebrization</a>, theorem HHH.Bridge.aw_tm_separation_galois.</span></div><span class="chip reasoned">Reasoned</span></div>
+      <div class="row"><span class="yr">2016</span><div><p><b>Closed road: occurrence obstructions in GCT.</b> Burgisser, Ikenmeyer and Panova: occurrence obstructions cannot separate the permanent from the determinant, so the simplest obstructions Geometric Complexity Theory hoped for do not exist; multiplicity obstructions remain open. A block on one program, not a general barrier.</p><span class="card-note">doi 10.1090/jams/908 (journal version, Journal of the American Mathematical Society, volume 32, 2019; online 2018).</span></div><span class="chip reasoned">Reasoned</span></div>
     </div>
   </div></section>
 
@@ -45,6 +45,6 @@
   </div></section>
 </main>
 <footer class="foot"><div class="wrap foot-in"><b>HHH</b><span>Open to read and use. Pay only for a stamp or a check.</span>
-  <nav class="foot-links" aria-label="Site"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a><a href="/verify/">Check a stamp</a></nav>
-  <span class="credit">Daniel Steadham, Humanities Helping Hands</span><a class="credit" href="/stamp/">Version 7bcbf19f3d</a></div></footer>
+  <nav class="foot-links" aria-label="Site"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a><a href="/help/">Help build it</a><a href="/corrections/">Corrections</a><a href="/verify/">Check a stamp</a></nav>
+  <span class="credit">Daniel Steadham, Humanities Helping Hands</span><a class="credit" href="/stamp/">Version 3a64b38d9e</a></div></footer>
 </body></html>

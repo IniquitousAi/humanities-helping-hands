@@ -16,7 +16,7 @@
 <meta name="twitter:description" content="Real checks by real visitors, counted by a machine. No number on this page is typed by hand.">
 <meta name="twitter:image" content="https://humanitieshelpinghands.com/og.png">
 <meta name="description" content="Real checks by real visitors, counted by a machine. No number on this page is typed by hand.">
-<link rel="icon" type="image/png" href="/favicon.png"><script>(function(){var h=document.documentElement,k=['kids','everyone','technical'],l=new URLSearchParams(location.search).get('level');h.dataset.js='';if(k.indexOf(l)==-1){l=null;try{l=localStorage.getItem('hhh-level')}catch(e){}}if(k.indexOf(l)!=-1)h.dataset.level=l;var t=null;try{t=localStorage.getItem('hhh-theme')}catch(e){}h.dataset.theme=t=='light'?'light':'dark'})()</script><link rel="preload" href="/v3/fonts/InterTight-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" href="/favicon.png"><script>(function(){var h=document.documentElement,k=['kids','everyone','technical'],l=new URLSearchParams(location.search).get('level');h.dataset.js='';if(k.indexOf(l)==-1){l=null;try{l=localStorage.getItem('hhh-level')}catch(e){}}if(k.indexOf(l)!=-1)h.dataset.level=l;var t=null;try{t=localStorage.getItem('hhh-theme')}catch(e){}h.dataset.theme=t=='light'?'light':'dark'})()</script><link rel="preload" href="/v5/fonts/InterTight-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/v5/modes.css"><link rel="stylesheet" href="/v5/v3.css"><link rel="stylesheet" href="/v3-frame.css"><link rel="stylesheet" href="board.css"><script type="module" src="/level.js"></script><script type="module" src="page.js"></script>
 </head>
 <body>
@@ -25,7 +25,7 @@
 
 <header class="bar"><div class="wrap bar-in">
   <a class="brand" href="/v5/"><b>HHH</b><span>Humanities Helping Hands</span></a>
-  <nav class="links" aria-label="Pages"><a href="/v5/check">Check</a><a href="/v5/atlas">Atlas</a><a href="/v5/open">Open problems</a><a href="/v5/plans">Plans</a><a href="/v5/book">The Book</a><a href="/v5/founders" aria-current="page">Founders</a></nav>
+  <nav class="links" aria-label="Pages"><a href="/v5/check">Check</a><a href="/v5/atlas">Atlas</a><a href="/v5/open">Open problems</a><a href="/v5/plans">Plans</a><a href="/v5/book">The Book</a><a href="/v5/founders">Founders</a></nav>
   <nav class="site-nav modes" aria-label="Reading level"><div class="level-switch" role="group" aria-label="Reading level"><p class="level-keys"><button type="button" data-pick="kids" aria-pressed="false">Kids</button><button type="button" data-pick="everyone" aria-pressed="true">Everyone</button><button type="button" data-pick="technical" aria-pressed="false">Technical</button></p></div></nav>
   <a class="btn btn-main" href="/v5/check">Check a claim</a>
 </div></header>
@@ -33,30 +33,30 @@
   <header class="mast">
     <div class="kicker">Humanities Helping Hands</div>
     <h1>Scoreboard</h1>
-    <p class="sub"><span data-level="kids">We count every math fact checked here. A machine does the counting. Nobody types these numbers.</span><span data-level="everyone">Only checks a machine finished on <a href="/check/yours/">Check your own claim</a> count here. Every row is checked again each time this page loads, and none is typed by hand.</span><span data-level="technical">MEASURED from the append-only KV check log via GET /api/scoreboard: each row's arithmetic is re-run, library rows must match facts.json, and each receipt SHA-256 is recomputed. Rows that fail are shown as rejected, never counted.</span></p>
+    <p class="sub"><span data-level="kids">A machine adds up every point and every check on this page. Nobody types these numbers.</span><span data-level="everyone">Two things are counted here. The board ranks stamped work by its label, and only a PROVEN piece is one a machine checked; its rows are checked again against their signed stamps at every site update. Below it, the log counts the checks a machine finished on <a href="/check/yours/">Check your own claim</a>. The newest are checked again when this page asks, at most once a minute. Older ones were counted once, when their part of the log was closed. No number is typed by hand.</span><span data-level="technical">Board: built by credit_board.mjs at each site update from the opted-in entries; a piece scores only when its file's SHA-256 is its stamp's hash, the Ed25519 signature verifies against the published key and the stamp is in the public log. Check log: MEASURED from the append-only KV log via GET /api/scoreboard. On the open page (the rows since the last page closed, fewer than 2000), each row's arithmetic is re-run and each receipt SHA-256 is recomputed. Library rows must match facts.json, or a past version of that fact in facts_past.json logged while that version was served. Rows that fail are shown as rejected, never counted, and the answer is kept for up to a minute. A page that fills is closed by the log's one writer. It counts each row once by its label and shape, without the hash re-check, and stamps those counts with the counting rule. Closed counts made by an older rule are counted again from their kept pages; while that cannot be done, no count is shown. A library check of a PROVEN fact counts as its exact statement checked (for most facts, the math only, not the words). A check of a Reasoned fact (ARITHMETIC-CHECKED in facts.json) counts as Reasoned.</span></p>
     <p class="meta"><a href="/">Front page</a> &middot; <a href="/check/yours/">Check your own claim</a></p>
   </header>
   <section class="lb" aria-labelledby="lb-title">
-    <p class="lb-rule">What Franklin would have added with computers and AI: prove work, and you're on the board.</p>
+    <p class="lb-rule">What Franklin would have added with computers and AI: stamped work, ranked in the open by its label.</p>
     <div class="lb-head"><h2 id="lb-title">The board</h2>
       <div class="lb-tabs" role="group" aria-label="Which board"><button type="button" data-board="all" aria-pressed="true">All stamped work</button><button type="button" data-board="built_on" aria-pressed="false">Most built on</button></div></div>
-    <p class="sub"><span data-level="kids">Prove something true and you get a spot here. Nobody can buy a spot.</span><span data-level="everyone">Ranked by stamped work, scored by its label: proven work scores most, and work others build on keeps paying its maker. Money and sign-up date never change a rank.</span><span data-level="technical">Points by label (PROVEN 8, MEASURED 4, REASONED 2, GUESS 1); half of each piece's value passes down what it built on, split equally among parents. Rank reads work rows only; the rules are proven in Lean (Credit.lean, Impact.lean, no sorry), in a proof library that is not public yet.</span></p>
+    <p class="sub"><span data-level="kids">Work that gets a stamp gets a spot here, and proven work scores most. Nobody can buy a spot.</span><span data-level="everyone">Ranked by stamped work, scored by its label: proven work scores most, and work others build on keeps paying its maker. Money and sign-up date never change a rank.</span><span data-level="technical">Points by label (PROVEN 8, MEASURED 4, REASONED 2, GUESS 1); half of each piece's value passes down what it built on, split equally among parents. Rank reads work rows only; the rules are proven in Lean (Credit.lean, Impact.lean, no sorry), both in the public proof library.</span></p>
     <div id="lb-out" role="status" aria-live="polite">Loading the board...</div>
     <p class="lb-rule">Every spot comes with a <a href="/scoreboard/certificate/">printable certificate</a>, read straight from the board.</p>
   </section>
   <section class="lb-steps" aria-labelledby="steps-title">
     <h2 id="steps-title">How to get on the board</h2>
     <ol>
-      <li><span class="n">1</span><span><b>Check a claim.</b> Paste any claim or AI answer into the <a href="/v5/check">checker</a> and get its label.</span></li>
-      <li><span class="n">2</span><span><b>Get your work stamped.</b> Stamped work earns points by its label: proven 8, measured 4, reasoned 2, a guess 1. A named seat with no stamp yet shows at 0, marked waiting.</span></li>
-      <li><span class="n">3</span><span><b>Connect your X account.</b> Claim your spot, show or hide it, or remove it. <span class="soon">Coming soon</span></span></li>
+      <li><span class="n">1</span><span><b>Check a claim.</b> Paste a claim into <a href="/check/yours/">Check your own claim</a> and get its label and receipt. A finished check is counted in the log below; a check alone adds no board points.</span></li>
+      <li><span class="n">2</span><span><b>Get the work stamped.</b> Points come only from a signed stamp, scored by its label: proven 8, measured 4, reasoned 2, a guess 1. Only PROVEN means a machine checked it. A named seat with no stamp yet shows at 0, marked waiting.</span></li>
     </ol>
+    <p class="lb-rule"><b>Today one signing key makes every stamp, and the founder holds it.</b> There is no way to ask for a stamp on this site yet, so a visitor cannot get on the board for now, and the board changes only when that key signs a new stamp and the site updates. Your checks still count in the log below.</p>
   </section>
   <section class="glance"><div id="sb-out" role="status" aria-live="polite">Loading the log...</div></section>
-  <section class="closing" aria-label="Next step"><p>Have a claim to check?</p><a class="go" href="/v5/check">Check a claim</a></section>
+  <section class="closing" aria-label="Next step"><p>Have a claim to check?</p><a class="go" href="/check/yours/">Check your own claim</a></section>
   <footer class="foot"><div class="wrap foot-in"><b>HHH</b><span>Open to read and use. Pay only for a stamp or a check.</span>
   <nav class="foot-links" aria-label="Site"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a><a href="/verify/">Check a stamp</a></nav>
-  <span class="credit">Daniel Steadham, Humanities Helping Hands</span><a class="credit" href="/stamp/">Version 7bcbf19f3d</a></div></footer>
+  <span class="credit">Daniel Steadham, Humanities Helping Hands</span><a class="credit" href="/stamp/">Version 3a64b38d9e</a></div></footer>
 </main>
 
 </body></html>

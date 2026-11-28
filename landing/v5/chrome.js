@@ -1,5 +1,5 @@
 
-export const START = '<!-- chrome: written by bake.mjs from chrome.js -->', END = '<!-- /chrome -->';
+export const START = '<!-- chrome: from chrome.js; shipped by redesign/v4/ship.mjs, edited by hand since -->', END = '<!-- /chrome -->';
 
 const TWIN = {
   index: ['kids.html', 'index.html', 'tech.html'], kids: ['kids.html', 'index.html', 'tech.html'], tech: ['kids.html', 'index.html', 'tech.html'],
@@ -17,15 +17,15 @@ export const LINKS = {
 };
 
 export const ABOUT = {
-  index: 'Paste any claim or AI answer. A machine checks each part and gives it a label, with a receipt anyone can rerun.',
+  index: 'Paste any claim or AI answer. A machine checks the math in each part and gives it one of four labels, with a receipt for each one it settles.',
   kids: 'Is it true? A robot checks sums and says yes or no, for kids.',
   tech: 'The checker at work: parse, formalize, check, stamp. Lean-checked facts, an MCP server for AI agents, and the label rules.',
-  check: 'Check a claim: sums, percents, units, primes and Atlas facts come back Proven, true or false, with a receipt; anything else is a Guess, not checked yet.',
+  check: 'Check a claim: sums, percents, units and primes come back Proven, true or false, with a receipt; an Atlas fact keeps its own label; the rest is a Guess.',
   'tech-check': 'Run the site\'s checker: exact-fraction arithmetic, unit conversions, rounding, primality and word-for-word Atlas matches, each with a SHA-256 receipt.',
-  atlas: 'Every fact in the Atlas, in plain words, with its label, with what was checked and who proved it.',
+  atlas: 'Every fact in the Atlas, in plain words, with its label, with what was checked and who checked it.',
   'tech-atlas': 'Every checked fact with the exact statement the machine saw, the Lean theorem name and the checker.',
-  open: 'P vs NP in small steps: every published attempt and where it broke, open for anyone to trace.',
-  'tech-open': 'Every published P vs NP attempt, traced to the step that fails, with the source of each break.',
+  open: 'P vs NP in small steps: published attempts, the ones a named source shows wrong, and the rest open for anyone to trace.',
+  'tech-open': 'Published P vs NP attempts: the ones a named source shows wrong, with that source, and the rest open for anyone to trace.',
   law: 'For lawyers: paste a brief and every case it cites is looked up in Harvard\'s Caselaw Access Project, with the name, year, court, pin page and quotes checked and a receipt for each.',
   plans: 'Pay only for a signed stamp or checks done for you: One Stamp $1, Checker $10 a month, Proven Standing $99 a month.',
   book: 'The Book: the Atlas facts read like a book, at a kids, everyone or technical reading level.',
@@ -56,7 +56,10 @@ export function bar(page, mode) {
 }
 
 export function foot(mode) {
+  if (mode === 'kids') return `<footer class="foot"><div class="wrap foot-in"><b>HHH</b>
+  <nav class="foot-links" aria-label="Site"><a href="index.html">For grown-ups</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a></nav>
+  <span class="credit">Daniel Steadham, Humanities Helping Hands</span></div></footer>`;
   return `<footer class="foot"><div class="wrap foot-in"><b>HHH</b><span>Open to read and use. Pay only for a stamp or a check.</span>
-  <nav class="foot-links" aria-label="Site">${mode === 'kids' ? '<a href="index.html">For grown-ups</a>' : ''}<a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a><a href="/verify/">Check a stamp</a></nav>
+  <nav class="foot-links" aria-label="Site"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a><a href="/help/">Help build it</a><a href="/corrections/">Corrections</a><a href="/verify/">Check a stamp</a></nav>
   <span class="credit">Daniel Steadham, Humanities Helping Hands</span></div></footer>`;
 }

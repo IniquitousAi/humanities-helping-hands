@@ -1,13 +1,17 @@
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const COUNTS = ['checks', 'days', 'proven', 'falsified', 'arithmetic', 'library', 'rejected'];
+const COUNTS = ['checks', 'days', 'proven', 'falsified', 'arithmetic', 'library', 'rejected', 'math', 'reasoned'];
 const count = v => v === undefined || (Number.isSafeInteger(v) && v >= 0);
 export function render(s) {
   if (s && !s.error && !COUNTS.every(k => count(s[k]))) s = { error: 'The check log sent a count that is not a whole number.' };
-  if (!s || s.error || s.label !== 'MEASURED') return `<p><span class="tag guess">NOT MEASURED</span> ${esc((s && s.error) || 'Could not read the check log right now.')} No number is shown rather than an old or made-up one.</p>`;
-  if (!s.checks) return `<p><span class="tag measured">MEASURED</span> No outside checks yet. Be the first: <a href="/check/yours/">check a claim</a>.</p>` + (s.rejected ? `<p>${s.rejected} log row(s) failed the re-check and were not counted.</p>` : '');
-  return `<p><span class="tag measured">MEASURED</span> ${s.checks} machine-checked claim(s) from visitors, on ${s.days} day(s).</p>`
-    + `<ul><li>True as written (PROVEN): ${s.proven}</li><li>False as written (FALSIFIED): ${s.falsified}</li><li>Arithmetic: ${s.arithmetic}</li><li>Library facts: ${s.library}</li></ul>`
-    + (s.rejected ? `<p>${s.rejected} log row(s) failed the re-check and were not counted.</p>` : '');
+  if (!s || s.error || s.label !== 'MEASURED') return `<p><span class="tag plain">No count</span> ${esc((s && s.error) || 'Could not read the check log right now.')} No number is shown rather than an old or made-up one.</p>`;
+  const of = (v, one, many) => `${v} ${v === 1 ? one : many}`;
+  const dropped = s.rejected ? `<p>${of(s.rejected, 'log row', 'log rows')} failed the re-check and ${s.rejected === 1 ? 'was' : 'were'} not counted.</p>` : '';
+  if (!s.checks) return `<p><span class="tag measured">MEASURED</span> No outside checks yet. Be the first: <a href="/check/yours/">check a claim</a>.</p>` + dropped;
+  return `<p><span class="tag measured">MEASURED</span> ${of(s.checks, 'finished check', 'finished checks')} from visitors, on ${of(s.days, 'day', 'days')}.</p>`
+    + `<ul><li>True as written (PROVEN): ${s.proven}</li><li>False as written (PROVEN, false): ${s.falsified}</li>`
+    + (s.math ? `<li>Library facts, their exact statement checked (PROVEN): ${s.math}</li>` : '')
+    + (s.reasoned ? `<li>Numbers checked, the rest is backed by its sources (REASONED): ${s.reasoned}</li>` : '')
+    + `<li>Sums: ${s.arithmetic}</li><li>Library facts: ${s.library}</li></ul>` + dropped;
 }
 
 const MIX = [['PROVEN', 'p', 'proven'], ['MEASURED', 'm', 'measured'], ['REASONED', 'r', 'reasoned'], ['GUESS', 'g', 'guess']];
@@ -20,12 +24,13 @@ function mixBar(mix = {}) {
   return `<div class="lb-mix" aria-hidden="true">${bar}</div><div class="lb-mixwords">${esc(words)}</div>`;
 }
 export function renderBoard(s, which = 'all', shown = FIRST) {
-  if (!s || s.board_label !== 'MEASURED') return `<p><span class="tag guess">NOT MEASURED</span> The board could not be read right now. No rank is shown rather than an old one.</p>`;
+  if (!s || s.board_label !== 'MEASURED') return `<p><span class="tag plain">No rank</span> The board could not be read right now. No rank is shown rather than an old one.</p>`;
   const b = (s.boards || {})[which] || { rows: [] }, rows = Array.isArray(b.rows) ? b.rows : [];
-  const rule = s.board_rule ? `<p class="lb-rule">How the points work: ${esc(s.board_rule)}. ${esc(s.board_limit || '')}</p>` : '';
+  const built = typeof s.board_built === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(s.board_built) ? ` Board last built ${esc(s.board_built.slice(0, 10))}.` : '';
+  const rule = s.board_rule ? `<p class="lb-rule">How the points work: ${esc(s.board_rule)}. ${esc(s.board_limit || '')}${built}</p>` : '';
   if (!rows.length) return `<div class="lb-open"><div class="lb-seat">#1</div><h3>The first seat is open.</h3>`
     + `<p>Prove one thing and your name goes here for good, with a certificate you can print. Proven work scores most; work others build on keeps paying you.</p>`
-    + `<a class="go" href="/v5/check">Check a claim</a></div>` + rule;
+    + `<a class="go" href="/check/yours/">Check your own claim</a></div>` + rule;
   const imp = s.impact || {}, impact = who => {
     const m = imp[String(who).toLowerCase()];
     return m && Number.isFinite(m.estimate) && Number.isFinite(m.band) ? `<div class="lb-impact">Impact ${num(m.estimate)} &plusmn; ${num(m.band)}</div>` : '';
@@ -40,7 +45,8 @@ const CHIP = { PROVEN: 'proven', MEASURED: 'measured', REASONED: 'reasoned', GUE
 const chip = l => `<span class="lb-chip ${CHIP[l] || 'pending'}">${esc(l === 'PENDING' ? 'Waiting for stamp' : l)}</span>`;
 const initials = n => String(n || '?').split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase();
 function detail(i) {
-  const src = i.source ? `<a href="${esc(i.source)}" rel="noopener">Source</a>` : (i.source_text ? `<span>${esc(i.source_text)}</span>` : '');
+  const src = (i.source ? `<a href="${esc(i.source)}" rel="noopener">Source</a>` : (i.source_text ? `<span>${esc(i.source_text)}</span>` : ''))
+    + (/^\/labor\/work\/[A-Za-z0-9._-]{1,80}$/.test(i.work || '') ? ` <a href="${esc(i.work)}">Stamped file</a>` : '');
   const pts = i.label === 'PENDING' ? (i.seeks ? `would score ${esc(num(POINTS_OF[i.seeks] || 0))} as ${esc(i.seeks)} once stamped` : 'no stamp yet')
     : `${esc(num(i.points))} points, ${esc(num(i.kept))} kept, ${esc(num(i.passed))} passed to what it built on`;
   return `<li>${chip(i.label)} <b>${esc(i.title)}</b><span class="lb-pts">${pts}</span>${src}${i.date ? `<span class="lb-when">Stamped ${esc(i.date)}</span>` : ''}</li>`;

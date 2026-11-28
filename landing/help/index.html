@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://humanitieshelpinghands.com/og.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Help build the floor, Humanities Helping Hands"><meta name="twitter:description" content="Prove one fact in Lean, check a source, or flag a gap. One click hands you a starter task; a machine check decides if it counts, and your name stays on it."><meta name="twitter:image" content="https://humanitieshelpinghands.com/og.png">
 <link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script>(function(){var h=document.documentElement,k=['kids','everyone','technical'],l=new URLSearchParams(location.search).get('level');h.dataset.js='';if(k.indexOf(l)==-1){l=null;try{l=localStorage.getItem('hhh-level')}catch(e){}}if(k.indexOf(l)!=-1)h.dataset.level=l;var t=null;try{t=localStorage.getItem('hhh-theme')}catch(e){}h.dataset.theme=t=='light'?'light':'dark'})()</script><link rel="stylesheet" href="/v3/modes.css"><link rel="stylesheet" href="/v3/v3.css"><link rel="stylesheet" href="/v3-frame.css"><script type="module" src="/level.js"></script>
+<script>(function(){var h=document.documentElement,k=['kids','everyone','technical'],l=new URLSearchParams(location.search).get('level');h.dataset.js='';if(k.indexOf(l)==-1){l=null;try{l=localStorage.getItem('hhh-level')}catch(e){}}if(k.indexOf(l)!=-1)h.dataset.level=l;var t=null;try{t=localStorage.getItem('hhh-theme')}catch(e){}h.dataset.theme=t=='light'?'light':'dark'})()</script><link rel="stylesheet" href="/v5/modes.css"><link rel="stylesheet" href="/v5/v3.css"><link rel="stylesheet" href="/v3-frame.css"><script type="module" src="/level.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -19,12 +19,11 @@
 
 <header class="bar"><div class="wrap bar-in">
   <a class="brand" href="/v5/"><b>HHH</b><span>Humanities Helping Hands</span></a>
-  <nav class="links" aria-label="Pages"><a href="/v5/check">Check</a><a href="/v5/atlas">Atlas</a><a href="/v5/open">Open problems</a><a href="/v5/plans">Plans</a><a href="/v5/book">The Book</a><a href="/v5/founders">Founders</a><a href="/scoreboard/">Scoreboard</a></nav>
+  <nav class="links" aria-label="Pages"><a href="/v5/check">Check</a><a href="/v5/atlas">Atlas</a><a href="/v5/open">Open problems</a><a href="/v5/plans">Plans</a><a href="/v5/book">The Book</a><a href="/v5/founders">Founders</a></nav>
+  <nav class="site-nav modes" aria-label="Reading level"><div class="level-switch" role="group" aria-label="Reading level"><p class="level-keys"><button type="button" data-pick="kids" aria-pressed="false">Kids</button><button type="button" data-pick="everyone" aria-pressed="true">Everyone</button><button type="button" data-pick="technical" aria-pressed="false">Technical</button></p></div></nav>
   <a class="btn btn-main" href="/v5/check">Check a claim</a>
 </div></header>
-<main class="page v3f help" id="main">
-  <nav class="site-nav v3f-levels" aria-label="Reading level"><div class="level-switch" role="group" aria-label="Reading level"><p class="level-keys"><button type="button" data-pick="kids" aria-pressed="false">Kids</button><button type="button" data-pick="everyone" aria-pressed="true">Everyone</button><button type="button" data-pick="technical" aria-pressed="false">Technical</button></p></div></nav>
-  <header class="mast">
+<main class="page v3f help" id="main">  <header class="mast">
     <div class="kicker">Humanities Helping Hands</div>
     <h1>Help build the floor</h1>
     <p class="sub">Prove one fact. A machine decides if it counts, and your name stays on it.</p>
@@ -34,9 +33,9 @@
     <h2>Your starter task</h2>
     <button type="button" class="go" id="task-go">Give me a task<small>(drawn from what is really open)</small></button>
     <div class="task" id="task" hidden>
-      <div class="row"><span class="tag open" id="task-kind"></span><div><b id="task-title"></b></div></div>
+      <div class="row"><span class="tag plain" id="task-kind"></span><div><b id="task-title"></b></div></div>
       <p id="task-body" class="task-body"></p>
-      <p><a id="task-issue" rel="noopener" target="_blank">Open it as a GitHub issue</a> &middot; <a href="https://github.com/humanityhelpinghands/lean-proofs/blob/master/CONTRIBUTING.md" rel="noopener" target="_blank">How to send it in</a></p>
+      <p><a id="task-issue" rel="noopener" target="_blank">Open it as a GitHub issue</a> &middot; <a href="https://github.com/IniquitousAi/lean-proofs/blob/master/CONTRIBUTING.md" rel="noopener" target="_blank">How to send it in</a></p>
     </div>
     <p class="status" id="task-status" role="status"></p>
   </section>
@@ -47,13 +46,23 @@
       Nobody has to trust you, and you do not have to trust us.</p>
     <p data-level="technical">Open a pull request against lean-proofs. It counts when CI passes: lake build succeeds, the file contains no sorry, and the axiom printout shows nothing beyond the standard three (no native_decide, no new axioms).
       Trust rests on the Lean kernel, not on you or on us.</p></div>
-    <p class="deep"><a href="https://github.com/humanityhelpinghands/lean-proofs/blob/master/.github/workflows/verify.yml" rel="noopener" target="_blank">The check, step by step</a></p>
+    <p class="deep"><a href="https://github.com/IniquitousAi/lean-proofs/blob/master/.github/workflows/verify.yml" rel="noopener" target="_blank">The check, step by step</a></p>
+    <div class="lv"><p data-level="kids">Nobody may look at your proof for a long time. That is OK. It stays where everyone can see it, with your name and the day you sent it, and anyone can run the same check on it.</p>
+    <p data-level="everyone">A reply can take a long time, and nobody may be there to merge your pull request soon. It stays public on GitHub with your name and the date, so your work is on record before anyone looks at it, and anyone can run the same check on it themselves. Your name goes on the fact once it is merged.</p>
+    <p data-level="technical">Review and merge can take a long time; no reply time is promised. An open pull request is a public, dated record of the proof under your GitHub handle, and anyone can reproduce the check from the workflow above. The handle is written onto the fact at merge.</p></div>
+    <p class="deep"><a href="https://github.com/IniquitousAi/lean-proofs/issues" rel="noopener" target="_blank">Report a wrong label or a mistake as a public issue</a> (anyone can read it and answer it)</p>
   </section>
   <section>
     <h2>Who built it</h2>
     <div id="people"><p data-level="kids">When your proof passes, your name goes on the fact. The first name goes here.</p><p data-level="technical">Each merged proof records its author's GitHub handle on the fact, here and in the Atlas. The first name goes here.</p><p data-level="everyone">Every accepted proof shows its author's GitHub name on its fact, here and in the Atlas. The first name goes here.</p></div>
   </section>
-  <footer class="foot"><a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/support/">Support</a> &middot; Humanities Helping Hands &middot; <a href="/verify/">Check a stamp</a><br>Open to read and use. Pay only for a stamp or a check. &middot; Daniel Steadham, Humanities Helping Hands &middot; <a href="/stamp/">Version 7bcbf19f3d</a></footer>
+  <section>
+    <h2>More to read</h2>
+    <p class="meta"><a href="/start/">Start here: eight proven facts</a> &middot; <a href="/invest/">HHH in numbers</a> &middot; <a href="/numbers/">Every number the site counts</a> &middot; <a href="/measure/math80/">How much does proof settle?</a> &middot; Franklin did this first</p>
+  </section>
+  <footer class="foot"><div class="wrap foot-in"><b>HHH</b><span>Open to read and use. Pay only for a stamp or a check.</span>
+  <nav class="foot-links" aria-label="Site"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a><a href="/verify/">Check a stamp</a></nav>
+  <span class="credit">Daniel Steadham, Humanities Helping Hands</span><a class="credit" href="/stamp/">Version 3a64b38d9e</a></div></footer>
 </main>
 <script type="module" src="page.js"></script>
 

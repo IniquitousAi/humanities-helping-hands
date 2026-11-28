@@ -17,8 +17,22 @@ const NEXT = { predictions: 'only time settles it; look it up below to see who e
   'opinions and advice': 'a matter of taste or advice; look it up below to see who agrees',
   'past exact arithmetic': 'this checker reads + - * / ^ and one comparison, not mod, % or a chain like 1 < 2 < 3; work it out by hand' };
 export const QUESTION = 'a question, not a claim to check; look it up below, or write it as a sentence to check that sentence';
+const BARE = /^(?=.*\d)(?=.*[=<>≤≥≠])(?:[\s\d+\-*/^().,%<>=!≤≥≠−×÷·]|\bmod\b)+$/i;
+const bareWhy = s => {
+  const t = s.replace(/[.!]\s*$/, '').trim();
+  if ((t.match(/<=|>=|!=|[=<>≤≥≠]/g) || []).length >= 2) return 'it is a chain of comparisons (like 1 < 2 < 3 or 2 + 2 = 4 = 3 + 1), and this checker reads one comparison at a time: check each step on its own line';
+  if (/\d\s*!(?!=)/.test(t)) return 'a ! after a number could be a factorial, which this checker does not read; work it out by hand';
+  if (/\bmod\b/i.test(t)) return 'this checker reads + - * / ^ and one comparison, not mod; work it out by hand';
+  if (/(?<![\d.])\.\d/.test(t)) return 'a number written with no digit before its point (like .5) is not read here: write it as 0.5 and it is checked';
+  if (/%/.test(t)) return 'a percent set beside other math (like 25% = 1/4) is not read here: write it as 25/100 and it is checked';
+  if (/\d\.\d/.test(t) && !/[+\-*/^×÷·−]/.test(t.replace(/^\s*-/, '').replace(/(?<=[=<>≤≥≠]\s*)-/g, ''))) return 'a decimal set beside another number with no sum between them (like 3.0 = 3) is not read here; work it out by hand';
+  return 'this checker reads + - * / ^ and one comparison, and this math is written in a way it does not read; work it out by hand';
+};
 export function guessWhy(said) {
   const s = String(said || '');
+  if (BARE.test(s.replace(/͏/g, ''))) return `past exact arithmetic: ${bareWhy(s.replace(/͏/g, ''))}`;
+  if (notAClaim(s) && !/\?\s*$/.test(s) && !/\d/.test(s) && (s.match(/\p{L}{2,}/gu) || []).length >= 2)
+    return 'everyday facts: it has no math in it, and a line this short may not be a claim at all; if it is one, sources or reasoning settle it, not math; look it up below';
   if (notAClaim(s)) return /\?\s*$/.test(s) && (s.match(/[A-Za-z]{2,}/g) || []).length >= 3 ? QUESTION : 'not a claim to check (a list number, a fragment or a question); nothing to look up';
   const kind = (KINDS.find(([, re]) => re.test(s)) || ['everyday facts'])[0];
   return `${kind}: ${NEXT[kind] || SOURCES}`;

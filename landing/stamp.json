@@ -1,10 +1,10 @@
 {
- "sha256": "248015d4183d96ac584bc652e66d658c196ecc052976b6d943fcb6fa54f35b54",
- "files": 275,
- "day": "2026-11-27",
+ "sha256": "0c57df2de63d75a7d35aaacdfdd52b06628b5769c77d96cf12bbf8978c773f02",
+ "files": 282,
+ "day": "2026-11-28",
  "model": "claude-opus-5-5",
- "hashes": "sha256 of each file exactly as uploaded (the published copy, tools/publish_copy.py). Cloudflare then rewrites pages on the way out (email addresses, its analytics script), so a served page matches once those are taken out: tools/ship_gate.py norm()",
- "how": "OpenTimestamps: only this fingerprint left the PC; it is anchored in Bitcoin within a few hours",
- "manifest_sha256": "cdae1f78fb4fbcc27f8122f196d205d8a64476f67c9d18d0ebcc3437d8e81752",
+ "hashes": "sha256 of each file exactly as uploaded (the published copy, tools/publish_copy.py), and of each Lean file as git holds it (LF line ends, the bytes GitHub serves). Cloudflare then rewrites pages on the way out (email addresses, its analytics script), so a served page matches once those are taken out: tools/ship_gate.py norm()",
+ "how": "OpenTimestamps: only this fingerprint left the PC. Its timestamp file holds a pending entry; the public timestamp servers it names hold the Bitcoin record, so the date can be checked only while those servers answer",
+ "manifest_sha256": "eddaecd0b991bc3f22adb445537e26eb42e41ae9b8b09bdc325ab7c1f83a3e64",
  "manifest_signed": false
 }

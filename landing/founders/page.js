@@ -9,10 +9,11 @@ const who = h => { const a = el('a', `@${h}`); a.href = `${REPO}/pulls?q=author%
 async function finder() {
   const d = await get('/api/founders');
   if (!d || !d.needs.length) return;
+  const sure = new Set((d.people || []).filter(p => p.confirmed).map(p => p.handle));
   $('needs').replaceChildren(...d.needs.map(n => {
     const r = el('div', '', 'row'); r.append(el('span', n.need));
     const s = el('small', n.matches.length ? 'Could help: ' : 'Open: no match so far');
-    n.matches.forEach((h, i) => s.append(i ? ', ' : '', who(h)));
+    n.matches.forEach((h, i) => s.append(i ? ', ' : '', who(h), sure.has(h) ? '' : ' (not yet confirmed)'));
     r.append(s); return r;
   }));
   if (d.people.length) $('people').replaceChildren(...d.people.map(p => { const r = el('div', '', 'row'); r.append(who(p.handle), el('small', p.confirmed ? p.strength : `${p.strength} (name not yet confirmed)`)); return r; }));
@@ -60,8 +61,9 @@ form.onsubmit = async e => {
       : 'The connection dropped. Your answers are saved here. Send again when you are back online.');
   }
   if (!r.ok) { if (sitekey && window.turnstile) window.turnstile.reset('#fc-turnstile'); return done((a.error || 'It did not send.') + ' Your answers are saved here.'); }
-  store.clear(); done(a.queued ? 'Sent. Today was busy, so yours is in the review line; your trial task is below.' : 'Sent. Your trial task is below: finish it and your work speaks for you.');
+  store.clear(); done(a.queued ? 'Sent. Today was busy, so yours is kept but not shown in the strength finder; your trial task is below.' : 'Sent. Your trial task is below: finish it and your work speaks for you.');
   $('fc-kind').textContent = t.kind; $('fc-title').textContent = t.title; $('fc-body').textContent = t.body;
   $('fc-issue').href = issueUrl(t); $('fc-task').hidden = false;
   finder();
 };
+btn.disabled = false;

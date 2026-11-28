@@ -16,7 +16,7 @@
 <meta name="twitter:description" content="How to check, on your own computer, when this site's files existed.">
 <meta name="twitter:image" content="https://humanitieshelpinghands.com/og.png">
 <meta name="description" content="How to check, on your own computer, when this site's files existed.">
-<link rel="icon" type="image/png" href="/favicon.png"><script>(function(){var h=document.documentElement,k=['kids','everyone','technical'],l=new URLSearchParams(location.search).get('level');h.dataset.js='';if(k.indexOf(l)==-1){l=null;try{l=localStorage.getItem('hhh-level')}catch(e){}}if(k.indexOf(l)!=-1)h.dataset.level=l;var t=null;try{t=localStorage.getItem('hhh-theme')}catch(e){}h.dataset.theme=t=='light'?'light':'dark'})()</script><link rel="stylesheet" href="/v3/modes.css"><link rel="stylesheet" href="/v3/v3.css"><link rel="stylesheet" href="/v3-frame.css"><script type="module" src="/level.js"></script>
+<link rel="icon" type="image/png" href="/favicon.png"><script>(function(){var h=document.documentElement,k=['kids','everyone','technical'],l=new URLSearchParams(location.search).get('level');h.dataset.js='';if(k.indexOf(l)==-1){l=null;try{l=localStorage.getItem('hhh-level')}catch(e){}}if(k.indexOf(l)!=-1)h.dataset.level=l;var t=null;try{t=localStorage.getItem('hhh-theme')}catch(e){}h.dataset.theme=t=='light'?'light':'dark'})()</script><link rel="stylesheet" href="/v5/modes.css"><link rel="stylesheet" href="/v5/v3.css"><link rel="stylesheet" href="/v3-frame.css"><script type="module" src="/level.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -24,42 +24,45 @@
 
 <header class="bar"><div class="wrap bar-in">
   <a class="brand" href="/v5/"><b>HHH</b><span>Humanities Helping Hands</span></a>
-  <nav class="links" aria-label="Pages"><a href="/v5/check">Check</a><a href="/v5/atlas">Atlas</a><a href="/v5/open">Open problems</a><a href="/v5/plans">Plans</a><a href="/v5/book">The Book</a><a href="/v5/founders">Founders</a><a href="/scoreboard/">Scoreboard</a></nav>
+  <nav class="links" aria-label="Pages"><a href="/v5/check">Check</a><a href="/v5/atlas">Atlas</a><a href="/v5/open">Open problems</a><a href="/v5/plans">Plans</a><a href="/v5/book">The Book</a><a href="/v5/founders">Founders</a></nav>
+  <nav class="site-nav modes" aria-label="Reading level"><div class="level-switch" role="group" aria-label="Reading level"><p class="level-keys"><button type="button" data-pick="kids" aria-pressed="false">Kids</button><button type="button" data-pick="everyone" aria-pressed="true">Everyone</button><button type="button" data-pick="technical" aria-pressed="false">Technical</button></p></div></nav>
   <a class="btn btn-main" href="/v5/check">Check a claim</a>
 </div></header>
-<main class="page v3f" id="main">
-  <nav class="site-nav v3f-levels" aria-label="Reading level"><div class="level-switch" role="group" aria-label="Reading level"><p class="level-keys"><button type="button" data-pick="kids" aria-pressed="false">Kids</button><button type="button" data-pick="everyone" aria-pressed="true">Everyone</button><button type="button" data-pick="technical" aria-pressed="false">Technical</button></p></div></nav>
-  <header class="mast">
+<main class="page v3f" id="main">  <header class="mast">
     <div class="kicker">Humanities Helping Hands</div>
     <h1>When did these files exist?</h1>
-    <p class="sub" data-level="kids">Every file here gets a stamp. A computer makes a code from each file. It puts the code in a public ledger. Nobody can change a page later without us seeing it. You can check the 256 number code yourself.</p>
-    <p class="sub" data-level="everyone">Every build of this site, with the Lean files behind its proofs, is fingerprinted (a 256-bit code) and the fingerprint is written into Bitcoin.
-      Nobody can change a file afterward without the fingerprint showing it. You can check it yourself, without trusting us.</p>
-    <p class="sub" data-level="technical">Each static deployment generates cryptographic SHA-256 digests across all repository assets and formal Lean verification files.
-      These hashes are anchored into the Bitcoin blockchain via OpenTimestamps, establishing a non-repudiable timestamp without trusted intermediaries.</p>
+    <p class="sub" data-level="kids">Every file here gets a stamp. A computer makes a code from each file. It sends the code to public time servers, and they keep the record of when. Nobody can change a page later without us seeing it. You can check the 256 number code yourself. A new build's date can be checked only while those servers answer.</p>
+    <p class="sub" data-level="everyone">Every build of this site, with the Lean files behind its proofs, is fingerprinted (a 256-bit code) and the fingerprint is sent to the public OpenTimestamps servers.
+      Nobody can change a file afterward without the fingerprint showing it, and you can check that yourself. A new build's timestamp file holds a pending entry; the servers it names hold the Bitcoin record, so its date can be confirmed only while those servers answer.</p>
+    <p class="sub" data-level="technical">Each static deployment generates SHA-256 digests across all repository assets and formal Lean verification files.
+      The manifest digest is submitted to OpenTimestamps calendars. A new build's .ots file holds pending calendar attestations only, no Bitcoin block attestation, so verifying its date depends on those calendars answering.</p>
     <p class="meta"><a href="/">Front page</a> &middot; <a href="/open/">Open problems, piece by piece</a> &middot; <a href="/check/">Re-check a proof</a> &middot; <a href="/charter/">The Charter</a></p>
   </header>
 
   <section>
     <h2><span class="num">I.</span>The two files</h2>
-    <div class="row"><span class="tag root">LIST</span><p><a href="manifest.txt">manifest.txt</a>: one line per file, its sha256 fingerprint and its path.</p></div>
-    <div class="row"><span class="tag root">PROOF</span><p><a href="manifest.txt.ots">manifest.txt.ots</a>: the OpenTimestamps proof that the list existed by a Bitcoin block.</p></div>
+    <div class="row"><span class="tag plain">LIST</span><p><a href="manifest.txt">manifest.txt</a>: one line per file, its sha256 fingerprint and its path.</p></div>
+    <div class="row"><span class="tag plain">PROOF</span><p><a href="manifest.txt.ots">manifest.txt.ots</a>: the OpenTimestamps file for the list. A new build's file holds a pending entry; the public timestamp servers it names hold the Bitcoin record.</p></div>
   </section>
 
   <section>
     <h2><span class="num">II.</span>Check it in three steps</h2>
-    <div class="row"><span class="tag root">1</span><p>Download both files into one folder.</p></div>
-    <div class="row"><span class="tag root">2</span><p>Install the OpenTimestamps client: <code>pip install opentimestamps-client</code>.
+    <div class="row"><span class="tag plain">1</span><p>Download both files into one folder.</p></div>
+    <div class="row"><span class="tag plain">2</span><p>Install the OpenTimestamps client: <code>pip install opentimestamps-client</code>.
       Or, with no install, drop the .ots file on the OpenTimestamps website (opentimestamps.org).</p></div>
-    <div class="row"><span class="tag root">3</span><p>Run <code>ots verify manifest.txt.ots</code>. It names the Bitcoin block and its time.
-      A new build can say "pending" for a few hours, until Bitcoin confirms it.</p></div>
+    <div class="row"><span class="tag plain">3</span><p>Run <code>ots verify manifest.txt.ots</code>. It asks the timestamp servers named in the file for the Bitcoin record.
+      It names each server that does not answer or has no record yet, and if none gives the record, it ends with an error.
+      To name the block and its time, it also needs a Bitcoin node to ask (a full copy of Bitcoin); without one, it says it could not connect to a Bitcoin node and ends with an error.
+      The opentimestamps.org page names the block with no node of your own. Either way, a new build's date can be confirmed only while those servers answer.</p></div>
     <p class="note" data-level="kids">This shows the file is real and old. It does not prove who wrote it. It does not prove if the text is right. That is why we run computer checks on every math fact.</p>
     <p class="note" data-level="everyone">What this proves: the list, and so every file named in it, existed no later than that block. What it does not prove:
       who wrote a file, or that a file is right. Being right is what the labels and the checkers are for.</p>
     <p class="note" data-level="technical">Cryptographic timestamping attests solely to prior existence prior to block confirmation time; it does not assert authorship, semantic correctness, or formal validity. Proof validation is performed deterministically by kernel verifiers.</p>
   </section>
   <section class="closing" aria-label="Next step"><p>Want your own work checked and stamped?</p><a class="go" href="/check/done-for-you/">See the plans</a></section>
-  <footer class="foot"><a href="/charter/">The Charter</a> &middot; <a href="/open/">Open problems, piece by piece</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/support/">Support</a> &middot; Humanities Helping Hands &middot; <a href="/verify/">Check a stamp</a><br>Open to read and use. Pay only for a stamp or a check. &middot; Daniel Steadham, Humanities Helping Hands &middot; <a href="/stamp/">Version 7bcbf19f3d</a></footer>
+  <footer class="foot"><div class="wrap foot-in"><b>HHH</b><span>Open to read and use. Pay only for a stamp or a check.</span>
+  <nav class="foot-links" aria-label="Site"><a href="/charter/">The Charter</a><a href="/open/">Open problems, piece by piece</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a><a href="/verify/">Check a stamp</a></nav>
+  <span class="credit">Daniel Steadham, Humanities Helping Hands</span><a class="credit" href="/stamp/">Version 3a64b38d9e</a></div></footer>
 </main>
 
 </body></html>

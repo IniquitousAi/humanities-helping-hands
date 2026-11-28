@@ -16,20 +16,20 @@
 </div></header>
 <main id="main">
   <section class="hero grid-bg"><div class="wrap hero-in">
-    <div class="u-stack16"><p class="eyebrow">Checker pipeline</p><h1 class="h1">Parse, formalize, check, stamp. <span class="hl-blue">Live.</span></h1><p><a class="btn btn-main" href="#api">Connect over MCP</a></p></div>
-    <p class="note">Replaying <b class="mono ink" data-fact-n="">170</b> facts from <code>/facts.json</code>, each one accepted by the Lean kernel</p>
+    <div class="u-stack16"><p class="eyebrow">Checker pipeline</p><h1 class="h1">Parse, formalize, check, stamp. <span class="hl-blue">Replayed.</span></h1><p><a class="btn btn-main" href="#api">Connect over MCP</a></p></div>
+    <p class="note">Stored results from <code>/facts.json</code>, not a live check. The Lean kernel checked only each fact's math: its exact Lean statement, or its arithmetic, not its English wording (<code>claim_label</code> grades the wording)<span data-replay-counts hidden>: the box shows <b class="mono ink" data-replay="n"></b> of the file's <b class="mono ink" data-replay="all"></b> facts (the short ones), <b class="mono ink" data-replay="math"></b> with only their math checked</span>.</p>
   </div></section>
 
   <section class="u-pad-pipe" id="pipeline"><div class="wrap">
     <div class="pipe ticks" data-machine="pipe" aria-live="off">
       <div class="stage"><span class="n">01 PARSE</span><b>Split into atoms</b><p>Each sentence becomes the smallest claims that can be checked alone.</p></div>
-      <div class="stage"><span class="n">02 FORMALIZE</span><b>State it exactly</b><p>A Lean statement, a quantity with units, or an argument chain.</p></div>
-      <div class="stage"><span class="n">03 CHECK</span><b>Run the checker</b><p>Kernel proof, source match, or chain audit, by kind.</p></div>
-      <div class="stage"><span class="n">04 STAMP</span><b>Label and hash</b><p>The label, the evidence and a sha256 receipt anyone can rerun.</p></div>
+      <div class="stage"><span class="n">02 FORMALIZE</span><b>State it exactly</b><p>Exact numbers with units, or the Atlas fact it matches word for word, with its Lean statement.</p></div>
+      <div class="stage"><span class="n">03 CHECK</span><b>Run the checker</b><p>Exact arithmetic, or the Lean kernel proof stored with the Atlas fact. No source match or chain audit runs: those claims come back Guess.</p></div>
+      <div class="stage"><span class="n">04 STAMP</span><b>Label and hash</b><p>The label, the evidence and a sha256 receipt, and anyone can run the same check again.</p></div>
     </div>
     <div class="duo">
       <div class="panel receipt" data-machine="receipt" aria-live="off"></div>
-      <div class="panel"><div class="panel-head"><span class="live">In the library</span><span>Date added</span></div><ul class="feed" data-machine="feed" data-max="5"></ul></div>
+      <div class="panel"><div class="panel-head"><span>Date added and fact</span><span>Label</span></div><ul class="feed" data-machine="feed" data-max="5"></ul></div>
     </div>
     <div class="panel wide-log"><div class="panel-head"><span>Replay log</span><span>From the facts feed</span></div><div class="log" data-machine="log"></div></div>
   </div></section>
@@ -39,19 +39,30 @@
     <div class="panel table-scroll" role="region" aria-label="Label rules table"><table class="rules">
       <thead><tr><th>Label</th><th>Rule</th><th>Evidence kept</th><th>Rerun</th></tr></thead>
       <tbody>
-        <tr><td><span class="chip proven">Proven</span></td><td>Only for a claim a machine checked: a proof the Lean 4 kernel accepts (no <code>sorry</code>, no new axioms) or exact computer arithmetic. True or false is shown beside it.</td><td>Source, toolchain version, proof hash</td><td><code>lake build</code></td></tr>
-        <tr><td><span class="chip measured">Measured</span></td><td>Tested or measured: matches a cited measurement within its stated uncertainty, units checked, and the page names the test.</td><td>Source, value, uncertainty, unit trace</td><td>Recompute script</td></tr>
-        <tr><td><span class="chip reasoned">Reasoned</span></td><td>Backed by sources or studies, with how strong the evidence is; any gap is named.</td><td>The sources, link by link</td><td>Read the chain</td></tr>
+        <tr><td><span class="chip proven">Proven</span></td><td>Only for a claim a machine checked: a proof the Lean 4 kernel accepts (no <code>sorry</code>, no new axioms) or exact computer arithmetic. True or false is shown beside it.</td><td>The exact statement, the Lean theorem name for an Atlas fact, and a SHA-256 receipt</td><td>Paste it again, or <a href="#rerun">run <code>check.sh</code></a></td></tr>
+        <tr><td><span class="chip measured">Measured</span></td><td>Tested or measured: a test or measurement the page names, with its uncertainty and units. A person sets it from that test; no checker here assigns it.</td><td>Source, value, uncertainty, unit trace</td><td>The test the page names</td></tr>
+        <tr><td><span class="chip reasoned">Reasoned</span></td><td>Backed by sources or studies, with how strong the evidence is; any gap is named. A match to a trusted source is marked source match. No checker here reads sources: a person sets it from them, and an Atlas fact whose arithmetic alone a machine checked carries it.</td><td>The sources, link by link</td><td>Read the sources</td></tr>
         <tr><td><span class="chip guess">Guess</span></td><td>Not checked yet; the page names the checker that is missing. Open problems stay here until proved.</td><td>What is missing</td><td>None</td></tr>
       </tbody>
     </table></div>
+  </div></section>
+
+  <section class="sec" id="rerun"><div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Run it yourself</p><h2 class="h2">Check every proof again, without us.</h2></div>
+    <p>The proofs are in a public repository, <a href="https://github.com/IniquitousAi/lean-proofs">lean-proofs</a>. One script in it, <code>check.sh</code>, builds every proof from its source and has Lean's kernel check each one again. It also lists the axioms each headline theorem rests on, and has a second, separately written checker (nanoda) check every headline theorem and everything it rests on. GitHub runs that same script on every change: <a href="https://github.com/IniquitousAi/lean-proofs/actions/workflows/verify.yml">see its runs</a>.</p>
+    <p><b>Nothing to install:</b> fork the repository on GitHub, open the fork's Actions tab, turn workflows on, choose <b>Verify (check.sh)</b> and press <b>Run workflow</b>. GitHub's computers run the same check. A run that can reuse its earlier downloads takes about 5 minutes; a first run takes longer.</p>
+    <div class="panel wide-log"><div class="panel-head"><span>On your own computer: Linux, a Mac, or Git Bash on Windows</span><span>needs git, perl, elan and Rust</span></div>
+      <div class="log api-log" id="rerun-steps" role="region" aria-label="Commands that check every proof again"><span>git clone https://github.com/IniquitousAi/lean-proofs/</span><span>cd lean-proofs</span><span>./check.sh</span><span class="w"># the last line says RESULT: PASS only when every step passed</span></div>
+    </div>
+    <p class="note">First install elan, Lean's installer, which <a href="https://github.com/IniquitousAi/lean-proofs/blob/master/README.md#verify-it-yourself">the repository's guide</a> links, and Rust, whose installer is called rustup. Step 6 of <code>check.sh</code> uses the second proof checker and its exporter, built next to the folder: before the last line, run the commands of the step whose name starts "Build the second kernel" in <a href="https://github.com/IniquitousAi/lean-proofs/blob/master/.github/workflows/verify.yml">verify.yml</a>, the same ones GitHub runs, from inside the folder, then go back into it with <code>cd ../lean-proofs</code>. The first run downloads Lean and the Mathlib library (several GB) and builds everything, so it takes a while.</p>
+    <p class="note">These steps cover every Atlas fact whose proof was written for HHH, except three known results that sit in the repository's <code>known-results</code> folder, each with its own <code>check.sh</code>. The facts that are a theorem already in the Mathlib library name it: in Lean's free online playground (live.lean-lang.org), pick a project with Mathlib and type <code>import Mathlib</code>, then <code>#print axioms</code> and the theorem's name. Its Mathlib can be newer than ours.</p>
   </div></section>
 
   <section class="sec" id="api"><div class="wrap">
     <div class="sec-head"><p class="eyebrow">For AI agents</p><h2 class="h2">Connect over MCP. No sign-in.</h2></div>
     <div class="duo">
       <div class="panel"><div class="panel-head"><span>Endpoint</span><span>streamable HTTP, POST</span></div>
-        <div class="log api-log" role="region" aria-label="Endpoint"><span>https://humanitieshelpinghands.com/mcp</span><span class="w"># read-only; 60 calls a minute per address; nothing you send is stored</span><span>&nbsp;</span><span class="k">lookup_fact</span><span>  query, max_results, detail  → claim, label, receipt link</span><span class="k">check_claim</span><span>  text  → PROVEN true or false, or GUESS</span><span class="k">search_attempts</span><span>  query, max_results  → past P vs NP attempts, labeled</span></div>
+        <div class="log api-log" role="region" aria-label="Endpoint"><span>https://humanitieshelpinghands.com/mcp</span><span class="w"># read-only; 60 calls a minute and 500 a day per connection, 5,000 a day for all callers; nothing you send is stored</span><span>&nbsp;</span><span class="k">lookup_fact</span><span>  query, max_results, detail  → claim, label, receipt link</span><span class="k">check_claim</span><span>  text  → PROVEN true or false, an Atlas fact's own label, or GUESS</span><span class="k">search_attempts</span><span>  query, max_results  → past P vs NP attempts, labeled</span></div>
       </div>
       <div class="panel"><div class="panel-head"><span>Try it</span><span>curl</span></div>
         <div class="log api-log" role="region" aria-label="Try it with curl"><span>curl -s https://humanitieshelpinghands.com/mcp \</span><span>  -H 'content-type: application/json' \</span><span>  -H 'accept: application/json, text/event-stream' \</span><span>  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call",</span><span>       "params":{"name":"check_claim",</span><span>                 "arguments":{"text":"2^10 = 1024"}}}'</span></div>
@@ -66,15 +77,15 @@
   <section class="sec" id="fields"><div class="wrap">
     <div class="sec-head"><p class="eyebrow">The library</p><h2 class="h2">What is in it, by checker.</h2></div>
     <div class="fields">
-      <div><span>Facts</span><b data-fact-n="">170</b><p>Every one with its statement and theorem name.</p></div>
+      <div><span>Facts</span><b data-fact-n="">170</b><p>Every one with its theorem name and the exact value or statement checked.</p></div>
       <div><span>Kernel-proven</span><b data-fact-n="PROVEN">142</b><p>The statement itself, Lean 4.</p></div>
       <div><span>Reasoned</span><b data-fact-n="ARITHMETIC-CHECKED">28</b><p>Engine label ARITHMETIC-CHECKED: the numbers are machine-checked; the world claim rests on its source.</p></div>
-      <div><span>Lean core</span><b data-fact-by="Lean">103</b><p>No library beyond Lean itself.</p></div>
-      <div><span>Mathlib</span><b data-fact-by="Lean (Mathlib)">67</b><p>Built on the Mathlib library.</p></div>
+      <div><span>Proved here</span><b data-fact-by="Lean">103</b><p>Proofs written for HHH in Lean, on the Mathlib library.</p></div>
+      <div><span>Mathlib</span><b data-fact-by="Lean (Mathlib)">67</b><p>A theorem already in the Mathlib library.</p></div>
     </div>
   </div></section>
 </main>
 <footer class="foot"><div class="wrap foot-in"><b>HHH</b><span>Open to read and use. Pay only for a stamp or a check.</span>
-  <nav class="foot-links" aria-label="Site"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a><a href="/verify/">Check a stamp</a></nav>
-  <span class="credit">Daniel Steadham, Humanities Helping Hands</span><a class="credit" href="/stamp/">Version 7bcbf19f3d</a></div></footer>
+  <nav class="foot-links" aria-label="Site"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a><a href="/help/">Help build it</a><a href="/corrections/">Corrections</a><a href="/verify/">Check a stamp</a></nav>
+  <span class="credit">Daniel Steadham, Humanities Helping Hands</span><a class="credit" href="/stamp/">Version 3a64b38d9e</a></div></footer>
 </body></html>

@@ -332,9 +332,11 @@ for (const s of ['2 + 3 is 6 less than 11.', '2 + 3 is 6 points less than 11.', 
 for (const [s, want] of [['2 + 3 is 5, less than 11.', 'GUESS'], ['2 + 3 = 6.', 'FALSIFIED'], ['2 + 3 is 5 and 5 is less than 11.', 'GUESS']])
   ok(verdict(s)[0] === want || (want === 'GUESS' && verdict(s)[0] !== 'FALSIFIED'), `"${s}" is not ${want}: ${JSON.stringify(findClaims(s).map(c => [c.form, c.form && settle(c.form, c.said)]))}`);
 for (const s of ['2 + 2 = 5 is wrong.', '2 + 2 = 5 is false.', 'It is false that 2 + 2 = 5.', 'Nobody believes 2 + 2 = 5.', 'If 2 + 2 = 5, then pigs fly.',
-  'Suppose 2 + 2 = 5.', 'Unless 2 + 2 = 5, we are fine.', 'It is a myth that 10% of 50 is 6.', 'Saying 3 + 3 = 7 is a mistake.', 'Never write 2 + 2 = 5.', 'Assuming 2 + 2 = 5, all of math breaks.'])
-  ok(!verdict(s).includes('FALSIFIED'), `"${s}" (denied or supposed) came back FALSE: ${JSON.stringify(findClaims(s).map(c => [c.form, c.rest, c.form && settle(c.form, c.said)]))}`);
-for (const s of ['He claimed 2 + 2 = 5.', 'Is 2 + 2 = 5?', '2 + 2 = 5', 'The 25% fee on $80,000 is $25,000.', 'My teacher says 2 + 2 = 5.', 'Clearly 7 * 8 = 54.', 'If 3 apples cost $1.50, one apple costs $0.60.'])
+  'Suppose 2 + 2 = 5.', 'Unless 2 + 2 = 5, we are fine.', 'It is a myth that 10% of 50 is 6.', 'Saying 3 + 3 = 7 is a mistake.', 'Never write 2 + 2 = 5.', 'Assuming 2 + 2 = 5, all of math breaks.',
+  'He claimed 2 + 2 = 5.', 'My teacher says 2 + 2 = 5.'])
+  ok(!verdict(s).includes('FALSIFIED'), `"${s}" (denied, supposed or reported) came back FALSE: ${JSON.stringify(findClaims(s).map(c => [c.form, c.rest, c.form && settle(c.form, c.said)]))}`);
+for (const s of ['Is 2 + 2 = 5?', '2 + 2 = 5', 'The 25% fee on $80,000 is $25,000.', 'Clearly 7 * 8 = 54.', 'If 3 apples cost $1.50, one apple costs $0.60.',
+  'I told you 2 + 2 = 5.', 'That said, 7 x 8 = 54.', 'According to my math, 7 x 8 = 54.', 'He said 2 + 2 = 5, and he was right.'])
   ok(verdict(s)[0] === 'FALSIFIED', `"${s}" is no longer FALSE: ${JSON.stringify(findClaims(s.replace(/[$]/g, '')).map(c => [c.form, c.rest]))}`);
 for (const s of ['2 + 2 = 4 is wrong.', 'If 2 + 2 = 4, then pigs fly.', 'It is false that 2 + 2 = 4.'])
   ok(verdict(s)[0] !== 'PROVEN', `"${s}" came back PROVEN: ${JSON.stringify(findClaims(s).map(c => [c.form, c.rest]))}`);

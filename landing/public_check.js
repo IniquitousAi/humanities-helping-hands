@@ -3,7 +3,7 @@ import { shown, factShown, notProven, brief } from './labels.js';
 
 export const MAX_CLAIM = 300, MAX_BODY = 2048, MAX_DIGITS = 60, MAX_POW = 512, MAX_RESULT_DIGITS = 4000, MAX_TOKENS = 80;
 export const LABELS = { PROVEN: 'PROVEN', FALSIFIED: 'FALSIFIED', NOT: 'NOT CHECKED' };
-const norm = s => String(s).normalize('NFKC').toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ').replace(/[.\s]+$/, '').replace(/(?<![\d)!])!+$/, '').replace(/[.\s]+$/, '').trim();
+export const norm = s => String(s).normalize('NFKC').toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ').replace(/[.\s]+$/, '').replace(/(?<![\d)!])!+$/, '').replace(/[.\s]+$/, '').trim();
 
 class Big extends Error {}
 class Frac extends Error {}
@@ -65,7 +65,7 @@ export function arith(text) {
   }
 }
 
-const PASTE_DEBRIS = /[­​-‏‪-‮⁠-⁤⁦-⁩﻿]/g;
+export const PASTE_DEBRIS = /[­​-‏‪-‮⁠-⁤⁦-⁩﻿]/g;
 export async function checkPublic(text, facts, runId) {
   const claim = String(text ?? '').replace(PASTE_DEBRIS, '');
   if (!claim.trim()) return { error: 'Type a claim to check.' };
@@ -77,7 +77,7 @@ export async function checkPublic(text, facts, runId) {
     const rec = await receipt(f.claim, f.label, check, runId, JSON.stringify({ id: f.id, label: f.label, claim_label: words, checked_by: f.checked_by }));
     const s = factShown(f), np = notProven(f);
     return { kind: 'library', label: f.label, words_label: words, id: f.id, checked_by: f.checked_by, link: f.link, shown: brief(s),
-      plain: `This is fact "${f.id}" in the library: ${s.word}. ${s.label === 'PROVEN' ? `A machine (${f.checked_by}) checked its exact statement when it was added.` : `${s.note} The arithmetic was checked by ${f.checked_by}; its words are ${f.claim_label || 'OPEN'} in the real world.`}${np ? ` Not proven: ${np}` : ''}`, receipt: rec };
+      plain: `This is fact "${f.id}" in the library: ${s.word}. ${s.label === 'PROVEN' ? `A machine (${f.checked_by}) checked its exact statement when it was added.` : `${s.note} The arithmetic was checked by ${f.checked_by}.`}${np ? ` Not proven: ${np}` : ''}`, receipt: rec };
   }
   const two = /\b\d{4}-\d{1,2}-\d{1,2}\b|(?<![\d\s-])\d{1,2}-\d{2}(?![\d-])/.test(claim) ? 'it looks like a date (2024-01-15, 12-25), which reads two ways'
     : /(?<![\d,.])0\d*,\d/.test(claim) ? 'a comma after a leading zero (0,500) could be a decimal comma or a thousands group'

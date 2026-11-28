@@ -1,5 +1,5 @@
 {
- "made": "2026-11-27T17:55:35.544Z",
+ "made": "2026-11-28T22:01:23.519Z",
  "rungs": [
   "The floor: proven math",
   "Quarks",
@@ -37,7 +37,7 @@
    "how": "lean",
    "theorem": "DanielFounderClaim",
    "proof": "Lean theorem DanielFounderClaim, by Daniel Steadham, 2026 (LeanProofs/Founder.lean); it rests only on Lean's standard axioms, no sorry.",
-   "notProven": "Lean proves the \"if, then\". Whether the library really grows faster than its cost is measured week by week, and the first verdict is due 2026-11-08.",
+   "notProven": "Lean proves the \"if, then\". Whether the library really grows faster than its cost is a measurement, not a proof, and no verdict on it has been published yet.",
    "credit": "Daniel Steadham, with Claude",
    "claimLabel": "GUESS"
   },
@@ -113,7 +113,7 @@
   {
    "id": "p01",
    "rung": 4,
-   "claim": "Dice odds: sum of two dice is 7",
+   "claim": "Two fair dice sum to 7 with chance exactly 1 in 6",
    "answer": "1/6",
    "how": "lean",
    "theorem": "p01_dice_sum_seven",
@@ -124,7 +124,7 @@
   {
    "id": "p02",
    "rung": 4,
-   "claim": "Coin streaks: a run of 5 heads in 20 flips",
+   "claim": "Coin streaks: a run of 5 heads in 20 flips, with chance exactly 32,751 in 131,072",
    "answer": "32751/131072",
    "how": "lean",
    "theorem": "p02_coin_streaks",
@@ -135,7 +135,7 @@
   {
    "id": "p04",
    "rung": 4,
-   "claim": "Card draws: exactly two aces in five cards",
+   "claim": "Card draws: exactly two aces in five cards, with chance exactly 2,162 in 54,145",
    "answer": "2162/54145",
    "how": "lean",
    "theorem": "CheapLane.p04_two_aces_in_five",
@@ -146,7 +146,7 @@
   {
    "id": "p05",
    "rung": 4,
-   "claim": "Birthday problem: a shared birthday among 23 people",
+   "claim": "Birthday problem: a shared birthday among 23 people, with chance exactly 1 − (365 × 364 × … × 343) / 365^23, about 0.507",
    "answer": "1 - (365*364*363*...*343)/365^23",
    "how": "lean",
    "theorem": "TowerBatch.p05_birthday_problem",
@@ -157,7 +157,7 @@
   {
    "id": "p06",
    "rung": 4,
-   "claim": "Random walk: return to origin after 20 steps",
+   "claim": "Random walk: return to origin after 20 steps, with chance exactly 46,189 in 262,144",
    "answer": "46189/262144",
    "how": "lean",
    "theorem": "p06_random_walk",
@@ -168,7 +168,7 @@
   {
    "id": "p07",
    "rung": 4,
-   "claim": "Monty Hall: win probability when switching",
+   "claim": "Monty Hall: win probability when switching, exactly 2 in 3",
    "answer": "2/3",
    "how": "lean",
    "theorem": "p07_monty_hall",
@@ -179,7 +179,7 @@
   {
    "id": "p09",
    "rung": 4,
-   "claim": "Waiting for a six: expected rolls to first 6",
+   "claim": "Waiting for a six: expected rolls to first 6, exactly 6 rolls",
    "answer": "6 rolls",
    "how": "lean",
    "theorem": "WaitingLane.p09_rolls_to_first_six",
@@ -190,7 +190,7 @@
   {
    "id": "p10",
    "rung": 4,
-   "claim": "Maximum of two dice: expected larger face",
+   "claim": "Maximum of two dice: expected larger face, exactly 161/36",
    "answer": "161/36",
    "how": "lean",
    "theorem": "p10_max_of_two_dice",
@@ -201,7 +201,7 @@
   {
    "id": "p12",
    "rung": 4,
-   "claim": "Three or more sixes in ten rolls",
+   "claim": "Three or more sixes in ten rolls, with chance exactly 566,299 in 2,519,424",
    "answer": "566299/2519424",
    "how": "lean",
    "theorem": "CheapLane.p12_three_plus_sixes",
@@ -212,7 +212,7 @@
   {
    "id": "p13",
    "rung": 4,
-   "claim": "Expected cards to the first ace",
+   "claim": "Expected cards to the first ace, exactly 53/5 cards",
    "answer": "53/5 cards",
    "how": "lean",
    "theorem": "TowerBatch.p13_cards_to_first_ace",
@@ -223,7 +223,7 @@
   {
    "id": "p17",
    "rung": 4,
-   "claim": "Three-of-five vote: chance of passing at 60% yes",
+   "claim": "Three-of-five vote: chance of passing at 60% yes, exactly 2,133 in 3,125",
    "answer": "2133/3125",
    "how": "lean",
    "theorem": "TowerBatch.p17_three_of_five_vote",
@@ -245,7 +245,7 @@
   {
    "id": "p22",
    "rung": 4,
-   "claim": "St. Petersburg payout capped at 2^20",
+   "claim": "St. Petersburg payout capped at 2^20: its expected payout is exactly 21 dollars",
    "answer": "21 dollars",
    "how": "lean",
    "theorem": "TowerBatch.p22_st_petersburg_capped",
@@ -256,7 +256,7 @@
   {
    "id": "p30",
    "rung": 0,
-   "claim": "Area under a curve: y = x^2 from 0 to 3",
+   "claim": "Area under a curve: y = x^2 from 0 to 3 is exactly 9",
    "answer": "9",
    "how": "lean",
    "theorem": "CalculusLane.p30_area_under_square",
@@ -267,7 +267,7 @@
   {
    "id": "p31",
    "rung": 4,
-   "claim": "Markov weather: rain exactly four steps after a sunny start",
+   "claim": "Markov weather: rain exactly four steps after a sunny start, with chance exactly 2,137 in 10,000",
    "answer": "2137/10000",
    "how": "lean",
    "theorem": "p31_markov_weather_four_steps",
@@ -278,7 +278,7 @@
   {
    "id": "p32",
    "rung": 0,
-   "claim": "Markov token: reaching the win square before the lose square",
+   "claim": "Markov token: reaching the win square before the lose square, with chance exactly 4 in 7",
    "answer": "4/7",
    "how": "lean",
    "theorem": "CheapLane.p32_markov_token_absorption_limit",
@@ -289,7 +289,7 @@
   {
    "id": "p36",
    "rung": 4,
-   "claim": "Birthdays: expected number of different days among 30 people",
+   "claim": "Birthdays: expected number of different days among 30 people, about 28.8381 (the exact fraction is on its receipt)",
    "answer": "5840637997733944304472717260382885356354745452713098221901782271034552207449/202531728519726872798204574491055504334773427222006304748356342315673828125",
    "how": "lean",
    "theorem": "CheapLane.p36_birthday_expected_distinct",
@@ -300,7 +300,7 @@
   {
    "id": "p37",
    "rung": 0,
-   "claim": "Random walk: reaching +3 within 12 steps",
+   "claim": "Random walk: reaching +3 within 12 steps, with chance exactly 397 in 1,024",
    "answer": "397/1024",
    "how": "lean",
    "theorem": "p37_random_walk_hits_three",
@@ -311,7 +311,7 @@
   {
    "id": "p38",
    "rung": 0,
-   "claim": "Two-dimensional walk: back at the start after 6 steps",
+   "claim": "Two-dimensional walk: back at the start after 6 steps, with chance exactly 25 in 256",
    "answer": "25/256",
    "how": "lean",
    "theorem": "CheapLane.p38_random_walk_2d",
@@ -322,7 +322,7 @@
   {
    "id": "p39",
    "rung": 0,
-   "claim": "Random walk: expected highest point in 10 steps, not counting the starting point",
+   "claim": "Random walk: expected highest point in 10 steps, exactly 251/128, not counting the starting point",
    "answer": "251/128",
    "how": "lean",
    "theorem": "CheapLane.p39_expected_max",
@@ -333,7 +333,7 @@
   {
    "id": "p40",
    "rung": 4,
-   "claim": "Random walk: first return to the start exactly at step 10",
+   "claim": "Random walk: first return to the start exactly at step 10, with chance exactly 7 in 256",
    "answer": "7/256",
    "how": "lean",
    "theorem": "CheapLane.p40_first_return_10",
@@ -344,7 +344,7 @@
   {
    "id": "p41",
    "rung": 4,
-   "claim": "Shuffle: no card back in its place among 10 cards",
+   "claim": "Shuffle: no card back in its place among 10 cards, with chance exactly 16,481 in 44,800",
    "answer": "16481/44800",
    "how": "lean",
    "theorem": "p41_shuffle_derangement_ten",
@@ -355,7 +355,7 @@
   {
    "id": "p42",
    "rung": 4,
-   "claim": "Shuffle: expected number of cycles in a shuffled pack of 20",
+   "claim": "Shuffle: expected number of cycles in a shuffled pack of 20, exactly 55,835,135/15,519,504",
    "answer": "55835135/15519504",
    "how": "lean",
    "theorem": "CheapLane.p42_shuffle_expected_cycles",
@@ -366,7 +366,7 @@
   {
    "id": "p43",
    "rung": 4,
-   "claim": "Shuffle: some originally neighbouring pair stays together in order",
+   "claim": "Shuffle: some originally neighbouring pair stays together in order, with chance exactly 2,160,343 in 3,628,800",
    "answer": "2160343/3628800",
    "how": "lean",
    "theorem": "CheapLane.p43_shuffle_kept_neighbours",
@@ -377,7 +377,7 @@
   {
    "id": "p44",
    "rung": 4,
-   "claim": "Cards: a 13-card hand with no spades but every other suit present",
+   "claim": "Cards: a 13-card hand with no spades but every other suit present, with chance exactly 8,091,223,647 in 635,013,559,600",
    "answer": "8091223647/635013559600",
    "how": "lean",
    "theorem": "CheapLane.p44_bridge_hand_no_spades",
@@ -388,7 +388,7 @@
   {
    "id": "p45",
    "rung": 4,
-   "claim": "Cards: all four aces appear before any king in a shuffled deck",
+   "claim": "Cards: all four aces appear before any king in a shuffled deck, with chance exactly 1 in 70",
    "answer": "1/70",
    "how": "lean",
    "theorem": "CheapLane.p45_aces_before_kings",
@@ -399,7 +399,7 @@
   {
    "id": "p48",
    "rung": 0,
-   "claim": "At least 3 successes in 12 trials, each a success with chance 1/3",
+   "claim": "At least 3 successes in 12 trials, each a success with chance 1/3, exactly 435,185 in 531,441",
    "answer": "435185/531441",
    "how": "lean",
    "theorem": "TowerBatch.p48_third_success_by_twelve",
@@ -410,7 +410,7 @@
   {
    "id": "p49",
    "rung": 4,
-   "claim": "Polya urn: exactly three reds in five draws",
+   "claim": "Polya urn: exactly three reds in five draws, with chance exactly 4 in 21",
    "answer": "4/21",
    "how": "lean",
    "theorem": "CheapLane.p49_polya_three_reds",
@@ -421,7 +421,7 @@
   {
    "id": "p52",
    "rung": 0,
-   "claim": "Random walk: never below the start and back at it after 12 steps",
+   "claim": "Random walk: never below the start and back at it after 12 steps, with chance exactly 33 in 1,024",
    "answer": "33/1024",
    "how": "lean",
    "theorem": "p52_random_walk_never_negative",
@@ -432,7 +432,7 @@
   {
    "id": "p53",
    "rung": 4,
-   "claim": "Birthdays: expected number of same-birthday pairs among 28 people",
+   "claim": "Birthdays: expected number of same-birthday pairs among 28 people, exactly 378/365 pairs",
    "answer": "378/365 pairs",
    "how": "lean",
    "theorem": "CheapLane.p53_birthday_expected_pairs",
@@ -465,7 +465,7 @@
   {
    "id": "p65",
    "rung": 4,
-   "claim": "A 13-card hand from a shuffled deck holds all four aces and all four kings",
+   "claim": "A 13-card hand from a shuffled deck holds all four aces and all four kings, with chance exactly 11 in 6,431,950",
    "answer": "11/6431950",
    "how": "lean",
    "theorem": "TowerBatch.p65_trap_bridge_aces_kings",
@@ -498,7 +498,7 @@
   {
    "id": "p69",
    "rung": 4,
-   "claim": "Twenty fair dice total 30 or less",
+   "claim": "Twenty fair dice total 30 or less, with chance exactly 9,944,165 in 1,218,719,480,020,992",
    "answer": "9944165/1218719480020992",
    "how": "lean",
    "theorem": "TowerBatch.p69_trap_twenty_dice_low_tail",
@@ -520,7 +520,7 @@
   {
    "id": "p83",
    "rung": 4,
-   "claim": "Floating block: submerged depth of a wooden block",
+   "claim": "A block 1/2 m tall with density 600 kg per cubic meter, floating in water with density 1,000 kg per cubic meter, sits exactly 3/10 m deep when its weight equals the weight of the water it pushes aside",
    "answer": "3/10 m",
    "how": "lean",
    "theorem": "PhysicsLane.p83_floating_block_depth",
@@ -531,7 +531,7 @@
   {
    "id": "p88",
    "rung": 4,
-   "claim": "Elastic collision: speed of the 2 kg cart after a head-on hit",
+   "claim": "Elastic collision: speed of the 2 kg cart after a head-on hit is exactly 1 m/s",
    "answer": "1 m/s",
    "how": "lean",
    "theorem": "PhysicsLane.p88_elastic_two_kg_cart",
@@ -542,7 +542,7 @@
   {
    "id": "p91",
    "rung": 0,
-   "claim": "Integral: area under exp(x) from 0 to 1",
+   "claim": "Integral: area under exp(x) from 0 to 1 is exactly e-1",
    "answer": "e-1",
    "how": "lean",
    "theorem": "CalculusLane.p91_exp_area",
@@ -553,7 +553,7 @@
   {
    "id": "p92",
    "rung": 0,
-   "claim": "Integral: area under one arch of the sine curve",
+   "claim": "Integral: area under one arch of the sine curve is exactly 2",
    "answer": "2",
    "how": "lean",
    "theorem": "CalculusLane.p92_sine_arch",
@@ -564,7 +564,7 @@
   {
    "id": "p93",
    "rung": 0,
-   "claim": "Series: the sum of 1/k^2 over all positive integers",
+   "claim": "Series: the sum of 1/k^2 over all positive integers is exactly pi^2/6",
    "answer": "pi^2/6",
    "how": "lean",
    "theorem": "SeriesLane.p93_basel",
@@ -575,7 +575,7 @@
   {
    "id": "p94",
    "rung": 0,
-   "claim": "Series: the sum of k/2^k over all positive integers",
+   "claim": "Series: the sum of k/2^k over all positive integers is exactly 2",
    "answer": "2",
    "how": "lean",
    "theorem": "SeriesLane.p94_k_over_two_pow",
@@ -586,7 +586,7 @@
   {
    "id": "p95",
    "rung": 0,
-   "claim": "Root finding: the positive root of x^2 = 2",
+   "claim": "Root finding: the positive root of x^2 = 2 is exactly sqrt(2)",
    "answer": "sqrt(2)",
    "how": "lean",
    "theorem": "RootsLane.p95_positive_root_of_two",
@@ -597,7 +597,7 @@
   {
    "id": "p97",
    "rung": 3,
-   "claim": "ODE: logistic growth from 10 toward a cap of 100 after 2 days",
+   "claim": "Logistic growth from 10 toward a cap of 100, at rate ln 3 a day (P' = ln 3 × P × (1 - P/100)), is exactly 50 after 2 days",
    "answer": "50",
    "how": "lean",
    "theorem": "CalculusLane.p97_logistic",
@@ -608,7 +608,7 @@
   {
    "id": "p98",
    "rung": 0,
-   "claim": "ODE: value of the oscillator y'' + 4y = 0 at t = pi/6",
+   "claim": "ODE: value of the oscillator y'' + 4y = 0 at t = pi/6 is exactly 1/2",
    "answer": "1/2",
    "how": "lean",
    "theorem": "CalculusLane.p98_oscillator",
@@ -619,7 +619,7 @@
   {
    "id": "p99",
    "rung": 0,
-   "claim": "Series: the sum of 1/(k(k+1)) over all positive integers",
+   "claim": "Series: the sum of 1/(k(k+1)) over all positive integers is exactly 1",
    "answer": "1",
    "how": "lean",
    "theorem": "SeriesLane.p99_telescoping",
@@ -630,7 +630,7 @@
   {
    "id": "p100",
    "rung": 0,
-   "claim": "Integral: area under log(x)/x from 1 to e",
+   "claim": "Integral: area under log(x)/x from 1 to e is exactly 1/2",
    "answer": "1/2",
    "how": "lean",
    "theorem": "CalculusLane.p100_log_over_x",
@@ -648,7 +648,7 @@
    "theorem": "Nat.exists_infinite_primes",
    "added": "2026-10-29",
    "proof": "Lean theorem Nat.exists_infinite_primes from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -662,7 +662,7 @@
    "theorem": "Nat.exists_prime_lt_and_le_two_mul",
    "added": "2026-10-29",
    "proof": "Lean theorem Nat.exists_prime_lt_and_le_two_mul from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -676,7 +676,7 @@
    "theorem": "Nat.infinite_setOfPred_prime_and_eq_mod",
    "added": "2026-10-29",
    "proof": "Lean theorem Nat.infinite_setOfPred_prime_and_eq_mod from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -690,7 +690,7 @@
    "theorem": "irrational_sqrt_two",
    "added": "2026-10-29",
    "proof": "Lean theorem irrational_sqrt_two from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -704,7 +704,7 @@
    "theorem": "irrational_pi",
    "added": "2026-10-29",
    "proof": "Lean theorem irrational_pi from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -718,7 +718,7 @@
    "theorem": "Real.goldenRatio_irrational",
    "added": "2026-10-29",
    "proof": "Lean theorem Real.goldenRatio_irrational from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -732,7 +732,7 @@
    "theorem": "Liouville.transcendental",
    "added": "2026-10-29",
    "proof": "Lean theorem Liouville.transcendental from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -746,7 +746,7 @@
    "theorem": "Real.pi_gt_three",
    "added": "2026-10-29",
    "proof": "Lean theorem Real.pi_gt_three from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -760,7 +760,7 @@
    "theorem": "Real.pi_gt_d2",
    "added": "2026-10-29",
    "proof": "Lean theorem Real.pi_gt_d2 from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -774,7 +774,7 @@
    "theorem": "Real.pi_lt_d2",
    "added": "2026-10-29",
    "proof": "Lean theorem Real.pi_lt_d2 from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -788,7 +788,7 @@
    "theorem": "Complex.exp_pi_mul_I",
    "added": "2026-10-29",
    "proof": "Lean theorem Complex.exp_pi_mul_I from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -802,7 +802,7 @@
    "theorem": "Real.sin_sq_add_cos_sq",
    "added": "2026-10-29",
    "proof": "Lean theorem Real.sin_sq_add_cos_sq from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -816,7 +816,7 @@
    "theorem": "hasSum_zeta_two",
    "added": "2026-10-29",
    "proof": "Lean theorem hasSum_zeta_two from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -830,7 +830,7 @@
    "theorem": "Real.tendsto_sum_range_one_div_nat_succ_atTop",
    "added": "2026-10-29",
    "proof": "Lean theorem Real.tendsto_sum_range_one_div_nat_succ_atTop from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -844,7 +844,7 @@
    "theorem": "Finset.sum_range_id_mul_two",
    "added": "2026-10-29",
    "proof": "Lean theorem Finset.sum_range_id_mul_two from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -858,7 +858,7 @@
    "theorem": "Nat.sum_range_choose",
    "added": "2026-10-29",
    "proof": "Lean theorem Nat.sum_range_choose from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -872,7 +872,7 @@
    "theorem": "Finset.card_powerset",
    "added": "2026-10-29",
    "proof": "Lean theorem Finset.card_powerset from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -886,7 +886,7 @@
    "theorem": "Fintype.card_perm",
    "added": "2026-10-29",
    "proof": "Lean theorem Fintype.card_perm from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -900,7 +900,7 @@
    "theorem": "ZMod.pow_card_sub_one_eq_one",
    "added": "2026-10-29",
    "proof": "Lean theorem ZMod.pow_card_sub_one_eq_one from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -914,7 +914,7 @@
    "theorem": "ZMod.wilsons_lemma",
    "added": "2026-10-29",
    "proof": "Lean theorem ZMod.wilsons_lemma from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -928,7 +928,7 @@
    "theorem": "Nat.Prime.sq_add_sq",
    "added": "2026-10-29",
    "proof": "Lean theorem Nat.Prime.sq_add_sq from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -942,7 +942,7 @@
    "theorem": "Nat.sum_four_squares",
    "added": "2026-10-29",
    "proof": "Lean theorem Nat.sum_four_squares from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -956,7 +956,7 @@
    "theorem": "legendreSym.quadratic_reciprocity",
    "added": "2026-10-29",
    "proof": "Lean theorem legendreSym.quadratic_reciprocity from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -970,7 +970,7 @@
    "theorem": "fermatLastTheoremFour",
    "added": "2026-10-29",
    "proof": "Lean theorem fermatLastTheoremFour from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -984,7 +984,7 @@
    "theorem": "fermatLastTheoremThree",
    "added": "2026-10-29",
    "proof": "Lean theorem fermatLastTheoremThree from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -998,7 +998,7 @@
    "theorem": "Complex.exists_root",
    "added": "2026-10-29",
    "proof": "Lean theorem Complex.exists_root from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1012,7 +1012,7 @@
    "theorem": "intermediate_value_Icc",
    "added": "2026-10-29",
    "proof": "Lean theorem intermediate_value_Icc from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1026,7 +1026,7 @@
    "theorem": "IsCompact.exists_isMinOn",
    "added": "2026-10-29",
    "proof": "Lean theorem IsCompact.exists_isMinOn from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1040,7 +1040,7 @@
    "theorem": "exists_hasDerivAt_eq_slope",
    "added": "2026-10-29",
    "proof": "Lean theorem exists_hasDerivAt_eq_slope from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1054,7 +1054,7 @@
    "theorem": "Cardinal.cantor",
    "added": "2026-10-29",
    "proof": "Lean theorem Cardinal.cantor from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1068,7 +1068,7 @@
    "theorem": "Cardinal.not_countable_real",
    "added": "2026-10-29",
    "proof": "Lean theorem Cardinal.not_countable_real from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1082,7 +1082,7 @@
    "theorem": "Subgroup.card_subgroup_dvd_card",
    "added": "2026-10-29",
    "proof": "Lean theorem Subgroup.card_subgroup_dvd_card from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1096,7 +1096,7 @@
    "theorem": "Sylow.exists_subgroup_card_pow_prime",
    "added": "2026-10-29",
    "proof": "Lean theorem Sylow.exists_subgroup_card_pow_prime from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1110,7 +1110,7 @@
    "theorem": "EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two",
    "added": "2026-10-29",
    "proof": "Lean theorem EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1124,7 +1124,7 @@
    "theorem": "abs_real_inner_le_norm",
    "added": "2026-10-29",
    "proof": "Lean theorem abs_real_inner_le_norm from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1138,7 +1138,7 @@
    "theorem": "Real.exp_one_gt_d9",
    "added": "2026-10-29",
    "proof": "Lean theorem Real.exp_one_gt_d9 from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1152,7 +1152,7 @@
    "theorem": "Real.exp_one_lt_d9",
    "added": "2026-10-29",
    "proof": "Lean theorem Real.exp_one_lt_d9 from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1166,7 +1166,7 @@
    "theorem": "Nat.Prime.two_le",
    "added": "2026-10-29",
    "proof": "Lean theorem Nat.Prime.two_le from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1180,7 +1180,7 @@
    "theorem": "Nat.ModEq.pow_totient",
    "added": "2026-10-29",
    "proof": "Lean theorem Nat.ModEq.pow_totient from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1194,7 +1194,7 @@
    "theorem": "Nat.gcd_mul_lcm",
    "added": "2026-10-29",
    "proof": "Lean theorem Nat.gcd_mul_lcm from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1208,7 +1208,7 @@
    "theorem": "Nat.gcd_eq_gcd_ab",
    "added": "2026-10-29",
    "proof": "Lean theorem Nat.gcd_eq_gcd_ab from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1222,7 +1222,7 @@
    "theorem": "Nat.exists_prime_and_dvd",
    "added": "2026-10-29",
    "proof": "Lean theorem Nat.exists_prime_and_dvd from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1236,7 +1236,7 @@
    "theorem": "Nat.Prime.irrational_sqrt",
    "added": "2026-10-29",
    "proof": "Lean theorem Nat.Prime.irrational_sqrt from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1250,7 +1250,7 @@
    "theorem": "add_pow",
    "added": "2026-10-29",
    "proof": "Lean theorem add_pow from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1264,7 +1264,7 @@
    "theorem": "Finset.exists_ne_map_eq_of_card_lt_of_maps_to",
    "added": "2026-10-29",
    "proof": "Lean theorem Finset.exists_ne_map_eq_of_card_lt_of_maps_to from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1278,7 +1278,7 @@
    "theorem": "tsum_geometric_of_lt_one",
    "added": "2026-10-29",
    "proof": "Lean theorem tsum_geometric_of_lt_one from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1292,7 +1292,7 @@
    "theorem": "intervalIntegral.integral_eq_sub_of_hasDerivAt",
    "added": "2026-10-29",
    "proof": "Lean theorem intervalIntegral.integral_eq_sub_of_hasDerivAt from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1306,7 +1306,7 @@
    "theorem": "exists_deriv_eq_zero",
    "added": "2026-10-29",
    "proof": "Lean theorem exists_deriv_eq_zero from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1320,21 +1320,21 @@
    "theorem": "Function.Embedding.schroeder_bernstein",
    "added": "2026-10-29",
    "proof": "Lean theorem Function.Embedding.schroeder_bernstein from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
   {
    "id": "m49",
    "rung": 0,
-   "claim": "The Banach fixed point theorem: a map that always pulls points closer together has a point it leaves where it is",
+   "claim": "The Banach fixed point theorem: on a complete, non-empty space, a map that shrinks every distance by at least a fixed factor below 1 has a point it leaves where it is",
    "answer": "ContractingWith.fixedPoint_isFixedPt.{u_1} {α : Type u_1} [MetricSpace α] {K : NNReal} {f : α → α} (hf : ContractingWith K f) [Nonempty α] [CompleteSpace α] : Function.IsFixedPt f (ContractingWith.fixedPoint f hf)",
    "how": "lean",
    "source": "mathlib",
    "theorem": "ContractingWith.fixedPoint_isFixedPt",
    "added": "2026-10-29",
    "proof": "Lean theorem ContractingWith.fixedPoint_isFixedPt from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1348,7 +1348,7 @@
    "theorem": "ComputablePred.halting_problem",
    "added": "2026-10-29",
    "proof": "Lean theorem ComputablePred.halting_problem from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1362,7 +1362,7 @@
    "theorem": "Real.exists_int_int_abs_mul_sub_le",
    "added": "2026-10-29",
    "proof": "Lean theorem Real.exists_int_int_abs_mul_sub_le from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1376,7 +1376,7 @@
    "theorem": "Cardinal.mk_real",
    "added": "2026-10-29",
    "proof": "Lean theorem Cardinal.mk_real from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1390,21 +1390,21 @@
    "theorem": "Real.add_one_le_exp",
    "added": "2026-10-29",
    "proof": "Lean theorem Real.add_one_le_exp from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
   {
    "id": "m54",
    "rung": 0,
-   "claim": "Bernoulli's inequality: (1 + x) to the power n is at least 1 + n times x",
+   "claim": "Bernoulli's inequality: for any x of at least -2 and any whole number n, (1 + x) to the power n is at least 1 + n times x",
    "answer": "one_add_mul_le_pow.{u_1} {R : Type u_1} [Ring R] [LinearOrder R] [IsStrictOrderedRing R] {a : R} (H : -2 ≤ a) (n : ℕ) : 1 + ↑n * a ≤ (1 + a) ^ n",
    "how": "lean",
    "source": "mathlib",
    "theorem": "one_add_mul_le_pow",
    "added": "2026-10-29",
    "proof": "Lean theorem one_add_mul_le_pow from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1418,7 +1418,7 @@
    "theorem": "norm_add_le",
    "added": "2026-10-29",
    "proof": "Lean theorem norm_add_le from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1432,7 +1432,7 @@
    "theorem": "Real.geom_mean_le_arith_mean2_weighted",
    "added": "2026-10-29",
    "proof": "Lean theorem Real.geom_mean_le_arith_mean2_weighted from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1446,7 +1446,7 @@
    "theorem": "EuclideanGeometry.angle_add_angle_add_angle_eq_pi",
    "added": "2026-10-29",
    "proof": "Lean theorem EuclideanGeometry.angle_add_angle_add_angle_eq_pi from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1460,7 +1460,7 @@
    "theorem": "PythagoreanTriple.classification",
    "added": "2026-10-29",
    "proof": "Lean theorem PythagoreanTriple.classification from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1474,7 +1474,7 @@
    "theorem": "exists_prime_orderOf_dvd_card",
    "added": "2026-10-29",
    "proof": "Lean theorem exists_prime_orderOf_dvd_card from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1488,7 +1488,7 @@
    "theorem": "Finset.card_union_add_card_inter",
    "added": "2026-10-29",
    "proof": "Lean theorem Finset.card_union_add_card_inter from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1502,7 +1502,7 @@
    "theorem": "card_derangements_eq_numDerangements",
    "added": "2026-10-29",
    "proof": "Lean theorem card_derangements_eq_numDerangements from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1516,7 +1516,7 @@
    "theorem": "Finset.all_card_le_biUnion_card_iff_exists_injective",
    "added": "2026-10-29",
    "proof": "Lean theorem Finset.all_card_le_biUnion_card_iff_exists_injective from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1530,7 +1530,7 @@
    "theorem": "tendsto_subseq_of_bounded",
    "added": "2026-10-29",
    "proof": "Lean theorem tendsto_subseq_of_bounded from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1544,7 +1544,7 @@
    "theorem": "Real.exp_pos",
    "added": "2026-10-29",
    "proof": "Lean theorem Real.exp_pos from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1558,7 +1558,7 @@
    "theorem": "Real.log_mul",
    "added": "2026-10-29",
    "proof": "Lean theorem Real.log_mul from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1572,7 +1572,7 @@
    "theorem": "UniqueFactorizationMonoid.factors_unique",
    "added": "2026-10-29",
    "proof": "Lean theorem UniqueFactorizationMonoid.factors_unique from Mathlib, the shared library of checked math built by hundreds of people; Lean found it and accepted it on our computer while this map was made, resting only on Lean's standard axioms.",
-   "notProven": "Lean checks the statement shown above, not the plain English line, which a person wrote to match it.",
+   "notProven": "Lean checks the exact Lean statement on this fact's receipt, not the plain English line, which a person wrote to match it.",
    "credit": "the Mathlib community; added by Daniel Steadham with Claude",
    "claimLabel": "GUESS"
   },
@@ -1632,7 +1632,7 @@
    "answer": "2^31 - 1 = 2147483647",
    "statement": "(2 : ℚ) ^ 31 - (1 : ℚ) = (2147483647 : ℚ)",
    "credit": "Daniel Steadham, with Claude",
-   "claimLabel": "GUESS"
+   "claimLabel": "PROVEN"
   },
   {
    "id": "c3",
@@ -1650,7 +1650,7 @@
    "answer": "2^31 - 1 is prime",
    "statement": "Nat.Prime (2^31 - 1 : ℕ)",
    "credit": "Daniel Steadham, with Claude",
-   "claimLabel": "GUESS"
+   "claimLabel": "PROVEN"
   },
   {
    "id": "c4",
@@ -1668,7 +1668,7 @@
    "answer": "31 is prime",
    "statement": "Nat.Prime (31 : ℕ)",
    "credit": "Daniel Steadham, with Claude",
-   "claimLabel": "GUESS"
+   "claimLabel": "PROVEN"
   },
   {
    "id": "c5",
@@ -1686,7 +1686,7 @@
    "answer": "2^11 - 1 = 2047",
    "statement": "(2 : ℚ) ^ 11 - (1 : ℚ) = (2047 : ℚ)",
    "credit": "Daniel Steadham, with Claude",
-   "claimLabel": "GUESS"
+   "claimLabel": "PROVEN"
   },
   {
    "id": "c6",
@@ -1704,7 +1704,7 @@
    "answer": "23 * 89 = 2047",
    "statement": "(23 : ℚ) * (89 : ℚ) = (2047 : ℚ)",
    "credit": "Daniel Steadham, with Claude",
-   "claimLabel": "GUESS"
+   "claimLabel": "PROVEN"
   },
   {
    "id": "c7",
@@ -1831,7 +1831,7 @@
    "check": "defined",
    "question": "What is the speed of light, and how long does light take to reach us from the Moon?",
    "proof": "Lean theorem Checked.fact_97722815d6 (LeanProofs/Checked.lean) states exactly what the browser checker checks here, over exact fractions; it builds with no sorry and rests only on Lean's standard axioms. The browser checker re-ran it while this map was made: exact value 299792.458; the answer said 300000, which allows up to 50000 either way.",
-   "notProven": "Only the numbers in it are proven (the arithmetic, the rounding, the unit conversion), not the measured fact they describe.",
+   "notProven": "The speed of light is fixed by definition in the SI, its source; only the conversion and its rounding are proven here.",
    "cite": [
     "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf"
    ],
@@ -1851,7 +1851,7 @@
    "check": "defined",
    "question": "What is the speed of light, and how long does light take to reach us from the Moon?",
    "proof": "Lean theorem Checked.fact_c5f17bbea5 (LeanProofs/Checked.lean) states exactly what the browser checker checks here, over exact fractions; it builds with no sorry and rests only on Lean's standard axioms. The browser checker re-ran it while this map was made: exact value 186282.397051; the answer said 186282, which allows up to 0.5 either way.",
-   "notProven": "Only the numbers in it are proven (the arithmetic, the rounding, the unit conversion), not the measured fact they describe.",
+   "notProven": "The speed of light and the mile are both fixed by definition, in its sources; only the conversion and its rounding are proven here.",
    "cite": [
     "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
     "https://www.nist.gov/pml/us-surveyfoot/revised-unit-conversion-factors"
@@ -1918,7 +1918,7 @@
    "answer": "2^10 = 1024",
    "statement": "(2 : ℚ) ^ 10 = (1024 : ℚ)",
    "credit": "Daniel Steadham, with Claude",
-   "claimLabel": "GUESS"
+   "claimLabel": "PROVEN"
   },
   {
    "id": "c18",
@@ -1954,7 +1954,7 @@
    "answer": "2^100 = (2^10)^10",
    "statement": "(2 : ℚ) ^ 100 = ((2 : ℚ) ^ 10) ^ 10",
    "credit": "Daniel Steadham, with Claude",
-   "claimLabel": "GUESS"
+   "claimLabel": "PROVEN"
   },
   {
    "id": "c20",
@@ -1972,7 +1972,7 @@
    "answer": "(2^10)^10 > (10^3)^10",
    "statement": "((2 : ℚ) ^ 10) ^ 10 > ((10 : ℚ) ^ 3) ^ 10",
    "credit": "Daniel Steadham, with Claude",
-   "claimLabel": "GUESS"
+   "claimLabel": "PROVEN"
   },
   {
    "id": "c21",
@@ -1990,7 +1990,7 @@
    "answer": "(10^3)^10 = 10^30",
    "statement": "((10 : ℚ) ^ 3) ^ 10 = (10 : ℚ) ^ 30",
    "credit": "Daniel Steadham, with Claude",
-   "claimLabel": "GUESS"
+   "claimLabel": "PROVEN"
   },
   {
    "id": "c22",

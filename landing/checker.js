@@ -160,6 +160,18 @@ const show = v => { if (v instanceof Q) v = new V(v); if (v.exact && v.lo.int) r
   const tiny = m === 0 && (v.lo.n !== 0n || v.hi.n !== 0n), huge = !Number.isFinite(m);
   if (tiny || huge) return 'about ' + sci(v.exact ? v.lo : v.lo.add(v.hi).div(new Q(2n)));
   return (v.exact ? '' : 'about ') + String(+m.toPrecision(12)); };
+const fullShow = v => {
+  if (v instanceof Q) v = new V(v);
+  if (!v.exact) return show(v);
+  let { n, d } = v.lo; const neg = n < 0n; if (neg) n = -n;
+  for (let k = 0; k <= 60; k++) {
+    const p = 10n ** BigInt(k);
+    if (p % d) continue;
+    const digits = String(n * (p / d)).padStart(k + 1, '0'), out = k ? `${digits.slice(0, -k)}.${digits.slice(-k)}` : digits;
+    return (neg ? '-' : '') + out;
+  }
+  return show(v);
+};
 
 const SOFT = /\bper\s+diem\b|,\s*or\s+[$€£]?\d|\beach\s+of\s+(?:the\s+)?\d|\bfor\s+a\s+total\s+of\b|\btotall?ing\b|,\s*(?:earning|making|costing)\b|\b(?:refunds?|discounts?|credits?|rebates?|overtime|(?<!simple\s)interest|compound\w*|each|side|monthly|weekly|annual\w*|yearly|later)\b/i;
 const CLOSED_TAIL = [[/^\s*\(\s*\d[\d,]*(?:\.\d+)?\s*-\s*\d[\d,]*(?:\.\d+)?\s*\)\s*$/,
@@ -168,7 +180,7 @@ const CLOSED_TAIL = [[/^\s*\(\s*\d[\d,]*(?:\.\d+)?\s*-\s*\d[\d,]*(?:\.\d+)?\s*\)
   /\d\s+(?:from|of|out\s+of)\s+(?:the|a|an|my|his|her|their|our|your)\s+[$€£]?\d[\d,]*(?:\.\d+)?(?:\s+[a-z]+)?\s+after\s+(?:the|a|an|my|his|her|their|our|your)\s+\d+(?:\.\d+)?\s*(?:%|percent)\s+(?:(?:contingency|attorney'?s?|legal)\s+)?(?:fee|commission|cut)\s*[.!;]?$/i]];
 const closedTail = (left, said) => !OTHER_MONEY.test(said) && CLOSED_TAIL.some(([form, tail]) => form.test(left) && tail.test(said.trim()));
 const softReading = (left, said, claim) => said && said !== claim && /^\s*\([^()]*\)\s*$/.test(left) && /[a-z]{3}|\d\s+in\s+[$€£]?\d/i.test(said)
-  && (SOFT.test(said) || !((OTHER_MONEY.test(said) ? /\d\s*[.!;]?\s*$/ : /\d\s*(?:(?:dollars?|bucks)\s*)?[.!;]?\s*$/i).test(said.trim()) || closedTail(left, said)));
+  && (SOFT.test(said) || !((OTHER_MONEY.test(said) ? /\d(?:\s+(?:thousand|million|billion|trillion))?\s*[.!;]?\s*$/i : /\d\s*(?:(?:thousand|million|billion|trillion)\s*)?(?:(?:dollars?|bucks)\s*)?[.!;]?\s*$/i).test(said.trim()) || closedTail(left, said)));
 const OTHER_MONEY = /\b(?:cents?|pennies|penny|pence|yen|euros?|pounds?|pesos?|rupees?|yuan|francs?|quarters?(?!\s+of\b)|dimes?|nickels?|cad|aud|gbp|eur|jpy|usd|canadian|australian)\b|[€£¥₹¢]/i;
 const GROUP_WORD = /\b(?:double|twice|triple|thrice|half|thirds?|quarters?|fourths?|fifths?|tenths?|times|percent)\b|%\s+of\b|\d\s*\/\s*\d+\s+of\b/i;
 function checkMath(claim, said) {
@@ -220,10 +232,12 @@ function checkMath(claim, said) {
     if (heldPow) return [GUESS, 'grouping', `read in the usual order, the power is worked out first and the math gives ${show(a)}, not ${right.trim()}; ${right.trim()} is right if the power comes last: write brackets, as in "${altPow} = ${right.trim()}", and it is PROVEN`];
   }
   if (op === 'eq' && !ok && softReading(left, said, claim))
-    return [GUESS, 'reading', `read from the words, the math gives ${show(a)}, not ${right.trim()}; the sentence may count something this check does not read (other shares, overtime, more items, a refund, interest, a different period), so it is not called false: write the math out and it is checked`];
+    return [GUESS, 'reading', SOFT.test(said) ? `read from the words, the math gives ${show(a)}, not ${right.trim()}; the sentence may count something this check does not read (other shares, overtime, more items, a refund, interest, a different period), so it is not called false: write the math out and it is checked`
+      : `read from the words, the math gives ${show(a)}, not ${right.trim()}; math said in words may be read in a way the writer did not mean, so it is not called false: write the math out with signs and it is checked`];
   const how = a.exact && b.exact ? 'Worked out exactly' : 'Worked out';
   if (op !== 'eq' && ok) return [PROVEN, 'math', `${how}: the left side is ${show(a)} and the right side is ${show(b)}, so ${body.trim()} holds`];
   if (op === 'ne') return [FALSIFIED, 'math', `${how}: both sides come to ${show(a)}, so ${body.trim()} does not hold`];
+  if (!ok && show(a) === show(b)) return [FALSIFIED, 'math', `exact fractions: left is ${fullShow(a)}, right is ${fullShow(b)}`];
   return [ok ? PROVEN : FALSIFIED, 'math', `exact fractions: left is ${show(a)}, right is ${show(b)}`];
 }
 
@@ -269,6 +283,7 @@ function checkPrime(claim) {
 }
 
 const HEDGE = /\b(about|around|roughly|approximately|approx|nearly|almost|circa|some)\b|~|≈/i;
+const ROUGH = /\b(?:or\s+so|give\s+or\s+take|close\s+to|more\s+or\s+less|or\s+thereabouts|in\s+round\s+numbers|rounded)\b|\d-?ish\b/i;
 const qabs = q => (q.n < 0n ? new Q(-q.n, q.d) : q);
 function nearEnough(exact, off, said) {
   const r = HEDGE.test(said) ? new Q(1n, 10n) : new Q(1n, 50n);
@@ -309,6 +324,15 @@ function checkRounded(claim, text = claim) {
       return [GUESS, 'reading', `two readings: the exact value is ${show(exact)}; rounded to the nearest ${step} it is ${show(said)}, so as a rounding it is right, but as a close value it is ${pct}% off, more than the 10% "about" allows, so it is not called false: say which you mean`];
     }
     return [FALSIFIED, 'rounded', `exact value ${show(exact)}; the answer said ${show(said)}, which is ${pct}% off, more than a rounded answer may be (${HEDGE.test(text) ? '10% when it says about' : '2%, or 10% when it says about'})`];
+  }
+  const halfOne = new Q(1n, 2n);
+  const wholeCount = wholeSpan(text, digits) && exact.lo.cmp(said) >= 0 && exact.hi.cmp(said.add(new Q(1n))) < 0;
+  if (ok && !neg && power === 0n && !digits.includes('.') && unit.cmp(new Q(1n)) > 0 && (off.lo.cmp(halfOne) > 0 || off.hi.cmp(new Q(0n).sub(halfOne)) < 0)
+    && !HEDGE.test(text) && !ROUGH.test(text) && !wholeCount) {
+    let st = new Q(10n);
+    while (st.cmp(unit) < 0 && !(off.lo.cmp(new Q(0n).sub(st.div(new Q(2n)))) >= 0 && off.hi.cmp(st.div(new Q(2n))) <= 0)) st = st.mul(new Q(10n));
+    const step = { 10: 'ten', 100: 'hundred', 1000: 'thousand', 10000: 'ten thousand', 100000: 'hundred thousand', 1000000: 'million' }[show(st)] || show(st);
+    return [GUESS, 'reading', `two readings: the exact value is ${show(exact)}; ${show(said)} is right only as a rounding to the nearest ${step}, and the sentence does not say "about", so it is not called proven: say "about" if you mean a rounding`];
   }
   return [ok ? PROVEN : FALSIFIED, 'rounded', `exact value ${show(exact)}; the answer said ${show(said)}, which allows up to ${show(half)} either way`];
 }

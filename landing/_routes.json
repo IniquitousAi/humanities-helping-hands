@@ -1,5 +1,5 @@
 {
   "version": 1,
   "include": ["/*"],
-  "exclude": ["/*.js", "/*.css", "/*.json", "/*.woff2", "/favicon.png", "/apple-touch-icon.png", "/og.png", "/robots.txt", "/sitemap.xml", "/llms.txt"]
+  "exclude": ["/*.js", "/*.css", "/*.json", "/*.woff2", "/favicon.ico", "/favicon.png", "/apple-touch-icon.png", "/icon-192.png", "/icon-512.png", "/og.png", "/feed.xml", "/robots.txt", "/sitemap.xml", "/llms.txt", "/scoreboard/avatars/*"]
 }

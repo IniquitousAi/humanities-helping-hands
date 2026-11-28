@@ -11,6 +11,15 @@ function pick() {
 function set(level) {
   document.documentElement.dataset.level = level;
   for (const b of document.querySelectorAll('.level-switch button')) b.setAttribute('aria-pressed', String(b.dataset.pick === level));
+  carry(level);
+}
+const OWN = { kids: ['', 'index', 'check', 'book'], technical: ['', 'index', 'check', 'atlas', 'open', 'book'] }, asWritten = new WeakMap();
+function carry(level) {
+  for (const a of document.querySelectorAll('a[href^="/v5/"]')) {
+    if (!asWritten.has(a)) asWritten.set(a, a.getAttribute('href'));
+    const href = asWritten.get(a), name = href.slice(4).replace(/\.html$/, '');
+    a.setAttribute('href', (OWN[level] || []).includes(name) ? `${href}?level=${level}` : href);
+  }
 }
 
 function build() {
@@ -47,3 +56,16 @@ for (const k of document.querySelectorAll('[data-theme-key]')) k.addEventListene
 });
 dark.addEventListener('change', showTheme);
 showTheme();
+
+{
+  const barEl = document.querySelector('header.bar'), small = matchMedia('(max-width:600px)');
+  let lastY = scrollY;
+  const onScroll = () => {
+    const y = scrollY, down = y > lastY + 4, up = y < lastY - 4;
+    if (!small.matches || y < 220 || barEl.contains(document.activeElement)) barEl.classList.remove('bar-off');
+    else if (down) barEl.classList.add('bar-off');
+    else if (up) barEl.classList.remove('bar-off');
+    if (down || up) lastY = y;
+  };
+  if (barEl) { addEventListener('scroll', onScroll, { passive: true }); barEl.addEventListener('focusin', () => barEl.classList.remove('bar-off')); }
+}

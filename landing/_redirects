@@ -1,0 +1,3 @@
+# The old second board's script and data lead to the one board. They skip the server program (_routes.json), so its move cannot reach them.
+/labor/board.json /scoreboard/board.json 302
+/labor/page.js /scoreboard/ 302

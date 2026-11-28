@@ -13,13 +13,24 @@ AI agents can use the library directly through a read-only MCP server. Nothing y
 ## Pages
 
 - [Check a claim](https://humanitieshelpinghands.com/v5/check): a machine checks it and gives a receipt, or says honestly that it could not
-- [Re-check a proof yourself](https://humanitieshelpinghands.com/check/): a second, separately written proof checker in your browser
+- [Re-run the proofs yourself](https://humanitieshelpinghands.com/v5/tech#rerun): the script check.sh in the public lean-proofs repository builds every proof and has Lean's kernel check each one again; a second, separately written checker (nanoda) checks every headline theorem
 - [Verify a stamp](https://humanitieshelpinghands.com/verify/): paste an HHH stamp; your browser checks the signature and the public log
 - [P vs NP, in pieces](https://humanitieshelpinghands.com/open/): what is proven, what is blocked and why, and what is open
 - [Every P vs NP attempt](https://humanitieshelpinghands.com/attempts/): where each broke, and how sure we are of that
 - [The site's own numbers](https://humanitieshelpinghands.com/numbers/): counted by a script on every build
 - [Corrections](https://humanitieshelpinghands.com/corrections/): every correction to a public claim, newest first
-- [When these files existed](https://humanitieshelpinghands.com/stamp/): check it on your own computer
+- [When these files existed](https://humanitieshelpinghands.com/stamp/): every file's fingerprint and its timestamp file, with how to check both
+
+## The Proof Tower and the board
+
+- [The Proof Tower](https://humanitieshelpinghands.com/v5/tower): every fact sits on one of nine fixed floors, from 0 Logic at the bottom to 8 Meaning and value at the top, and each fact gets its floor from its own record
+- [The board](https://humanitieshelpinghands.com/scoreboard/): who has added stamped work. Points come only from stamped work, scored by its label: proven 8, measured 4, reasoned 2, a guess 1. No payment of any kind adds a point.
+
+## Contribute
+
+- [Check a claim](https://humanitieshelpinghands.com/v5/check): type it into the checker; it gives back a label, and a receipt when the machine checked it
+- [Help build the floor](https://humanitieshelpinghands.com/help/): prove one fact in Lean, check a source, or flag a gap; a machine check decides if it counts
+- [Send a fix or feedback](https://github.com/IniquitousAi/lean-proofs/issues): open an issue on the public proofs repository; a logical change, a better proof or a mistake you found all go there
 
 ## Optional
 
