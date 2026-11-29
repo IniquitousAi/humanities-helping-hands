@@ -1,5 +1,5 @@
 {
- "made": "2026-11-28T22:01:05.087Z",
+ "made": "2026-11-29T07:01:21.796Z",
  "source": "landing-tests/scoreboard.mjs",
  "rules": {
   "proven_facts": "facts in facts.json, the Atlas: the Proven ones, plus the Reasoned ones whose numbers alone a machine checked (their real-world part rests on its sources)",
@@ -666,6 +666,27 @@
   },
   {
    "day": "2026-11-28",
+   "proven_facts": 170,
+   "proven_by_lean": 170,
+   "proven_by_browser": 0,
+   "proven_from_mathlib": 67,
+   "root_chains_proven": 142,
+   "root_chains_numbers_only": 28,
+   "open_problem_pieces_proven": 1,
+   "open_problem_pieces_measured": 1,
+   "open_problem_pieces_blocked": 4,
+   "open_problem_pieces_open": 5,
+   "open_problem_rows": 11,
+   "median_minutes_to_proven_answer": null,
+   "agent_test_calls": 72,
+   "agent_test_wrong_latest": 0,
+   "label_proven": 17,
+   "label_measured": 10,
+   "label_reasoned": 52,
+   "label_guess": 106
+  },
+  {
+   "day": "2026-11-29",
    "proven_facts": 170,
    "proven_by_lean": 170,
    "proven_by_browser": 0,

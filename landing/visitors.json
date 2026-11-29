@@ -1,6 +1,6 @@
 {
  "source": "Cloudflare Web Analytics",
- "updated": "2026-11-29T05:01+00:00",
+ "updated": "2026-11-29T07:01+00:00",
  "since": "2026-11-07",
  "days": {
   "2026-11-07": {
@@ -88,8 +88,8 @@
    "views": 127
   },
   "2026-11-29": {
-   "visits": 254,
-   "views": 254
+   "visits": 378,
+   "views": 378
   }
  }
 }
