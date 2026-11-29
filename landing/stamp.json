@@ -1,10 +1,10 @@
 {
- "sha256": "cc75a6fa72addcd5f0cbc85eedc371a12dfb7b760a697e2bae4b124017704910",
+ "sha256": "947903a2e894be9707883783fb912dcdff0256856e3c7c6af57f59bf3df4ad19",
  "files": 282,
  "day": "2026-11-28",
  "model": "claude-opus-5-5",
  "hashes": "sha256 of each file exactly as uploaded (the published copy, tools/publish_copy.py), and of each Lean file as git holds it (LF line ends, the bytes GitHub serves). Cloudflare then rewrites pages on the way out (email addresses, its analytics script), so a served page matches once those are taken out: tools/ship_gate.py norm()",
  "how": "OpenTimestamps: only this fingerprint left the PC. Its timestamp file holds a pending entry; the public timestamp servers it names hold the Bitcoin record, so the date can be checked only while those servers answer",
- "manifest_sha256": "d6fe1e828c1136ba677ba27ad4019c53b75f1af694382b36ce2b35c36768e745",
+ "manifest_sha256": "385d19bac3ffb671120a181875d535df818b12fd82f0f2da271f4bb0d9d31eeb",
  "manifest_signed": false
 }
