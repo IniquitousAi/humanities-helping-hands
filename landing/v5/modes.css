@@ -9,9 +9,9 @@
   --void:#000; --panel:#000; --hair:rgba(255,255,255,.16); --hair-2:rgba(255,255,255,.32); --grid:rgba(255,255,255,.05);
   --ink:#fff; --ink-2:#d9d9e0; --ink-3:#a6a6b2;
   --red:#ff4d6a; --red-fill:#d0103a; --blue:#6b8cff; --blue-fill:#2d4fe0;
-  --proven:#1f7a4a; --proven-bg:#dff3e7; --measured:#6b5600; --measured-bg:#fff0a6;
-  --reasoned:#8a3a10; --reasoned-bg:#ffd9c2; --guess:#b0102a; --guess-bg:#ffe1e5;
-    --k-green:#16c55a; --k-yellow:#ffd21f; --k-orange:#ff7a1a; --k-red:#ff3355;
+  --proven:#1f7a4a; --proven-bg:#dff3e7; --measured:#1c3fc4; --measured-bg:#dce6ff;
+  --reasoned:#5b2bb5; --reasoned-bg:#eadcff; --guess:#b0102a; --guess-bg:#ffe1e5;
+    --k-green:#16c55a; --k-blue:#6b8cff; --k-purple:#b794f6; --k-red:#ff3355;
   --sans:'Inter Tight', 'Inter Tight Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono:'Geist Mono', 'Geist Mono Fallback', ui-monospace, 'Cascadia Mono', Consolas, monospace;
   --r:3px;
@@ -91,8 +91,8 @@ p, li, dd, .card-note { text-wrap:pretty; }
 
 .chip { display:inline-flex; align-items:center; height:24px; padding:0 9px; border-radius:2px; font:700 11.5px/1 var(--sans); letter-spacing:.1em; text-transform:uppercase; white-space:nowrap; color:#000; }
 .chip.proven { background:var(--k-green); }
-.chip.measured { background:var(--k-yellow); }
-.chip.reasoned { background:var(--k-orange); }
+.chip.measured { background:var(--k-blue); }
+.chip.reasoned { background:var(--k-purple); }
 .chip.guess { background:var(--k-red); }
 .lab-pair { display:inline-flex; align-items:center; gap:7px; justify-self:start; white-space:nowrap; }
 .lab-pair .holds { font:700 11.5px/1 var(--sans); letter-spacing:.1em; text-transform:uppercase; color:var(--ink); }
@@ -197,8 +197,8 @@ body[data-page="kids"] .h1 { font-size:clamp(3.4rem, 10vw, 7.5rem); font-weight:
 .k-block b { display:block; font:800 clamp(1.6rem, 3.4vw, 2.4rem)/1.05 var(--sans); letter-spacing:-.01em; }
 .k-block span { display:block; margin-top:6px; font:600 1.15rem/1.3 var(--sans); }
 .k-block.proven, .k-answer.proven { background:var(--k-green); }
-.k-block.measured, .k-answer.measured { background:var(--k-yellow); }
-.k-block.reasoned, .k-answer.reasoned { background:var(--k-orange); }
+.k-block.measured, .k-answer.measured { background:var(--k-blue); }
+.k-block.reasoned, .k-answer.reasoned { background:var(--k-purple); }
 .k-block.guess, .k-answer.guess { background:var(--k-red); }
 .k-robot { display:grid; grid-template-columns:1fr auto 1fr; gap:24px; align-items:center; padding:32px; }
 .k-robot .k-claim { font:700 clamp(1.6rem, 3.6vw, 2.6rem)/1.15 var(--sans); letter-spacing:-.01em; }
@@ -275,8 +275,8 @@ body[data-page="kids"] .h1 { font-size:clamp(3.4rem, 10vw, 7.5rem); font-weight:
 .results li small, .card-note { display:block; margin-top:4px; font:400 12.5px/1.5 var(--mono); color:var(--ink-3); overflow-wrap:anywhere; }
 .inline-text { font-size:17px; line-height:2.1; overflow-wrap:anywhere; }
 .inline-text mark { background:transparent; color:var(--ink); box-shadow:inset 0 -2px 0 var(--k-green); padding:0 1px; }
-.inline-text mark.measured { box-shadow:inset 0 -2px 0 var(--k-yellow); }
-.inline-text mark.reasoned { box-shadow:inset 0 -2px 0 var(--k-orange); }
+.inline-text mark.measured { box-shadow:inset 0 -2px 0 var(--k-blue); }
+.inline-text mark.reasoned { box-shadow:inset 0 -2px 0 var(--k-purple); }
 .inline-text mark.guess { box-shadow:inset 0 -2px 0 var(--k-red); }
 .inline-text mark.plain { box-shadow:inset 0 -2px 0 var(--hair-2); }
 .results li small a { color:var(--blue); }

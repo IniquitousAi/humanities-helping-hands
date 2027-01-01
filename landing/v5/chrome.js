@@ -11,8 +11,8 @@ const TWIN = {
   tower: ['kids.html', 'tower.html', null],
 };
 export const LINKS = {
-  everyone: [['check', 'check.html', 'Check'], ['atlas', 'atlas.html', 'Atlas'], ['open', 'open.html', 'Open problems'], ['plans', 'plans.html', 'Plans'], ['book', 'book.html', 'The Book'], ['founders', 'founders.html', 'Founders']],
-  technical: [['tech', 'tech.html', 'Console'], ['tech-check', 'tech-check.html', 'Check'], ['tech-atlas', 'tech-atlas.html', 'Receipts'], ['tech-open', 'tech-open.html', 'Open problems'], ['plans', 'plans.html', 'Plans'], ['founders', 'founders.html', 'Founders']],
+  everyone: [['check', 'check.html', 'Check'], ['atlas', 'atlas.html', 'Atlas'], ['open', 'open.html', 'Open problems'], ['plans', 'plans.html', 'Plans'], ['book', 'book.html', 'The Book'], ['founders', '/founders/', 'Founders']],
+  technical: [['tech', 'tech.html', 'Console'], ['tech-check', 'tech-check.html', 'Check'], ['tech-atlas', 'tech-atlas.html', 'Receipts'], ['tech-open', 'tech-open.html', 'Open problems'], ['plans', 'plans.html', 'Plans'], ['founders', '/founders/', 'Founders']],
   kids: [],
 };
 

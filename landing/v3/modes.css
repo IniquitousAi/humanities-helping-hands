@@ -7,9 +7,9 @@
   --void:#000; --panel:#000; --hair:rgba(255,255,255,.16); --hair-2:rgba(255,255,255,.32); --grid:rgba(255,255,255,.05);
   --ink:#fff; --ink-2:#d9d9e0; --ink-3:#a6a6b2;
   --red:#ff4d6a; --red-fill:#d0103a; --blue:#6b8cff; --blue-fill:#2d4fe0;
-  --proven:#1f7a4a; --proven-bg:#dff3e7; --measured:#6b5600; --measured-bg:#fff0a6;
-  --reasoned:#8a3a10; --reasoned-bg:#ffd9c2; --guess:#b0102a; --guess-bg:#ffe1e5;
-    --k-green:#16c55a; --k-yellow:#ffd21f; --k-orange:#ff7a1a; --k-red:#ff3355;
+  --proven:#1f7a4a; --proven-bg:#dff3e7; --measured:#1c3fc4; --measured-bg:#dce6ff;
+  --reasoned:#5b2bb5; --reasoned-bg:#eadcff; --guess:#b0102a; --guess-bg:#ffe1e5;
+    --k-green:#16c55a; --k-yellow:#6b8cff; --k-orange:#b794f6; --k-red:#ff3355;
   --sans:'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono:'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
   --r:3px;
