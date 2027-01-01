@@ -24,12 +24,13 @@ a { color:inherit; }
 img { max-width:100%; }
 .skip { position:absolute; left:-9999px; }
 .skip:focus { left:16px; top:16px; z-index:20; background:var(--blue-fill); color:#fff; padding:10px 14px; border-radius:var(--r); }
+.visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 
 .ambient { position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; background:#000; }
 .sky { position:absolute; transform-origin:50% 50%; animation:sky-turn 86164s linear infinite; }
 @keyframes sky-turn { to { transform:rotate(-360deg); } }
 
-.wrap { width:100%; max-width:1200px; margin:0 auto; padding-left:max(24px, env(safe-area-inset-left, 0px)); padding-right:max(24px, env(safe-area-inset-right, 0px)); }
+.wrap { width:100%; max-width:1680px; margin:0 auto; padding-left:max(28px, env(safe-area-inset-left, 0px)); padding-right:max(28px, env(safe-area-inset-right, 0px)); }
 
 h1, h2, h3, h4 { font-family:var(--sans); font-style:normal; margin:0; text-wrap:balance; }
 .h1 { font-size:clamp(2.6rem, 6vw, 5rem); font-weight:650; line-height:1.02; letter-spacing:-.018em; }
@@ -111,7 +112,7 @@ p, li, dd, .card-note { text-wrap:pretty; }
 .lab { padding:20px; display:grid; gap:10px; align-content:start; }
 .lab p { color:var(--ink-2); font-size:15px; }
 
-.receipt { display:grid; }
+.receipt { display:grid; min-height:298px; }
 .receipt .claim { padding:20px 20px 16px; font-size:1.35rem; font-weight:600; letter-spacing:-.015em; line-height:1.25; min-height:4.2em; overflow-wrap:anywhere; }
 .steps { list-style:none; margin:0; padding:0 20px 16px; display:grid; gap:9px; font:400 13px/1.4 var(--mono); color:var(--ink-3); }
 .steps li { display:grid; grid-template-columns:18px 1fr auto; gap:10px; align-items:center; }

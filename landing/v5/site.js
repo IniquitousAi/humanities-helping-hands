@@ -97,5 +97,7 @@ homeQ?.form.addEventListener('submit', e => {
 
 fetch('/hit', { method: 'POST', cache: 'no-store' }).then(r => r.text()).catch(() => {});
 
-import('./sky.js').then(m => m.startSky());
+const startSky = () => import('./sky.js').then(m => m.startSky());
+if ('requestIdleCallback' in window) requestIdleCallback(startSky, { timeout: 900 });
+else setTimeout(startSky, 1);
 if (document.querySelector('[data-machine]')) import('./machine.js');

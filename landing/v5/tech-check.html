@@ -2,8 +2,8 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>HHH technical, check a claim</title>
 <meta name="description" content="Run the site's checker: exact-fraction arithmetic, unit conversions, rounding, primality and word-for-word Atlas matches, each with a SHA-256 receipt."><meta name="referrer" content="no-referrer"><link rel="canonical" href="https://humanitieshelpinghands.com/v5/tech-check"><meta property="og:url" content="https://humanitieshelpinghands.com/v5/tech-check">
-<meta property="og:title" content="HHH technical, check a claim"><meta property="og:description" content="Run the site's checker: exact-fraction arithmetic, unit conversions, rounding, primality and word-for-word Atlas matches, each with a SHA-256 receipt."><meta property="og:image" content="https://humanitieshelpinghands.com/og.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="/favicon.png"><link rel="stylesheet" href="modes.css"><link rel="stylesheet" href="v3.css">
+<meta property="og:title" content="HHH technical, check a claim"><meta property="og:description" content="Run the site's checker: exact-fraction arithmetic, unit conversions, rounding, primality and word-for-word Atlas matches, each with a SHA-256 receipt."><meta property="og:image" content="https://humanitieshelpinghands.com/og.png"><meta property="og:type" content="website"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Humanities Helping Hands: humanity's library of proven facts"><meta name="twitter:title" content="HHH technical, check a claim"><meta name="twitter:description" content="Run the site's checker: exact-fraction arithmetic, unit conversions, rounding, primality and word-for-word Atlas matches, each with a SHA-256 receipt."><meta name="twitter:image" content="https://humanitieshelpinghands.com/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/favicon.png"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#000000"><link rel="preload" href="fonts/InterTight-var.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/GeistMono-normal-400.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="modes.css"><link rel="stylesheet" href="v3.css">
 <script type="module" src="site.js"></script><script type="module" src="check.js"></script>
 </head>
 <body data-site="2" data-page="tech-check" data-mode="technical">
@@ -24,7 +24,7 @@
   <section class="u-pb72"><div class="wrap">
     <div class="panel ticks checker">
       <form class="form-grid" id="ask" novalidate>
-        <label class="skip" for="q">Text to check</label>
+        <label class="visually-hidden" for="q">Text to check</label>
         <textarea id="q" rows="3" placeholder="Paste a proof sketch, a paper's claims, an AI answer...">Euler's identity: e raised to pi times i equals -1. 366 * 86400 = 31,622,400. 2^10 = 1000.</textarea>
         <div class="tries"><button class="btn btn-main" type="submit">Run the checker</button><button type="button" id="paste" hidden>Paste</button><button type="button" id="clear">Clear</button><span class="count">Ctrl + Enter also runs it</span></div>
       </form>
@@ -45,7 +45,7 @@
       <div role="tabpanel" id="p-list" aria-labelledby="t-list" hidden><ol class="results" id="list"></ol></div>
       <div role="tabpanel" id="p-inline" aria-labelledby="t-inline" hidden><div class="inline-text" id="inline"></div></div>
       <div class="tries"><button type="button" id="json">Copy as JSON</button><button type="button" id="copy">Copy as text</button><button type="button" id="link">Copy a link to this check</button></div>
-      <p class="note">This runs the site's checker engine in your browser. Three files do the work here: <code>finder.js</code> finds the math in each sentence, <code>checker.js</code> settles it with exact fractions, unit tables, rounding bounds and primality, and <code>public_check.js</code> matches the <span data-fact-n></span> Atlas facts word for word. The MCP tool <code>check_claim</code> runs the same <code>finder.js</code> and <code>checker.js</code> and answers an Atlas fact's own words from the same library. A sentence whose math holds among words no math can check keeps engine label <code>NOT CHECKED</code> and is shown as Proven, the math. Anything else returns engine label <code>NOT CHECKED</code>, shown as Guess, not checked yet, with the reason, never false. Nothing you paste leaves the page.</p>
+      <p class="note">This runs the site's checker engine in your browser. Three files do the work here: <code>finder.js</code> finds the math in each sentence, <code>checker.js</code> settles it with exact fractions, unit tables, rounding bounds and primality, and <code>public_check.js</code> matches the <span data-fact-n>170</span> Atlas facts word for word. The MCP tool <code>check_claim</code> runs the same <code>finder.js</code> and <code>checker.js</code> and answers an Atlas fact's own words from the same library. A sentence whose math holds among words no math can check keeps engine label <code>NOT CHECKED</code> and is shown as Proven, the math. Anything else returns engine label <code>NOT CHECKED</code>, shown as Guess, not checked yet, with the reason, never false. Nothing you paste leaves the page.</p>
     </div>
   </div></section>
 

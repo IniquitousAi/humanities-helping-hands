@@ -37,7 +37,7 @@ export function head(page, title) {
   const d = attr(ABOUT[page] || ABOUT.index);
   const url = `https://humanitieshelpinghands.com/v3/${page === 'index' ? '' : page + '.html'}`;
   return `<meta name="description" content="${d}"><meta name="referrer" content="no-referrer"><link rel="canonical" href="${url}"><meta property="og:url" content="${url}">
-<meta property="og:title" content="${attr(title)}"><meta property="og:description" content="${d}"><meta property="og:image" content="https://humanitieshelpinghands.com/og.png"><meta name="twitter:card" content="summary_large_image">`;
+<meta property="og:title" content="${attr(title)}"><meta property="og:description" content="${d}"><meta property="og:type" content="website"><meta property="og:image" content="https://humanitieshelpinghands.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Humanities Helping Hands: humanity's library of proven facts"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${attr(title)}"><meta name="twitter:description" content="${d}"><meta name="twitter:image" content="https://humanitieshelpinghands.com/og.png">`;
 }
 
 export function bar(page, mode) {

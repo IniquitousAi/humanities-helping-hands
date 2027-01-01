@@ -8,7 +8,7 @@ html[data-level="kids"] .grown-ups { display:none; }
 .level-links a { color:var(--blue); margin-right:12px; }
 .visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 
-.v3f { max-width:860px; margin:0 auto; padding:48px max(16px, env(safe-area-inset-left, 0px)) 96px; display:flex; flex-direction:column; gap:20px; }
+.v3f { max-width:1280px; margin:0 auto; padding:48px max(20px, env(safe-area-inset-left, 0px)) 96px; display:flex; flex-direction:column; gap:20px; }
 .bar .modes .level-switch, .bar .modes .level-keys { display:flex; margin:0; }
 .bar .modes button { font:inherit; letter-spacing:inherit; text-transform:inherit; padding:9px 12px; color:var(--ink-3); background:transparent; border:0; cursor:pointer; }
 .bar .modes button + button { border-left:1px solid var(--hair); }
