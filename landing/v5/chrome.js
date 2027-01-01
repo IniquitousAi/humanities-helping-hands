@@ -11,8 +11,8 @@ const TWIN = {
   tower: ['kids.html', 'tower.html', null],
 };
 export const LINKS = {
-  everyone: [['check', 'check.html', 'Check'], ['atlas', 'atlas.html', 'Atlas'], ['open', 'open.html', 'Open problems'], ['plans', 'plans.html', 'Plans'], ['book', 'book.html', 'The Book'], ['founders', 'founders.html', 'Founders']],
-  technical: [['tech', 'tech.html', 'Console'], ['tech-check', 'tech-check.html', 'Check'], ['tech-atlas', 'tech-atlas.html', 'Receipts'], ['tech-open', 'tech-open.html', 'Open problems'], ['plans', 'plans.html', 'Plans'], ['founders', 'founders.html', 'Founders']],
+  everyone: [['check', 'check.html', 'Check'], ['atlas', 'atlas.html', 'Atlas'], ['open', 'open.html', 'Open problems'], ['plans', 'plans.html', 'Plans'], ['book', 'book.html', 'The Book'], ['founders', '/founders/', 'Founders']],
+  technical: [['tech', 'tech.html', 'Console'], ['tech-check', 'tech-check.html', 'Check'], ['tech-atlas', 'tech-atlas.html', 'Receipts'], ['tech-open', 'tech-open.html', 'Open problems'], ['plans', 'plans.html', 'Plans'], ['founders', '/founders/', 'Founders']],
   kids: [],
 };
 
@@ -37,7 +37,7 @@ export function head(page, title) {
   const d = attr(ABOUT[page] || ABOUT.index);
   const url = `https://humanitieshelpinghands.com/v3/${page === 'index' ? '' : page + '.html'}`;
   return `<meta name="description" content="${d}"><meta name="referrer" content="no-referrer"><link rel="canonical" href="${url}"><meta property="og:url" content="${url}">
-<meta property="og:title" content="${attr(title)}"><meta property="og:description" content="${d}"><meta property="og:image" content="https://humanitieshelpinghands.com/og.png"><meta name="twitter:card" content="summary_large_image">`;
+<meta property="og:title" content="${attr(title)}"><meta property="og:description" content="${d}"><meta property="og:type" content="website"><meta property="og:image" content="https://humanitieshelpinghands.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Humanities Helping Hands: humanity's library of proven facts"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${attr(title)}"><meta name="twitter:description" content="${d}"><meta name="twitter:image" content="https://humanitieshelpinghands.com/og.png">`;
 }
 
 export function bar(page, mode) {

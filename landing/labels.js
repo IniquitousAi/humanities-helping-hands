@@ -1,7 +1,7 @@
 export const FOUR = {
   PROVEN: { word: 'Proven', cls: 'proven', color: '--k-green', means: 'Only for a claim a machine checked.' },
-  MEASURED: { word: 'Measured', cls: 'measured', color: '--k-yellow', means: 'Tested or measured, and the page says which test.' },
-  REASONED: { word: 'Reasoned', cls: 'reasoned', color: '--k-orange', means: 'Backed by sources or studies, with how strong the evidence is.' },
+  MEASURED: { word: 'Measured', cls: 'measured', color: '--k-blue', means: 'Tested or measured, and the page says which test.' },
+  REASONED: { word: 'Reasoned', cls: 'reasoned', color: '--k-purple', means: 'Backed by sources or studies, with how strong the evidence is.' },
   GUESS: { word: 'Guess', cls: 'guess', color: '--k-red', means: 'Not checked yet. The page says which checker is missing.' },
 };
 export const ORDER = ['PROVEN', 'MEASURED', 'REASONED', 'GUESS'];

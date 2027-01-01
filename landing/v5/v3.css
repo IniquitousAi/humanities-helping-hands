@@ -93,8 +93,8 @@ body[data-page="tech"] .duo > * { min-width:0; }
 .sorter button[data-show="All"][aria-pressed="true"] { background:var(--blue-fill); color:#fff; }
 .sorter button[data-show="All"][aria-pressed="true"] b { color:#fff; }
 .sorter button.s-proven[aria-pressed="true"] { background:var(--k-green); }
-.sorter button.s-measured[aria-pressed="true"] { background:var(--k-yellow); }
-.sorter button.s-reasoned[aria-pressed="true"] { background:var(--k-orange); }
+.sorter button.s-measured[aria-pressed="true"] { background:var(--k-blue); }
+.sorter button.s-reasoned[aria-pressed="true"] { background:var(--k-purple); }
 .sorter button.s-guess[aria-pressed="true"] { background:var(--k-red); }
 .sorter button.s-plain[aria-pressed="true"] { background:var(--ink); }
 .sorter button.s-false[aria-pressed="true"] { background:var(--red-fill); color:#fff; }

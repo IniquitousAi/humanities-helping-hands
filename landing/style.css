@@ -457,8 +457,8 @@ body:has(.home) > :is(nav, main, footer) { position:relative; z-index:1; }
 .home .ask textarea:focus-visible { outline:3px solid var(--paper); outline-offset:-6px; }   .home .ask textarea::placeholder { color:var(--paper); opacity:1; text-align:center; text-transform:uppercase; letter-spacing:.12em; font-size:1.25rem; }
 @media (max-width:440px) { .home .ask textarea::placeholder { text-transform:none; letter-spacing:0; font-size:1.05rem; } }   .home .ask .go { background:var(--paper); color:var(--ink); height:44px; min-height:44px; border-radius:7px; padding:0 22px; font-size:1rem; letter-spacing:.14em; }
 .chip { border-radius:7px; font-weight:600; font-size:.875rem; letter-spacing:.04em; padding:9px 10px; white-space:nowrap; }
-.label-chips { flex-wrap:wrap; gap:8px; }   .chip.proven { background:#0f5c2a; color:#f7ecd6; } .chip.measured { background:#f5dd4b; color:#1b1a17; }
-.chip.checked { background:#2d4fe0; color:#f7ecd6; } .chip.reasoned { background:#f07a22; color:#1b1a17; } .chip.guess { background:#c1272d; color:#f7ecd6; }
+.label-chips { flex-wrap:wrap; gap:8px; }   .chip.proven { background:#0f5c2a; color:#f7ecd6; } .chip.measured { background:#2d4fe0; color:#f7ecd6; }
+.chip.checked { background:#2d4fe0; color:#f7ecd6; } .chip.reasoned { background:#6b33e6; color:#f7ecd6; } .chip.guess { background:#c1272d; color:#f7ecd6; }
 .home .ask .trace-try { font-size:1rem; margin-top:14px; } .home .ask .trace-try button { font-size:1rem; }
 .proven-count { margin-top:64px; font-size:.8125rem; letter-spacing:.34em; }
 code.lean { display:block; margin:4px 0 2px; font-family:Consolas, 'Courier New', monospace; font-size:0.875rem; color:var(--soft); overflow-wrap:anywhere; }
